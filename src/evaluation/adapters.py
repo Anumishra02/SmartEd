@@ -1,7 +1,7 @@
 """Adapters that capture the ranking actually produced by SmartEd."""
 from __future__ import annotations
 
-from typing import Any, Callable
+from typing import Any
 
 
 class SavedRankingAdapter:
@@ -12,6 +12,7 @@ class SavedRankingAdapter:
         except KeyError as exc:
             raise ValueError(f"unknown saved configuration: {configuration}") from exc
         self.configuration = configuration
+        self.max_results = 0
         self._rankings: dict[str, list[str]] = {}
         for row in config.get("per_query_results", []):
             query_id = row.get("query_id")
@@ -21,6 +22,7 @@ class SavedRankingAdapter:
             if not isinstance(ranked, list):
                 raise ValueError(f"saved report has no ranked_pages for {query_id}")
             self._rankings[query_id] = [item["page_id"] for item in ranked]
+            self.max_results = max(self.max_results, len(self._rankings[query_id]))
 
     def rank(self, query: dict[str, Any]) -> list[str]:
         try:
@@ -31,8 +33,11 @@ class SavedRankingAdapter:
 
 class ApplicationRetrievalAdapter:
     """Call the same retrieve(query, subject, grade) contract used by the app."""
-    def __init__(self, retrieval_service: Any):
+    def __init__(self, retrieval_service: Any, *, max_results: int = 8):
+        if max_results < 1:
+            raise ValueError("max_results must be positive")
         self.retrieval_service = retrieval_service
+        self.max_results = max_results
 
     def rank(self, query: dict[str, Any]) -> list[str]:
         rows = self.retrieval_service.retrieve(
@@ -40,6 +45,8 @@ class ApplicationRetrievalAdapter:
         )
         if rows is None:
             raise ValueError("application retrieval returned None instead of a ranking")
+        if len(rows) > self.max_results:
+            raise ValueError("application retrieval exceeded its declared result limit")
         page_ids = []
         for row in rows:
             if not isinstance(row, dict) or not isinstance(row.get("page_id"), str):
@@ -53,6 +60,11 @@ def evaluate_dataset(queries: list[dict[str, Any]], adapter: Any,
     """Run an adapter and retain per-query ranking plus shared metrics."""
     from .metrics import evaluate_ranking
 
+    if hasattr(adapter, "max_results") and any(k > adapter.max_results for k in cutoffs):
+        raise ValueError(
+            f"requested cutoff exceeds adapter result limit ({adapter.max_results}); "
+            "use an attainable cutoff or a retrieval adapter configured for a larger result set"
+        )
     output = []
     for query in queries:
         ranked = adapter.rank(query)
