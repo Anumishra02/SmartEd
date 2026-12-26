@@ -1,0 +1,19 @@
+{
+  "algorithm": "SHA-256",
+  "version": "source_hashes_v1.7_pre_score",
+  "created_date": "2026-11-15",
+  "scope": "Pre-score metric decision snapshot. Includes only protocol and scorer/cleanup/generator sources plus four dev-independent synthetic controls; excludes reader score outputs, test data, predictions, and test gold.",
+  "protocol": "docs/formula_evaluation_protocol_v1.7.md",
+  "files": {
+    "docs/formula_evaluation_protocol_v1.7.md": "6b9d66b1dc1cf4760d6261500d895c8f28fd59c759947195beabb3efca7f9421",
+    "docs/formula_evaluation_protocol.md": "1b6cd137ad87cfe9dfaa49540115f3db0951ae1012965f74c8c91bdcc3e7083e",
+    "docs/formula_evaluation_protocol_v1.1.md": "72708d3e737b2957432db9e6b8dfed19575c3fac7b1ff1bae94306b538e0f1fa",
+    "docs/formula_evaluation_protocol_v1.6.md": "8964548d30f4a5c7cd59b0eb2a918f24953e80801e949af87adbf0f111791295",
+    "reports/formula_source_hashes_v1.6.json": "901fd8a02da24e1ac167993b409e2b3ab853a6ddf30f551d9418eedfe9d1019d",
+    "src/extraction/cdm_cleanup.py": "48ff4cf59a4027dc5132c1c65039d6777d543f6561877ff8ace7dd42a66422ec",
+    "src/extraction/formula_scoring_v2.py": "a0b6e7759bd87b0f5db1d332b3df5a91d8b2ca1d81c483477450615df1e6b182",
+    "src/extraction/latex_norm_FROZEN.py": "7a3e25a640e93459be120c88d54d8b8e98a626f7ced7eb41cc8f5cfecf2fb2e2",
+    "src/extraction/make_cdm_validation_pairs.py": "915bb64992c77e612fe2550003aac87f491c12c2f71b63523bbaae588e952413",
+    "export/cdm_validation_synthetic.json": "e9bc486e07a9baaba56ba6ddef123a44f0162fafe0cac22104ae469805113c78"
+  }
+}

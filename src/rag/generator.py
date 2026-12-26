@@ -78,7 +78,7 @@ class OpenAICompatibleProvider:
         )
         try:
             response = self.client.chat.completions.create(
-                model=self.text_model, timeout=30.0,
+                model=self.text_model,
                 response_format={"type": "json_object"},
                 messages=[{"role": "user", "content": prompt}],
             )
@@ -95,7 +95,7 @@ class OpenAICompatibleProvider:
                     "visual_observations": None, "error": "No vision model is configured."}
         try:
             response = self.client.chat.completions.create(
-                model=self.vision_model, timeout=30.0, response_format={"type": "json_object"},
+                model=self.vision_model, response_format={"type": "json_object"},
                 messages=[{"role": "user", "content": [
                     {"type": "text", "text": (
                         "Read the student's question from this image. Return JSON with keys "
@@ -152,7 +152,7 @@ class OpenAICompatibleProvider:
         try:
             response = self.client.chat.completions.create(
                 model=self.vision_model if image_data_uri else self.text_model,
-                timeout=30.0, response_format={"type": "json_object"}, messages=messages,
+                response_format={"type": "json_object"}, messages=messages,
             )
             data = self._parse_json(response)
         except Exception as exc:
@@ -170,7 +170,7 @@ class OpenAICompatibleProvider:
         return {
             "status": "ok", "answer": str(data["answer"]),
             "explanation": str(data.get("explanation") or ""),
-            "citations": [item for item in citations if item["page_id"] in generated_ids],
+            "citations": list(dict.fromkeys(generated_ids)),
             "visual_observations": visual_observations,
             "abstention_reason": None, "error": None,
         }

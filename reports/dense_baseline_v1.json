@@ -1,0 +1,1593 @@
+{
+  "schema_version": "1.0",
+  "script_version": "1.0.0",
+  "script_path": "src/run_dense_baseline.py",
+  "python_executable": "D:\\tutor\\venv\\Scripts\\python.exe",
+  "model": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "dimensions": 384,
+    "max_sequence_length": 256,
+    "query_batch_size": 64,
+    "document_batch_size_from_index_manifest": 64,
+    "normalization": "unit L2; normalize_embeddings=True for query encoder; document vectors verified",
+    "similarity": "cosine by dot product on normalized vectors",
+    "preprocessing": "plain query text passed to SentenceTransformer.encode; document chunks were encoded as plain chunk text by the existing builder",
+    "device": "cpu"
+  },
+  "index": {
+    "manifest": "data/processed/dense_index_v1/index_manifest.json",
+    "embedding_shape": [
+      8023,
+      384
+    ],
+    "embedding_dtype": "float32",
+    "vector_norm_min": 0.9999998807907104,
+    "vector_norm_median": 1.0,
+    "vector_norm_max": 1.0000001192092896,
+    "chunks_total": 8023,
+    "chunks_indexed": 6014,
+    "eligible_pages_indexed": 1615
+  },
+  "retrieval_scope": {
+    "corpus_pages": 2211,
+    "eligible_page_ids": 1615,
+    "allowlist_source": "reports/pcm_chapter_page_map_v2.json",
+    "scope_note": "Same allowlist as BM25; unmapped page IDs are also excluded so their text is not inspected."
+  },
+  "query_counts": {
+    "silver_records": 25,
+    "evaluable": 24,
+    "excluded_uncertain": 1,
+    "excluded_query_ids": [
+      "PCM12-MAT-004"
+    ],
+    "evaluable_by_review_method": {
+      "inherited_ai_proposal": 20,
+      "codex_ai_page_review": 4
+    }
+  },
+  "ground_truth": {
+    "unique_relevant_page_ids": 28,
+    "all_exist_in_eligible_dense_index": true
+  },
+  "groups": {
+    "all_evaluable": {
+      "query_count": 24,
+      "metrics": {
+        "recall_at_5": 0.6458333333333334,
+        "recall_at_10": 0.8333333333333334,
+        "mrr_at_10": 0.45461309523809523,
+        "ndcg_at_10": 0.5503708408496326
+      }
+    },
+    "inherited_ai_proposal": {
+      "query_count": 20,
+      "metrics": {
+        "recall_at_5": 0.7,
+        "recall_at_10": 0.85,
+        "mrr_at_10": 0.5080357142857143,
+        "ndcg_at_10": 0.5887080608836287
+      }
+    },
+    "codex_ai_page_review": {
+      "query_count": 4,
+      "metrics": {
+        "recall_at_5": 0.375,
+        "recall_at_10": 0.75,
+        "mrr_at_10": 0.1875,
+        "ndcg_at_10": 0.3586847406796522
+      }
+    }
+  },
+  "per_query_results": [
+    {
+      "query_id": "PCM11-CHE-001",
+      "query": "If an electron's position is measured more precisely, why does its momentum become less certain? Can both uncertainties be made tiny at once?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "1019665129cfb654f30870c75a7653a779269d7cc3e7e4a324aa0dc1d228f5e4"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "1019665129cfb654f30870c75a7653a779269d7cc3e7e4a324aa0dc1d228f5e4",
+          "score": 0.722732663154602
+        },
+        {
+          "page_id": "9b75e56f5be88347498014375d6ef24fb9666b0b2250fba406d017d5c8d51213",
+          "score": 0.6579327583312988
+        },
+        {
+          "page_id": "7b9c5590267724f48b173c928aefe68763642e4f066b844ed666d2cd5b5e5833",
+          "score": 0.6016173362731934
+        },
+        {
+          "page_id": "8bcfa17f7231648d36d2af899d959df5dbf8cd284fff9addaecf2f3db75d4f49",
+          "score": 0.5270536541938782
+        },
+        {
+          "page_id": "a6731805873035661de3472b1020d6243bc127c073b89c30662f6e07e0024925",
+          "score": 0.493705689907074
+        },
+        {
+          "page_id": "95f9a7a0c228312073d1971a31d33287fa9e840f948113fed7d40d453a200ad2",
+          "score": 0.48740026354789734
+        },
+        {
+          "page_id": "ff2104cd21a95304829c92caa07ce604fa51ae86228da7df6af074c8c96df05f",
+          "score": 0.47619977593421936
+        },
+        {
+          "page_id": "b00955fc2ec684caa6ce4ed56865f3e771023da13247b06223de027e3dfabb86",
+          "score": 0.42870914936065674
+        },
+        {
+          "page_id": "fd244983f1b1181d2d1b9f54b5522c6a31827c58cef39d1de09890b9eda98f3e",
+          "score": 0.3867282271385193
+        },
+        {
+          "page_id": "486df48fcefd93dffdfd5daf74b025616d9d597597eff944af30e8c5e88a0bab",
+          "score": 0.3792358338832855
+        }
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0
+      }
+    },
+    {
+      "query_id": "PCM11-CHE-002",
+      "query": "Why is a positive ion usually smaller than its neutral atom, while a negative ion is often larger than its neutral atom?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "c48201495962c3736659e2575a55a6e9ef4001474d4fe1354bfd061ea13a4f7c"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "29e647a8a563ad0a22a3a17ba4d82ce47382025daffd8af16bc6672941e29b0d",
+          "score": 0.537758469581604
+        },
+        {
+          "page_id": "cc8c5f44a303b5015ddf692d159b5f9ec98b1093432f7c57aa40724e1e0a06ba",
+          "score": 0.5313677191734314
+        },
+        {
+          "page_id": "c48201495962c3736659e2575a55a6e9ef4001474d4fe1354bfd061ea13a4f7c",
+          "score": 0.5229974389076233
+        },
+        {
+          "page_id": "f301148662db35002f66a5973067c8128220a6e2722a7e39fa7b60a4a854324c",
+          "score": 0.5209506750106812
+        },
+        {
+          "page_id": "70b0ee04166eb86b65d0d7815637bd457e838ed1ead88444704cc48ed31cba4b",
+          "score": 0.5111897587776184
+        },
+        {
+          "page_id": "98a043c74216fe57f59db1632d214569e880a5cc9224e4be7be4e063b08d0490",
+          "score": 0.5009104013442993
+        },
+        {
+          "page_id": "2e9b1e3f8660441711fe5726dfea43dedd814965cb7b9aebce2291017c6d5b61",
+          "score": 0.46452438831329346
+        },
+        {
+          "page_id": "cd90996901516ee4f65fa15277b284cc934c3019a4bc3289db64dea595de6711",
+          "score": 0.46093815565109253
+        },
+        {
+          "page_id": "a5a9a8ce7c139b9c727eca2e1bcea18157674dde3dc4fdb442b4d4d42017c69f",
+          "score": 0.45383378863334656
+        },
+        {
+          "page_id": "ece9f93be389f46e1629f8a107bd954f67c0559f87d176c30e65227dc797683b",
+          "score": 0.4435758590698242
+        }
+      ],
+      "relevant_ranks": [
+        3
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.3333333333333333,
+        "ndcg_at_10": 0.5
+      }
+    },
+    {
+      "query_id": "PCM11-CHE-003",
+      "query": "As two atoms approach to form a bond, what balance signals a stable separation, and what happens to the system's potential energy there?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "6ba342ac9b309c9652c31960d00003dfdda75b2b55a0f33da09d43d8d26fa441"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "6ba342ac9b309c9652c31960d00003dfdda75b2b55a0f33da09d43d8d26fa441",
+          "score": 0.530500054359436
+        },
+        {
+          "page_id": "141fa2ed862c24d302c7f18825aa4a084dd653cdc642059f6f8a9cf528a6d7e8",
+          "score": 0.5297454595565796
+        },
+        {
+          "page_id": "eb7bb4ed0d99707170ea5a449a60ac80727105982aa79335a980d4d8bea1b48c",
+          "score": 0.4939609169960022
+        },
+        {
+          "page_id": "75a54092956408fe3c8db6e7a198ec6cc36b6ab28ba2cad21093468cf1b6e17a",
+          "score": 0.46737581491470337
+        },
+        {
+          "page_id": "05a974578b9d520fef662391328ac19e8b12fcb89881e9ebb1776ba4290073b4",
+          "score": 0.46356505155563354
+        },
+        {
+          "page_id": "bd98066aa8a3ee9f31c081fd3b9a4146db8ecffceec34189d8cd9381fa91014e",
+          "score": 0.44593045115470886
+        },
+        {
+          "page_id": "558f9869acf5d4e4e8ac5069f80c2f38b9003d3be3df0c6af2877f18387260d3",
+          "score": 0.4458719491958618
+        },
+        {
+          "page_id": "1d66cf0f734914841daa3f3e0f17cfe6b9156f2520c2b81ac87e076d2e9119fe",
+          "score": 0.4282545745372772
+        },
+        {
+          "page_id": "a3af768d4cdf65bbec5180e71e9397e79a7baf4588d1cd433ab306cd82a31ca5",
+          "score": 0.42779505252838135
+        },
+        {
+          "page_id": "18d85697ca9a3f49efe900123271b3f230dbd066f8b0850865c6f48335dffd55",
+          "score": 0.42391934990882874
+        }
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0
+      }
+    },
+    {
+      "query_id": "PCM11-CHE-004",
+      "query": "If a reaction's enthalpy is hard to measure directly, why can we add the enthalpy changes of a sequence of reactions that reaches the same final state?",
+      "decision": "relevant",
+      "review_method": "codex_ai_page_review",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "a759b13d7876d44fb9a18332b868b5664485794b789a357e59cdf80a210cf733",
+        "0d46c52ca97a1bc5edae0bb711646c052a769e2fb0b3834570eddbf55c777f15"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "b181c27e68e52bfa1f4a344d6c40f7e7578e6a1ea27b0b5d435154aed53b75b3",
+          "score": 0.5578126907348633
+        },
+        {
+          "page_id": "3f8b253ed1bbc5c86da0602abab8842ea1ab1e65accd0b0b754e11c674303edc",
+          "score": 0.5532594323158264
+        },
+        {
+          "page_id": "3df41ec3aadaba55f1de8f397b9843fc98cb72c587629b82b111ce6d077ec632",
+          "score": 0.5412731766700745
+        },
+        {
+          "page_id": "a759b13d7876d44fb9a18332b868b5664485794b789a357e59cdf80a210cf733",
+          "score": 0.5338940620422363
+        },
+        {
+          "page_id": "1a7dade2d6f204a1396990345960814b9566e0cb20a5e915131d37b1c9682b6b",
+          "score": 0.48635798692703247
+        },
+        {
+          "page_id": "59c816c77adaad4c69367adda52b62f1dac52d079fd01d1c22a23870f67eb316",
+          "score": 0.47244298458099365
+        },
+        {
+          "page_id": "0d46c52ca97a1bc5edae0bb711646c052a769e2fb0b3834570eddbf55c777f15",
+          "score": 0.46260228753089905
+        },
+        {
+          "page_id": "edd96741c3347616bc79f3cb62bcd787303fc9b485707cfa0c97a01c281b31fd",
+          "score": 0.457676500082016
+        },
+        {
+          "page_id": "aa3f1f980a5972b71eeebe8db9e72ab375fdabc41557c119e6ce08009bdf2367",
+          "score": 0.45752087235450745
+        },
+        {
+          "page_id": "23c297859f06c9e2e81b66a3de8348c98a639e8a9fdaf544733724f6e38bc42b",
+          "score": 0.4513808488845825
+        }
+      ],
+      "relevant_ranks": [
+        4,
+        7
+      ],
+      "metrics": {
+        "recall_at_5": 0.5,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.25,
+        "ndcg_at_10": 0.46845052016107697
+      }
+    },
+    {
+      "query_id": "PCM11-CHE-005",
+      "query": "When balancing a redox equation with oxidation and reduction half-reactions, why do you scale the two halves before combining them?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "8e0e9390ed6c8a4ddc0026e874ed2da0e75938f80faf11c397825548558cd65c"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "493ced293ccaca63f34bac1e2afc0e4d939c5126e7a89ce2377fb117e98eabe3",
+          "score": 0.6637330055236816
+        },
+        {
+          "page_id": "7be0b249360952f3052687f69be6b603aec7a439f2b2196ec93ad542f7dfe359",
+          "score": 0.6008911728858948
+        },
+        {
+          "page_id": "8e0e9390ed6c8a4ddc0026e874ed2da0e75938f80faf11c397825548558cd65c",
+          "score": 0.5873407125473022
+        },
+        {
+          "page_id": "a7e3d25472f26b924a61d99e41085ec52097a5769f9a6ca9077aa3ea8a529463",
+          "score": 0.549095869064331
+        },
+        {
+          "page_id": "af23e8c30e5c4db9587f9de00dc442aef2860c593c62bfd17e979e340550dadf",
+          "score": 0.5318635702133179
+        },
+        {
+          "page_id": "cc706b74e763a7c67b4d127704c3cedd171814288be046baf7056f4dc97e92ff",
+          "score": 0.5237099528312683
+        },
+        {
+          "page_id": "f390d09fe4412461210c28e3d096f5087432c7c2459d3cd617cfccd3c504eff7",
+          "score": 0.5040094256401062
+        },
+        {
+          "page_id": "be1e537a78be4d3de40fbb2502a09b14de6003502b0c7d0ec9420c45a8a9ed61",
+          "score": 0.49206066131591797
+        },
+        {
+          "page_id": "12764aa3ee015022cc47ad66e13122e6ac84837187f77317792a18dbb3f0621d",
+          "score": 0.4875830113887787
+        },
+        {
+          "page_id": "1d66cf0f734914841daa3f3e0f17cfe6b9156f2520c2b81ac87e076d2e9119fe",
+          "score": 0.48216134309768677
+        }
+      ],
+      "relevant_ranks": [
+        3
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.3333333333333333,
+        "ndcg_at_10": 0.5
+      }
+    },
+    {
+      "query_id": "PCM11-MAT-001",
+      "query": "If I know the sine and cosine of two angles but not the angles themselves, how can I find the cosine of their sum?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "ed0b01a2e41fac0c90ba3414bb880be794d2f5097e55682ebae5a641fb67ad26"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "d34e50b4b32e5901f9c474508b6cc2936de67c43f36c8ce381b72d7ee2c97cd7",
+          "score": 0.582964301109314
+        },
+        {
+          "page_id": "f41f510b6f2421e6f7bad8a45aa9ae25250424611598bfd2886047f53ad3e443",
+          "score": 0.5807904601097107
+        },
+        {
+          "page_id": "beb6960c7f36fca1e08f2d52f740057974c63c37b8932eecd66b15725fc6b932",
+          "score": 0.5571524500846863
+        },
+        {
+          "page_id": "491e4cd172216dd73a82b33180efe72d89204e29cb8aef05b8c802f005356000",
+          "score": 0.5519273281097412
+        },
+        {
+          "page_id": "2d4a8eb759e19f67ee03fb03d08fda769961d024a7717a39584abb41498306e8",
+          "score": 0.515891432762146
+        },
+        {
+          "page_id": "00b1bb8b5f85627ac36cbcd417a5c8476a46d727a77aaa251e82890982c4baa4",
+          "score": 0.515387773513794
+        },
+        {
+          "page_id": "4f83761793a11dc5a73d1d00a665efa32f08f3cb7e2f99c81e6a67e0f637223b",
+          "score": 0.5139901041984558
+        },
+        {
+          "page_id": "fb5d7d9b180d8e8fdd79d234b5dd7922594c0c5a4714a2473697d8660475d21d",
+          "score": 0.5127644538879395
+        },
+        {
+          "page_id": "975dbbdd30de18a2c9baa6453c98a8e46f0c222cc715a349aa3d720b9c084eda",
+          "score": 0.5108040571212769
+        },
+        {
+          "page_id": "e0f8542cf5f5392f148b4f6165f5272455a2354169207175df92aaa7a2589462",
+          "score": 0.5087320804595947
+        }
+      ],
+      "relevant_ranks": [
+        16
+      ],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0
+      }
+    },
+    {
+      "query_id": "PCM11-MAT-002",
+      "query": "When dividing by a complex number such as 2 - 3i, why is its conjugate useful, and what kind of denominator does it produce?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "e85e1764fbf338e6c0a5d015dc0873cacb1ebc2404566d1c34feabb071d6aa68"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "afd9e5adf53e5545cccd92ebf0e9ed002378b561c8b88858faab5262365fe71b",
+          "score": 0.595281183719635
+        },
+        {
+          "page_id": "cc87c73d0181850930195686aef69b675e7f8bf0cfb722838d7a387731b73f3d",
+          "score": 0.5414012670516968
+        },
+        {
+          "page_id": "6e25a185e71a5d475ec349de6d9892016829fa16e13d589633391fa88d4f94e2",
+          "score": 0.5163589715957642
+        },
+        {
+          "page_id": "e052059e2b9c7ee0996ea4e21e93234c193d3d2c020d0496bbd04079ce43bc70",
+          "score": 0.4993559718132019
+        },
+        {
+          "page_id": "8fe41138725a34846a9df8fbb5f5c6f5daf655ea32eb9afe0a22d5b8cbc80b56",
+          "score": 0.4706667363643646
+        },
+        {
+          "page_id": "510a83354a5de9d002bb84581854fba0f109dd97b0dccc47de87841bb32c6289",
+          "score": 0.44305625557899475
+        },
+        {
+          "page_id": "e85e1764fbf338e6c0a5d015dc0873cacb1ebc2404566d1c34feabb071d6aa68",
+          "score": 0.4292774796485901
+        },
+        {
+          "page_id": "3eea6b7a2f1d6e027d89a055e2b3bc83892cc78ff5463a44a6d457469dd30368",
+          "score": 0.4226907193660736
+        },
+        {
+          "page_id": "60c181b574b2506b3bfc96d26cc8497618d93e37b116cbca4de7134421e8e244",
+          "score": 0.4213375151157379
+        },
+        {
+          "page_id": "f4aa96a98b1ce2303e6e85a8a67ca8cf67b53e1797b0cd368422dd54a08eb621",
+          "score": 0.41155338287353516
+        }
+      ],
+      "relevant_ranks": [
+        7
+      ],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.14285714285714285,
+        "ndcg_at_10": 0.3333333333333333
+      }
+    },
+    {
+      "query_id": "PCM11-MAT-003",
+      "query": "Our club wants an average of at least 70 points over three rounds. If the first two scores are 64 and 73, what inequality should I solve for the last score, and what is the minimum whole-number score?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "f4422982d922e14fc0f79c4e78b4930a97c8f0be7ab1a7977c2b55835724874b"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "f4422982d922e14fc0f79c4e78b4930a97c8f0be7ab1a7977c2b55835724874b",
+          "score": 0.5176921486854553
+        },
+        {
+          "page_id": "2b99c6c9410ff57eaba6bf93e856a23a6d5c3fd0d037c96f90c05ebc97d1592d",
+          "score": 0.46561041474342346
+        },
+        {
+          "page_id": "68076b261b3ccbf8b27c182238b06ef9a926a74c8e64bd37997485408f37316b",
+          "score": 0.3903489112854004
+        },
+        {
+          "page_id": "5ffa314ea78a94f46a8ecac4d2481ef1a564cbd2dece64dc9c2b4376c938a5e2",
+          "score": 0.37659952044487
+        },
+        {
+          "page_id": "70cd000f9daa8ae4b122e3963757c4a39d707e0f70313eb3e4a1f675e7e26fad",
+          "score": 0.36791467666625977
+        },
+        {
+          "page_id": "b10cdc8b4c02c0ab05453e3f13584991691027a24f621ba1d0e3ce1216dce26f",
+          "score": 0.36202576756477356
+        },
+        {
+          "page_id": "465fd3f1cc5e29cb74978ca4b6d67cae87f378d40f54bd527eec5a4169cd0aa1",
+          "score": 0.3595830500125885
+        },
+        {
+          "page_id": "9234d871b9ee1f1edda836d713d6be1c4a48e6a47d6aea525108f652b42bc519",
+          "score": 0.3589446544647217
+        },
+        {
+          "page_id": "2bfdf035a586f5112c66082cb683789d1ee57cf40b716bf12020b6122b7d25ec",
+          "score": 0.34869176149368286
+        },
+        {
+          "page_id": "c20731a2e7a51bcfbe2e265dd003550c42d62ec23e37e3e1f24be0cc1b0cd97b",
+          "score": 0.3459959030151367
+        }
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0
+      }
+    },
+    {
+      "query_id": "PCM11-MAT-004",
+      "query": "When several distinct items must stay together in an arrangement, how does the \"treat them as one block\" method keep the counting organized?",
+      "decision": "relevant",
+      "review_method": "codex_ai_page_review",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "c7dc341c32fd3bc2323ffe0c5c4700120b35adeb9759d181293e7c1fc6777ffd",
+        "c8c66d25fcc21f57cc2a7981636a43b1e1f69339da8449d065e9e1e5b7aef6f7"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "beda7a2b071a6d6a7aee431ea79e206c2185a8d906e2897217bead5379fafcaf",
+          "score": 0.45412299036979675
+        },
+        {
+          "page_id": "92096dbb5c1cfe244fddb149b714a508b3352bbb762ae52df1111ee66c8211f2",
+          "score": 0.43791067600250244
+        },
+        {
+          "page_id": "7585449629b92ccc17005bb6481c410e76456cffa4d7c8e628f898579198e8fa",
+          "score": 0.42319896817207336
+        },
+        {
+          "page_id": "4f5d316ea7264855dccbf7603c62f94ca8c856acd7dc669f8a194dd30adbf6fc",
+          "score": 0.4180675148963928
+        },
+        {
+          "page_id": "b30a33f800c6488d5aff315a49dc40d4fac3ce35382712d78f4b04f92ff5cf50",
+          "score": 0.4177902936935425
+        },
+        {
+          "page_id": "c8c66d25fcc21f57cc2a7981636a43b1e1f69339da8449d065e9e1e5b7aef6f7",
+          "score": 0.4167444109916687
+        },
+        {
+          "page_id": "c75cb77c3ce20eb2549c8941e55156daf57f2de507d8584eba3f1811433b9e40",
+          "score": 0.39139217138290405
+        },
+        {
+          "page_id": "aafadfa887537726172b66b121fd3446d134f09a4d10c1e7adb96ac2c13839fc",
+          "score": 0.38446563482284546
+        },
+        {
+          "page_id": "f8ec03f6cc6bb7c255cab0fc0a0b69abad4d11d574d53147425ac2df2798e95d",
+          "score": 0.38291963934898376
+        },
+        {
+          "page_id": "c7dc341c32fd3bc2323ffe0c5c4700120b35adeb9759d181293e7c1fc6777ffd",
+          "score": 0.3804347515106201
+        }
+      ],
+      "relevant_ranks": [
+        6,
+        10
+      ],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.16666666666666666,
+        "ndcg_at_10": 0.39564672360221187
+      }
+    },
+    {
+      "query_id": "PCM11-MAT-005",
+      "query": "For two positive numbers, how can I choose a middle term so that the three values form a geometric progression?",
+      "decision": "relevant",
+      "review_method": "codex_ai_page_review",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "58a0660fadcd21727983e421e567dcc202037cd5b976a359be6d7ada87067751",
+        "be6ed9d57d1af46afab8484df5f4c43c0134c3c7010dac2ddaed914cb42b0de0"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "564214ec699c4341b3d338bfcc09f2c745e63156079f78b96b7948399c2e464f",
+          "score": 0.5898104906082153
+        },
+        {
+          "page_id": "2a2e38ada500cd7a71661e58faba8c730df1c8e0924bb1d2eba3a963fb430663",
+          "score": 0.569074809551239
+        },
+        {
+          "page_id": "68e683280edef6718df2d29d31d573206eca805150f37bdad5d3425d2f3536d0",
+          "score": 0.5004228353500366
+        },
+        {
+          "page_id": "096b0208ac9736ee0abbe1dbdf193f14266a25e55d886338e6a5ed8477b705ed",
+          "score": 0.47633373737335205
+        },
+        {
+          "page_id": "08354a978784f7472e453becd981f24c720768a1bb5011630766ff5440db2db9",
+          "score": 0.44546714425086975
+        },
+        {
+          "page_id": "e5698733a826e9ee8036a00b4b04754c0138a0cb634d5b9d0f6b6285711f9f1c",
+          "score": 0.4417427182197571
+        },
+        {
+          "page_id": "df01c05bffa3c7d64e9aca58135c3a475dd3f42de2cd622c80a16eb33be424dc",
+          "score": 0.42292916774749756
+        },
+        {
+          "page_id": "58adb63afe2482c79912a03132c6026a4ab6facac930c5e4b7a2b17b351bbe41",
+          "score": 0.41989803314208984
+        },
+        {
+          "page_id": "f5fadca7a20a21ab9371c1e411fc936000fd947f02f2b452aaed33d7e1b00d3c",
+          "score": 0.4187241792678833
+        },
+        {
+          "page_id": "de58ef8076d4c980aba841fb4c60fc58d7ca84f11236a39cd9135d402f4529c2",
+          "score": 0.4169890582561493
+        }
+      ],
+      "relevant_ranks": [
+        11,
+        12
+      ],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0
+      }
+    },
+    {
+      "query_id": "PCM11-PHY-001",
+      "query": "For an object accelerating at a constant rate, which relation lets me connect its starting speed, ending speed, and displacement without knowing the travel time?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "3dd2ccb6f538408467998f1e2c2cda0e85e50caf520c3a96791ac613b0cf8c0c"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "28c5b30772a8ff8202d69610386fe236bf8e077e4e138c7d45e1e711765dfb3e",
+          "score": 0.5971678495407104
+        },
+        {
+          "page_id": "608229755521d0e9375a8b903bc8b61992cb0085e6256bc4efb747137f56d18b",
+          "score": 0.573718786239624
+        },
+        {
+          "page_id": "2c17ca2d2fdfd5750e1679d3d2bca1b9cb7bcd0e708294ceccfc0b92c59854d6",
+          "score": 0.5574183464050293
+        },
+        {
+          "page_id": "647d3107bf502de26e402950b7f09891d7160f81699da41ced68f0746d4d1d71",
+          "score": 0.5570481419563293
+        },
+        {
+          "page_id": "f3d016dcc0f733906c1076b766bc28b774735800f0d5e0828976eb727e6d51ee",
+          "score": 0.5518954992294312
+        },
+        {
+          "page_id": "737ee4356d727376ba730011dff4731a4ec7fb4d5740e71cb2da667f3410dcb8",
+          "score": 0.5423362255096436
+        },
+        {
+          "page_id": "cecb877579ecb3b679852ea73c26429fbeace41b85084eda32286ae23f49e7cc",
+          "score": 0.5416385531425476
+        },
+        {
+          "page_id": "7d72c19c68f7d399c8a6acb576ab78aafbfccfa82c0ddc00653ac20afd8fef6d",
+          "score": 0.5266448259353638
+        },
+        {
+          "page_id": "0976c9775fc153f9f05720061b437bd558e9d34a5cef65e47cb1a841be73a168",
+          "score": 0.5131217241287231
+        },
+        {
+          "page_id": "6ec9a79022f790c971139d172f71c4214dd93621a5deb3063ac1465556132a6d",
+          "score": 0.5021324753761292
+        }
+      ],
+      "relevant_ranks": [
+        32
+      ],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0
+      }
+    },
+    {
+      "query_id": "PCM11-PHY-002",
+      "query": "On a curved path, why does an object's instantaneous velocity point along the tangent, and what do its coordinate components represent?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "9d0e3103e82c779128da1924262033047feb1d14e4756de03d81e672fbe843f1"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "f3d016dcc0f733906c1076b766bc28b774735800f0d5e0828976eb727e6d51ee",
+          "score": 0.5960714817047119
+        },
+        {
+          "page_id": "2c17ca2d2fdfd5750e1679d3d2bca1b9cb7bcd0e708294ceccfc0b92c59854d6",
+          "score": 0.5525076985359192
+        },
+        {
+          "page_id": "c6d15933ca830942af2db98be2e790a366b452e095abb3b89135ea90191d6338",
+          "score": 0.5215912461280823
+        },
+        {
+          "page_id": "f54030b61dfd64e3024e290d971c44e4eedddaeecf72a3855d40494d59a7bfce",
+          "score": 0.5069072246551514
+        },
+        {
+          "page_id": "737ee4356d727376ba730011dff4731a4ec7fb4d5740e71cb2da667f3410dcb8",
+          "score": 0.5029351115226746
+        },
+        {
+          "page_id": "afcc82bcff6e38736fc3f05c1f637c3b3cc62749fd7869a5489b6e8520b6f0f8",
+          "score": 0.48866957426071167
+        },
+        {
+          "page_id": "9d0e3103e82c779128da1924262033047feb1d14e4756de03d81e672fbe843f1",
+          "score": 0.48519015312194824
+        },
+        {
+          "page_id": "07be59f955b3cabac78e6ec1c8157db4edbc67f6d2d7b8e733e9a99b9311e47e",
+          "score": 0.47267261147499084
+        },
+        {
+          "page_id": "28c5b30772a8ff8202d69610386fe236bf8e077e4e138c7d45e1e711765dfb3e",
+          "score": 0.47087493538856506
+        },
+        {
+          "page_id": "7d72c19c68f7d399c8a6acb576ab78aafbfccfa82c0ddc00653ac20afd8fef6d",
+          "score": 0.4671514332294464
+        }
+      ],
+      "relevant_ranks": [
+        7
+      ],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.14285714285714285,
+        "ndcg_at_10": 0.3333333333333333
+      }
+    },
+    {
+      "query_id": "PCM11-PHY-003",
+      "query": "A junction is held by angled strings and a horizontal pull. Why should I balance horizontal and vertical force components separately instead of adding the force magnitudes?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "905957f018f7d48dd1a66d7e69c7aa49b486bcc51385fadcede458dfefd02f3a"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "d11906710848592f39f70edf942d4d241b04ba7073e2afd39b49c2d919057265",
+          "score": 0.4836547374725342
+        },
+        {
+          "page_id": "57d6da9d0253369c0e73b58cace3c505b087fcccf16295f55dc8bfc733b21333",
+          "score": 0.4783337712287903
+        },
+        {
+          "page_id": "4291e87feba1c3307fadc902d30bd0e43964adcc93ead64665880d7aba5dcc21",
+          "score": 0.45980212092399597
+        },
+        {
+          "page_id": "905957f018f7d48dd1a66d7e69c7aa49b486bcc51385fadcede458dfefd02f3a",
+          "score": 0.45769909024238586
+        },
+        {
+          "page_id": "dfe4d871d6fc5517f2b9a14e3178e27b6213ef20f3e655e334d20e258c965d75",
+          "score": 0.4569089412689209
+        },
+        {
+          "page_id": "b8f9001bfff1bfb0df80d2794405d1e67a7c354d0cd59c9416d5151fd00dd685",
+          "score": 0.4473394751548767
+        },
+        {
+          "page_id": "0d76f33fc66a7536fc32595679a2d7cdd63eeb150e25f5ce7fec53897b40322c",
+          "score": 0.4346686005592346
+        },
+        {
+          "page_id": "7e9a9c2578a6e601896f02df6efaa17a9a803e0e9e53b4c991985ad19dbee931",
+          "score": 0.429616242647171
+        },
+        {
+          "page_id": "3ceebaae8a2ad6e5f74581fa47d5fdbdd53e57bbe500d98dfc8019c36f557dfc",
+          "score": 0.42324936389923096
+        },
+        {
+          "page_id": "3d8e8b4e00c400ecbf4c6ecd28f279ccf8de8759126fad8222fc8e26c582a784",
+          "score": 0.4230220317840576
+        }
+      ],
+      "relevant_ranks": [
+        4
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.25,
+        "ndcg_at_10": 0.43067655807339306
+      }
+    },
+    {
+      "query_id": "PCM11-PHY-004",
+      "query": "If an energy calculation tells me how far a spring compresses but not how long the motion takes, what information is the energy method missing?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "8b52f0a5efa0bc80eda600df941910be4f1edd4bccf5cb827059bff521e8846a"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "8b52f0a5efa0bc80eda600df941910be4f1edd4bccf5cb827059bff521e8846a",
+          "score": 0.6530442237854004
+        },
+        {
+          "page_id": "2c7d90b13a80a9ddfde23b98e953564415e68eac12cabcd5fee6c9fa71fd5750",
+          "score": 0.5540297627449036
+        },
+        {
+          "page_id": "7f137de87b959bb9910e93fc911f0b01d5e73d1478d439eec1572f864052463f",
+          "score": 0.5429732799530029
+        },
+        {
+          "page_id": "fae3d3b2c3348ada8660b16dec798bef6fadbdc3f61a6ea0e0f18584eb54666e",
+          "score": 0.5050225257873535
+        },
+        {
+          "page_id": "acd96777df5f6c49b0c3eaece30ccf7b11eaca87ddaef839400a2f4938241bfc",
+          "score": 0.48840606212615967
+        },
+        {
+          "page_id": "93841f9dd7291208d91a142e63945b2b77bcf3669c0d6aae8c7c204001aa5a11",
+          "score": 0.4536077380180359
+        },
+        {
+          "page_id": "38fec4382761c6ccbebc2c82097f9add6209216c107bba01159b5d1aedbbcf52",
+          "score": 0.44985687732696533
+        },
+        {
+          "page_id": "fabf746c10c77f1b5569efd38aed2424539c940ef2fa88f63a1343f8440a26b0",
+          "score": 0.4255887269973755
+        },
+        {
+          "page_id": "73dbfd5bbc1d2b0d9eab80da758c9dcaa1b3a6b889c24955f40adbb8e98b420d",
+          "score": 0.41267791390419006
+        },
+        {
+          "page_id": "fd5bd956e84cd9af12a7724f5350a0e71e93ef18ebf3cc35ecc3c6c6ffea06d9",
+          "score": 0.40807682275772095
+        }
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0
+      }
+    },
+    {
+      "query_id": "PCM11-PHY-005",
+      "query": "When calculating angular momentum about a point, what determines its direction, and why is angular momentum more than just a magnitude?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "6a9f144995ae36ed1a171f67462d74b5f8cb4bc23bcaaa35e1dfafa7e887b588"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "865df9ca38095404eae06ebc228add5db8d69068d6a52f5889a64a42d0ebe253",
+          "score": 0.5596333742141724
+        },
+        {
+          "page_id": "00ea84433a3035e1dd573ef121d9b0cde68a315529ce7c00d8af61533ce38360",
+          "score": 0.536607027053833
+        },
+        {
+          "page_id": "3ceebaae8a2ad6e5f74581fa47d5fdbdd53e57bbe500d98dfc8019c36f557dfc",
+          "score": 0.5195608139038086
+        },
+        {
+          "page_id": "3b9470ab1890d9c93e41fa8ed61c6fcd9817349bb069dcaf3d8d66c9112542b8",
+          "score": 0.49699610471725464
+        },
+        {
+          "page_id": "a88c3e3422b9d82e7ccb92299fe78e76d7dcd12b9738446b1567160bad066913",
+          "score": 0.4604659676551819
+        },
+        {
+          "page_id": "6d35a449273c9b913a4610ecf9cf356fc0811695360faec2327e2110a71ef3fc",
+          "score": 0.4602283239364624
+        },
+        {
+          "page_id": "7e9a9c2578a6e601896f02df6efaa17a9a803e0e9e53b4c991985ad19dbee931",
+          "score": 0.44576483964920044
+        },
+        {
+          "page_id": "981161149737584b6479099b79863e27a6cc6cad20478915ddbc1d4f3c45180a",
+          "score": 0.4446718096733093
+        },
+        {
+          "page_id": "37fcfcb8a98f1f12009b9102efcaadc24ac86a72d3bdb4b0a63affccb94b8431",
+          "score": 0.44444605708122253
+        },
+        {
+          "page_id": "bb9556f77b41f9e05d3075e287599d731f8d8801005649fdd760212099411de8",
+          "score": 0.44155701994895935
+        }
+      ],
+      "relevant_ranks": [
+        14
+      ],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0,
+        "mrr_at_10": 0.0,
+        "ndcg_at_10": 0.0
+      }
+    },
+    {
+      "query_id": "PCM12-MAT-001",
+      "query": "Why is sin^-1(x) different from 1/sin(x), and why do inverse trigonometric functions need a chosen principal range?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "bb5bab476332e689a815844720727505ea0ebfe27fb5935c91a688fa292ccff7"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "0485e212174ca575eeb74e9c2b78097f692abf2dc188948ace20c2ea3d4f4fd0",
+          "score": 0.7064677476882935
+        },
+        {
+          "page_id": "5f5c7374a8228ea3bef410bfbb5652d5aeecca2549dba197ec128866de342637",
+          "score": 0.7010367512702942
+        },
+        {
+          "page_id": "bb5bab476332e689a815844720727505ea0ebfe27fb5935c91a688fa292ccff7",
+          "score": 0.6716033816337585
+        },
+        {
+          "page_id": "2a4dde7e60fc8188137e30a63ca374cf4f90d128a9607b2ac9532aaf9de6011a",
+          "score": 0.6460607051849365
+        },
+        {
+          "page_id": "cc5f90bb910d8838f6ccb1220f9de9bb218426b9e1b574e31f564b083c0ca9ed",
+          "score": 0.6025163531303406
+        },
+        {
+          "page_id": "511b82fd76ea84a435d366854e63da8c5b8308d3cbc42045b7947bcbdab4f8cc",
+          "score": 0.5962641835212708
+        },
+        {
+          "page_id": "00146f3a2ad0abd91802d8c2a9885d249654765aca2868de44a46dceae197753",
+          "score": 0.5763236880302429
+        },
+        {
+          "page_id": "20a1d6eb18152c1dabc87759bd8039b20b00e4481ed39d81c71d107c04694d7b",
+          "score": 0.5717896819114685
+        },
+        {
+          "page_id": "6b21b2ec9721763e7abadee5c314f67dbcd984f91713e32862bb24cf8518279e",
+          "score": 0.5479182004928589
+        },
+        {
+          "page_id": "81fc0f9e98b5b4662205be17b76cdfec02100e62dcced0651149e33ab7299db9",
+          "score": 0.5208567380905151
+        }
+      ],
+      "relevant_ranks": [
+        3
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.3333333333333333,
+        "ndcg_at_10": 0.5
+      }
+    },
+    {
+      "query_id": "PCM12-MAT-002",
+      "query": "What determinant condition tells me a square matrix is invertible, and how does its adjugate give the inverse?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "91d22f79b1b0b2f37da2ef996659d6b1c32579960fc738e778a07b2c305d3332"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "865afafcd1d587ecbac71cff4a138d7eb9e88d2970473c70c9921ef772e14f9c",
+          "score": 0.5803636312484741
+        },
+        {
+          "page_id": "275036fd15b5d3f6297bb462ab9bc75a545520458367867f159cee9da2ecfc92",
+          "score": 0.5759985446929932
+        },
+        {
+          "page_id": "eaa54b9e37a91d963c9ded952f3f0fdc0f3b1c6f93e62e65e66ebbfa5bd8a733",
+          "score": 0.5472743511199951
+        },
+        {
+          "page_id": "91d22f79b1b0b2f37da2ef996659d6b1c32579960fc738e778a07b2c305d3332",
+          "score": 0.5252478122711182
+        },
+        {
+          "page_id": "18e434645281989a060ab2d20030396876cc1775a743bc03aae34d941871aa29",
+          "score": 0.5194739103317261
+        },
+        {
+          "page_id": "b37646fa49cede49a7b42b2e8ff9a013ef79b023957177de38cfff77420c5e2b",
+          "score": 0.5163343548774719
+        },
+        {
+          "page_id": "734cb1f4989ac6d2417abd91b687152a4476609fa19a50dae41bca6881daa5f0",
+          "score": 0.4670323133468628
+        },
+        {
+          "page_id": "e78a0445cf33eb5ce5832cd0f0e51abf07b112b47d4b84d2cd41a81fbba51927",
+          "score": 0.4302653670310974
+        },
+        {
+          "page_id": "951ef1035c23f366b27f24685e20e140a5d7a338ecac4511c81ddb16d52496f3",
+          "score": 0.4258904457092285
+        },
+        {
+          "page_id": "0c9999e28c995c929aa2a545a132792aad3f3891dd8ca44b1fca3966012ac969",
+          "score": 0.42323029041290283
+        }
+      ],
+      "relevant_ranks": [
+        4
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.25,
+        "ndcg_at_10": 0.43067655807339306
+      }
+    },
+    {
+      "query_id": "PCM12-MAT-003",
+      "query": "If a function has a derivative at a point, what does that guarantee about continuity there, and what idea in the limit makes the implication work?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "48f4346a14972960d1e8ba892c90f2bf4bcf0ddf83988073b52d827187925b6e"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "ff7fd935b95180bb2591ec3cc9a2a3d717d6b5a98d8edb38ae710499c51581e9",
+          "score": 0.5789221525192261
+        },
+        {
+          "page_id": "cfe9dc0ae8c04d501273e7ebac35d5fdba9ced8a097fc449f7d71922d5822c75",
+          "score": 0.5684909820556641
+        },
+        {
+          "page_id": "720fb35caa0ba8e3423bcf01f9a628d8aa4ec482096531bdf118601063056c12",
+          "score": 0.5524937510490417
+        },
+        {
+          "page_id": "26155c034b2ea563c6d4c99be9a2d6468c732767e5bade1f105a4c510ca01d21",
+          "score": 0.5486381649971008
+        },
+        {
+          "page_id": "503bd7316f8ea03043e2e335c669f33b135b000ed2062b0486db4af8c3f60eb9",
+          "score": 0.5274568200111389
+        },
+        {
+          "page_id": "5c1db048a3b4e58d57164a561ef5a6e5365428a46a21656209a6716330594c79",
+          "score": 0.5219169855117798
+        },
+        {
+          "page_id": "aa40fc177a0d2bb5a3a43bb58ea26566c8ed4c44cb21bc7d1dcc83be7bb844d3",
+          "score": 0.49525490403175354
+        },
+        {
+          "page_id": "48f4346a14972960d1e8ba892c90f2bf4bcf0ddf83988073b52d827187925b6e",
+          "score": 0.48741066455841064
+        },
+        {
+          "page_id": "6cbec39b4c13527ad6487bd57f0fb44a34d49416f40c9770ed8b8b835c1b0e02",
+          "score": 0.4590975046157837
+        },
+        {
+          "page_id": "d5550aa7d11ed33cb1072e4539f4549fca80eede76e079ef7a04d2d08e973764",
+          "score": 0.4528365135192871
+        }
+      ],
+      "relevant_ranks": [
+        8
+      ],
+      "metrics": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.125,
+        "ndcg_at_10": 0.31546487678572877
+      }
+    },
+    {
+      "query_id": "PCM12-MAT-004",
+      "query": "At a stationary point, how can checking the sign of the derivative on either side help distinguish a local minimum from a local maximum?",
+      "decision": "uncertain",
+      "review_method": "codex_ai_page_review",
+      "status": "excluded_uncertain",
+      "excluded_reason": "decision_uncertain",
+      "relevant_page_ids": [
+        "9d0d7e5d7e9b05797b4550b2c6c75baaec0c55c30f6ca0689888f08fd39960c6",
+        "dcc317e12359ec129d4d09ece2fdc7f4570c5488f5f5bc24cbb3c314d634a81b",
+        "7897ffc0e756656e280e76da2d8ad7f70ddc37cd965173fc422be1c006781095"
+      ],
+      "metrics": null,
+      "ranked_pages": [],
+      "relevant_ranks": []
+    },
+    {
+      "query_id": "PCM12-MAT-005",
+      "query": "When finding an ellipse's area with horizontal strips, why can the first-quadrant contribution be multiplied by four, and how does the ellipse equation give the strip width?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "78328d338f2bdbf776d218f5b8ed1dec620af49c51a1e10c3d00312941363711"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "78328d338f2bdbf776d218f5b8ed1dec620af49c51a1e10c3d00312941363711",
+          "score": 0.581141471862793
+        },
+        {
+          "page_id": "09d9293dd9628da5e612a7061f4b58931609f17aa421c945c0bc21127f3162f8",
+          "score": 0.5766710042953491
+        },
+        {
+          "page_id": "2649c45453d689a221b1643a6b4a70aa869b8de5e2d5fca0e2d262b26ece66dd",
+          "score": 0.5750722289085388
+        },
+        {
+          "page_id": "afba051d21344aba7da4824841f8a6ec03b5b36666c136101a6b76432d8c62b9",
+          "score": 0.5398362278938293
+        },
+        {
+          "page_id": "f5e279c204bdfdb788e5e836942ff56e65f406345e1aff9eac062a689ab660a2",
+          "score": 0.5256660580635071
+        },
+        {
+          "page_id": "9f27b1cd98da8bc3ace4fcc628724aba05af5e353c3d9c780f2579823e96d648",
+          "score": 0.5223899483680725
+        },
+        {
+          "page_id": "43037fa0cd70ac0faf6ab799fd29aa9a39a7a67f55cd60cdf83d25544694a100",
+          "score": 0.5028791427612305
+        },
+        {
+          "page_id": "1646931f37d5e25c485c525c59db6c279196553d8131a5c010fbf31b0c475192",
+          "score": 0.4948512613773346
+        },
+        {
+          "page_id": "1b8007eeb3709fd25b6fe71cda17b04de0582497fb7fa37efe55522bcd6bc750",
+          "score": 0.4928724467754364
+        },
+        {
+          "page_id": "5ff5cc19157e467385e2b3039685aed924f84d3259cd64123404ee6585482caf",
+          "score": 0.4833834171295166
+        }
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0
+      }
+    },
+    {
+      "query_id": "PCM12-PHY-001",
+      "query": "A conductor surface is at one potential, yet the potential can change just outside it. What feature of the electric field explains that change?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "633ee4fcecc4e79532e02b424d75ff8ca0a8ab07b85447dab2a6b3d757d4e03c"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "1d0205c4679ece733635e09d1aaef0122573a563be23bf080b7a81b31f556940",
+          "score": 0.6105839014053345
+        },
+        {
+          "page_id": "63c04869c1e0038189edc57dc9633f94f92d9b317d5e8a8f3f3f80a9ee77bea0",
+          "score": 0.5516523122787476
+        },
+        {
+          "page_id": "77475498ebb489908443b8c36b4d797863b888e5aa07743cd0b3d529f7e6c796",
+          "score": 0.5253673791885376
+        },
+        {
+          "page_id": "633ee4fcecc4e79532e02b424d75ff8ca0a8ab07b85447dab2a6b3d757d4e03c",
+          "score": 0.4954722225666046
+        },
+        {
+          "page_id": "684c5c13da0b60248e9a0009ada8ca83efac07d182c4aee99d9df670477044a6",
+          "score": 0.48867282271385193
+        },
+        {
+          "page_id": "cd1aa8dfb9ceb702121376b8bf27d393cf1cf849c9a1a35f09ef2f46972abdb1",
+          "score": 0.48203641176223755
+        },
+        {
+          "page_id": "de73e8aeec78a8cd7ebd5850c21d5fd04806f6dcb9d01e8e78cd4930935da82f",
+          "score": 0.4704124331474304
+        },
+        {
+          "page_id": "5972c4cda40565473761d5acc74120fbd1f3fa051684cd9324a0a870617f4d10",
+          "score": 0.4494435489177704
+        },
+        {
+          "page_id": "c8bf955f3b1ac0c325e881643d3ccabb9921dd2ea464accedc91c03b8c43e2c4",
+          "score": 0.44886940717697144
+        },
+        {
+          "page_id": "7f7e83a942160e2f588713e9a4fa2cab565b5d979df765cf4575656a85be4d09",
+          "score": 0.44634661078453064
+        }
+      ],
+      "relevant_ranks": [
+        4
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.25,
+        "ndcg_at_10": 0.43067655807339306
+      }
+    },
+    {
+      "query_id": "PCM12-PHY-002",
+      "query": "A cell's \"electromotive force\" sounds like a mechanical push. What does emf actually measure in the cell description?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "71a7777480ca3c2ee4586386b24b6183ba14ccf1333cb7f84f91a97a3ac5d8b6"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "71a7777480ca3c2ee4586386b24b6183ba14ccf1333cb7f84f91a97a3ac5d8b6",
+          "score": 0.5752894878387451
+        },
+        {
+          "page_id": "1ba1bf08ddfafb201bcf207e6e45de6070e412655af4df67fd6c70b004d1949c",
+          "score": 0.4443497061729431
+        },
+        {
+          "page_id": "8773358cae988a8758ccfc6de7236e7f211e877506473b04e5ccf653c7583070",
+          "score": 0.42148953676223755
+        },
+        {
+          "page_id": "29e647a8a563ad0a22a3a17ba4d82ce47382025daffd8af16bc6672941e29b0d",
+          "score": 0.4152229428291321
+        },
+        {
+          "page_id": "31c85c8693abceb3ac0b170e147a26b6229f663ebda1ff5a1bf223897e2b4542",
+          "score": 0.4102803170681
+        },
+        {
+          "page_id": "be1e537a78be4d3de40fbb2502a09b14de6003502b0c7d0ec9420c45a8a9ed61",
+          "score": 0.40700221061706543
+        },
+        {
+          "page_id": "bb0b872ef04e585d2b6f010fa86aee5b59d62d0b897ced290d0f935d6ffba5da",
+          "score": 0.40613049268722534
+        },
+        {
+          "page_id": "774fde94b9e638c871ed384398106508e7c9b206e05edfe2e66b8092d45daee6",
+          "score": 0.4055192768573761
+        },
+        {
+          "page_id": "5972c4cda40565473761d5acc74120fbd1f3fa051684cd9324a0a870617f4d10",
+          "score": 0.3876188397407532
+        },
+        {
+          "page_id": "9532cd9adb1c9ddc79861625186d89eea0a0dbdc900ae9e516cc4468a0107615",
+          "score": 0.38112637400627136
+        }
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0
+      }
+    },
+    {
+      "query_id": "PCM12-PHY-003",
+      "query": "Why is it useful to picture a long solenoid as many closely spaced circular loops when reasoning about its magnetic field?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "d59c98f161d93482f573de74c413b954a7045846fb7bd6261569707772709ba3"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "d59c98f161d93482f573de74c413b954a7045846fb7bd6261569707772709ba3",
+          "score": 0.688097357749939
+        },
+        {
+          "page_id": "ec9f738cff175b07a7e7e2b50cac9a0a0337ed1cd10e9fa895bdacec33e95590",
+          "score": 0.670272946357727
+        },
+        {
+          "page_id": "d23f5449ccad9128477cacf0918598164909aa5a45d4a5d1ba520452864a6c4b",
+          "score": 0.59833824634552
+        },
+        {
+          "page_id": "a853170018822fcd364e036f831d431c803eb10aae772e1e7eccda5196f93d87",
+          "score": 0.588181734085083
+        },
+        {
+          "page_id": "4291e87feba1c3307fadc902d30bd0e43964adcc93ead64665880d7aba5dcc21",
+          "score": 0.5730652809143066
+        },
+        {
+          "page_id": "03b1538a0a58852008060f01b32a863fe09a81152c3f7a009b89776f3e86e81e",
+          "score": 0.5610954165458679
+        },
+        {
+          "page_id": "94ccc2a7ae691cf62dd0643547b35b2992d50f176b6542cd308a19380720b373",
+          "score": 0.5204958915710449
+        },
+        {
+          "page_id": "1782b8d944e89c782614a1860ba9b7dc9b9d280d4b04b838e9d6945e5a7f642e",
+          "score": 0.5180310010910034
+        },
+        {
+          "page_id": "a0adee4ca36804642b85ad9046e49a0bd4dd7273de2176b7f2fe2257bc28e16b",
+          "score": 0.5141414999961853
+        },
+        {
+          "page_id": "8d0302c72aeff8e237dc4bdc311f125cbf02306e871e825ea8dab5eab8a85dd1",
+          "score": 0.5011628866195679
+        }
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0
+      }
+    },
+    {
+      "query_id": "PCM12-PHY-004",
+      "query": "If the net magnetic flux through a closed surface is zero, does that mean the magnetic field vanishes everywhere on the surface? How does the monopole idea clarify this?",
+      "decision": "relevant",
+      "review_method": "codex_ai_page_review",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "a853170018822fcd364e036f831d431c803eb10aae772e1e7eccda5196f93d87",
+        "7fd44f13b63cf04f79b2d3cab7fa54ea2c00abaa14b2233de5fed3900c480551"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "45478784c3399aa82885bf8bc43fdfcfd5a18e79f70541c641c8dd358e500cb7",
+          "score": 0.6125982999801636
+        },
+        {
+          "page_id": "5d41c6435eb7eb02302c1df4b795a5326b00649c44578a4513242327dfc4b40a",
+          "score": 0.578781008720398
+        },
+        {
+          "page_id": "a853170018822fcd364e036f831d431c803eb10aae772e1e7eccda5196f93d87",
+          "score": 0.571016788482666
+        },
+        {
+          "page_id": "7fd44f13b63cf04f79b2d3cab7fa54ea2c00abaa14b2233de5fed3900c480551",
+          "score": 0.5686625242233276
+        },
+        {
+          "page_id": "84ab325b9338b8c22523da697e265b118dbe0e2708765baa13bd3c0168ed3a5c",
+          "score": 0.5355938076972961
+        },
+        {
+          "page_id": "88308f11c5990e56fc4abe470e746e64c1cc835f0f0cbb3485c9e5677a4c7f7c",
+          "score": 0.4896088242530823
+        },
+        {
+          "page_id": "ed7c80f1c74b6d21e00f562923e5fca5143d24a95be3608f8f0733b39e2ae276",
+          "score": 0.45432788133621216
+        },
+        {
+          "page_id": "633ee4fcecc4e79532e02b424d75ff8ca0a8ab07b85447dab2a6b3d757d4e03c",
+          "score": 0.4439905881881714
+        },
+        {
+          "page_id": "253915bbc2dfa875040fc88c038dace3c83813f57f0b8883e5f930549bdf2306",
+          "score": 0.4394323229789734
+        },
+        {
+          "page_id": "1ce5e3da4867ded5fe976fa85026c3e2e89f07a4d330d648f9063e68604fd800",
+          "score": 0.42386919260025024
+        }
+      ],
+      "relevant_ranks": [
+        3,
+        4
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 0.3333333333333333,
+        "ndcg_at_10": 0.5706417189553201
+      }
+    },
+    {
+      "query_id": "PCM12-PHY-005",
+      "query": "If a rotating conducting wheel has several spokes connecting axle to rim in parallel, does adding spokes increase the axle-to-rim induced voltage? What sets that voltage?",
+      "decision": "relevant",
+      "review_method": "inherited_ai_proposal",
+      "status": "evaluated",
+      "relevant_page_ids": [
+        "a0adee4ca36804642b85ad9046e49a0bd4dd7273de2176b7f2fe2257bc28e16b"
+      ],
+      "ranked_pages": [
+        {
+          "page_id": "a0adee4ca36804642b85ad9046e49a0bd4dd7273de2176b7f2fe2257bc28e16b",
+          "score": 0.5664029121398926
+        },
+        {
+          "page_id": "c693897b51cbc590aab6bc13c8e1a358361d41dac4e9790ccacc525b2a6dc8b4",
+          "score": 0.36875516176223755
+        },
+        {
+          "page_id": "fc248efd52692ff616c7a82ea0c3e60c9791a98081910f2b7218859868677065",
+          "score": 0.3470889925956726
+        },
+        {
+          "page_id": "29819bf34bd89c67e4b8f4dba2caba79e8a7a265f78699ca600d25b2b54943c3",
+          "score": 0.3120420575141907
+        },
+        {
+          "page_id": "eee7669f2cd8b067cfbc1cacff58ff2c3dc1047d64ee360810467b0c386972a8",
+          "score": 0.29355835914611816
+        },
+        {
+          "page_id": "c37a0b6e76de444049dd793133dd87718d846f19632d8078f0ca90f755dd4758",
+          "score": 0.26986271142959595
+        },
+        {
+          "page_id": "503df04f26f78e25c7f684602b819d41998f868e5e45f541b35e6cca90ae0979",
+          "score": 0.2618871033191681
+        },
+        {
+          "page_id": "ac3a95aad07a15e44a8b67ae7c8a761e3d4ebff771bb3bbd820eb48607f0092c",
+          "score": 0.26175716519355774
+        },
+        {
+          "page_id": "188b6408c6d2419774b9fff4f8183d3e84d7b3da88e7472e58830576f9e8a360",
+          "score": 0.25753724575042725
+        },
+        {
+          "page_id": "3664e8d260c4cbff2bc95af137fc2887070fbc1ec004e43537449e595edfcdda",
+          "score": 0.2538899779319763
+        }
+      ],
+      "relevant_ranks": [
+        1
+      ],
+      "metrics": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0,
+        "mrr_at_10": 1.0,
+        "ndcg_at_10": 1.0
+      }
+    }
+  ],
+  "empty_ranking_query_ids": [],
+  "runtime_seconds": 1.8593743999954313,
+  "validation": [
+    "Embedding matrix has shape [8023, 384], dtype float32, all finite values, and unit norms within 1e-4; query vectors have 384 dimensions and unit norms.",
+    "Embedding rows, chunk mapping rows, manifest chunk_count, and dense chunk rows agree: 8023.",
+    "All 8023 mapping IDs are unique and match dense chunk IDs in exact row order.",
+    "The eligible index contains 6014 chunks across 1615 pages; all 28 relevant ground-truth page IDs exist in it.",
+    "Only page IDs in the exact 1,615-ID BM25 eligible map were parsed for chunk text or scored; other chunk text was not decoded, encoded, or retrieved.",
+    "Page-level scores use the maximum chunk score; rankings and metrics count unique pages.",
+    "CSV and JSON rows are compared for IDs, statuses, labels, metrics, relevant ranks, and ranked pages.",
+    "CSV and JSON agree for all 25 per-query rows, including metrics and rankings."
+  ],
+  "sha256": {
+    "data/evaluation/pcm_queries_silver_v1.jsonl": "d5e44bee17f6a76ea10535a309e9d8997644935026c7d37e1a29c9132cc2bca7",
+    "reports/pcm_chapter_page_map_v2.json": "14361be735ad549c89388918e444444ff2de118b0da920386ae084d630bdf433",
+    "data/processed/retrieval_chunks_dense_v1/chunks_200.jsonl": "ec44ee92034fbeb51ee66c87a25369ee8c43e0c9813c6924e33d6ac782391c2d",
+    "data/processed/dense_index_v1/index_manifest.json": "f50c5db971cec2091428febf2d78e7626910353423556f57f4c983dd07ac6b33",
+    "data/processed/dense_index_v1/embeddings.npy": "2fd158f3f1fe0b7b9a60834dd57201b5020c7ee316376886bd4565ce08b766f5",
+    "data/processed/dense_index_v1/chunk_ids.jsonl": "d933959387eb69f7f47f6ad77b6c390092d34e71fb18f9982b8ecd85631266df",
+    "src/run_dense_baseline.py": "ed47d93f9ea639377fb4820dbe09b32a557b2b60edf697a5c53181a6f521364a"
+  }
+}

@@ -1,0 +1,1613 @@
+{
+  "report_title": "PCM NCERT Table of Contents Discovery v1",
+  "scope": "Class 11 and 12 Physics, Chemistry, and Mathematics. Source-PDF inventory only; no canonical page IDs are assigned.",
+  "discovery_method": {
+    "source_manifest": "data/manifest_books.csv",
+    "pdf_library": "PyMuPDF",
+    "contents_detection": "Actual contents pages were inspected. Local in-memory OCR resolved title glyph corruption on Class 11 Physics Part II contents pages 15-16.",
+    "protected_test_pages": "Known frozen held-out physical PDF pages were skipped during contents-page inspection. No evaluation question set or retrieval result was read.",
+    "chapter_title_rule": "Titles come from contents pages, including the cross-volume Class 11 Physics Part I contents in the Part II PDF. No sentence-start regex was used.",
+    "range_rule": "Except where labeled explicit, printed range endpoints are derived from the next listed chapter start or next end-matter start; they are not literal printed ranges.",
+    "physical_mapping_rule": "TOC locations are physical PDF page numbers. Printed chapter pagination is separate. Only directly evidenced printed-to-physical mappings are supplied; no canonical page-ID mapping is made."
+  },
+  "source_pdfs": [
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-1.pdf",
+      "edition": "reprint_2026-27",
+      "manifest_status": "active",
+      "manifest_page_count": 252,
+      "pdf_page_count": 252,
+      "manifest_sha256": "2be61c95e3c4726f9345418f2783415b26c799296c84d79614728e4273bf92e0",
+      "computed_sha256": "2be61c95e3c4726f9345418f2783415b26c799296c84d79614728e4273bf92e0",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.6",
+        "title": "",
+        "author": "",
+        "producer": "iLovePDF",
+        "creationDate": "",
+        "modDate": "D:20261106111615Z",
+        "encryption": null
+      },
+      "bookmarks": [
+        {
+          "level": 1,
+          "title": "kech106",
+          "destination_physical_pdf_page": 200
+        },
+        {
+          "level": 1,
+          "title": "Index",
+          "destination_physical_pdf_page": 247
+        }
+      ]
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-2.pdf",
+      "edition": "reprint_2026-27",
+      "manifest_status": "active",
+      "manifest_page_count": 108,
+      "pdf_page_count": 108,
+      "manifest_sha256": "537e2957f36eba5a198f40d9e656c5b4abb9d636c20eff71bb5e938c084031bb",
+      "computed_sha256": "537e2957f36eba5a198f40d9e656c5b4abb9d636c20eff71bb5e938c084031bb",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.7",
+        "title": "",
+        "author": "",
+        "producer": "iLovePDF",
+        "creationDate": "",
+        "modDate": "D:20261106112156Z",
+        "encryption": null
+      },
+      "bookmarks": []
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-11-Math.pdf",
+      "edition": "reprint_2026-27",
+      "manifest_status": "active",
+      "manifest_page_count": 376,
+      "pdf_page_count": 376,
+      "manifest_sha256": "c4e8d9160bafc4e55029483e2110e1cd3463600298ab748fc0aa434890c01cdc",
+      "computed_sha256": "c4e8d9160bafc4e55029483e2110e1cd3463600298ab748fc0aa434890c01cdc",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.6",
+        "title": "",
+        "author": "",
+        "producer": "iLovePDF",
+        "creationDate": "",
+        "modDate": "D:20261105203608Z",
+        "encryption": null
+      },
+      "bookmarks": []
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-11-Physics-Part-1.pdf",
+      "edition": "old_234p",
+      "manifest_status": "frozen_evidence",
+      "manifest_page_count": 234,
+      "pdf_page_count": 234,
+      "manifest_sha256": "8f572fb02e5865b18d219639e548a17a222817c0f35834b833828393666c46b1",
+      "computed_sha256": "8f572fb02e5865b18d219639e548a17a222817c0f35834b833828393666c46b1",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.5",
+        "title": "",
+        "author": "",
+        "producer": "GPL Ghostscript 9.06",
+        "creationDate": "D:20180209130727+05'30'",
+        "modDate": "D:20180209130727+05'30'",
+        "encryption": null
+      },
+      "bookmarks": []
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-11-Physics-Part-2.pdf",
+      "edition": "reprint_2026-27",
+      "manifest_status": "active",
+      "manifest_page_count": 164,
+      "pdf_page_count": 164,
+      "manifest_sha256": "2bc5f2f38c6755164a14e899358a20d219331cf1587be8b17227f5e944b24f65",
+      "computed_sha256": "2bc5f2f38c6755164a14e899358a20d219331cf1587be8b17227f5e944b24f65",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.6",
+        "title": "",
+        "author": "",
+        "producer": "iLovePDF",
+        "creationDate": "",
+        "modDate": "D:20261106112711Z",
+        "encryption": null
+      },
+      "bookmarks": []
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-1.pdf",
+      "edition": "reprint_2026-27",
+      "manifest_status": "active",
+      "manifest_page_count": 172,
+      "pdf_page_count": 172,
+      "manifest_sha256": "5834a598500406f45b4087c33e9b7769138885646061a68c3e9a90869ed8e5a7",
+      "computed_sha256": "5834a598500406f45b4087c33e9b7769138885646061a68c3e9a90869ed8e5a7",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.6",
+        "title": "",
+        "author": "",
+        "producer": "Pdftools SDK",
+        "creationDate": "",
+        "modDate": "D:20261105204243Z",
+        "encryption": null
+      },
+      "bookmarks": []
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-2.pdf",
+      "edition": "reprint_2026-27",
+      "manifest_status": "active",
+      "manifest_page_count": 164,
+      "pdf_page_count": 164,
+      "manifest_sha256": "52a83f64c338396574f31f043aa98623faa901651463b1c144f42dd25dc8749b",
+      "computed_sha256": "52a83f64c338396574f31f043aa98623faa901651463b1c144f42dd25dc8749b",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.6",
+        "title": "",
+        "author": "",
+        "producer": "Pdftools SDK",
+        "creationDate": "",
+        "modDate": "D:20261105204557Z",
+        "encryption": null
+      },
+      "bookmarks": []
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-1.pdf",
+      "edition": "reprint_2026-27",
+      "manifest_status": "active",
+      "manifest_page_count": 236,
+      "pdf_page_count": 236,
+      "manifest_sha256": "55ada3f6f46e75b89c7f8813ba50ed17607c2b0f9e916e54057ce201da913d50",
+      "computed_sha256": "55ada3f6f46e75b89c7f8813ba50ed17607c2b0f9e916e54057ce201da913d50",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.6",
+        "title": "",
+        "author": "",
+        "producer": "Pdftools SDK",
+        "creationDate": "",
+        "modDate": "D:20261105204646Z",
+        "encryption": null
+      },
+      "bookmarks": []
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-2.pdf",
+      "edition": "reprint_2026-27",
+      "manifest_status": "active",
+      "manifest_page_count": 248,
+      "pdf_page_count": 248,
+      "manifest_sha256": "613107f5aadbf86dc906048c4de46c478db2f3461f5c620ddcf060a77a223b17",
+      "computed_sha256": "613107f5aadbf86dc906048c4de46c478db2f3461f5c620ddcf060a77a223b17",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.4",
+        "title": "",
+        "author": "",
+        "producer": "Pdftools SDK",
+        "creationDate": "",
+        "modDate": "D:20261105204732Z",
+        "encryption": null
+      },
+      "bookmarks": [
+        {
+          "level": 1,
+          "title": "Chapter 11",
+          "destination_physical_pdf_page": 187
+        },
+        {
+          "level": 1,
+          "title": "385-386",
+          "destination_physical_pdf_page": 195
+        },
+        {
+          "level": 1,
+          "title": "387",
+          "destination_physical_pdf_page": 197
+        },
+        {
+          "level": 1,
+          "title": "388-393",
+          "destination_physical_pdf_page": 198
+        }
+      ]
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-12-Physics-Part-1.pdf",
+      "edition": "reprint_2026-27",
+      "manifest_status": "active",
+      "manifest_page_count": 236,
+      "pdf_page_count": 236,
+      "manifest_sha256": "b526a034493d3babd9d618426bd28533bd883c9ee56af7ff4a2c44cfc6235e64",
+      "computed_sha256": "b526a034493d3babd9d618426bd28533bd883c9ee56af7ff4a2c44cfc6235e64",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.6",
+        "title": "",
+        "author": "",
+        "producer": "Pdftools SDK",
+        "creationDate": "",
+        "modDate": "D:20261105204826Z",
+        "encryption": null
+      },
+      "bookmarks": [
+        {
+          "level": 1,
+          "title": "Untitled",
+          "destination_physical_pdf_page": 118
+        }
+      ]
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-12-Physics-Part-2.pdf",
+      "edition": "reprint_2026-27",
+      "manifest_status": "active",
+      "manifest_page_count": 152,
+      "pdf_page_count": 152,
+      "manifest_sha256": "1773fd08fa0d72b92078e06353b2d568725f61396d780ba52dd19d2d9f2d5a4f",
+      "computed_sha256": "1773fd08fa0d72b92078e06353b2d568725f61396d780ba52dd19d2d9f2d5a4f",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.6",
+        "title": "",
+        "author": "",
+        "producer": "Pdftools SDK",
+        "creationDate": "",
+        "modDate": "D:20261105204911Z",
+        "encryption": null
+      },
+      "bookmarks": []
+    },
+    {
+      "source_pdf": "data/raw_pdfs_new/NCERT-Class-11-Physics-Part-1_143p.pdf",
+      "edition": "new_143p",
+      "manifest_status": "active",
+      "manifest_page_count": 143,
+      "pdf_page_count": 143,
+      "manifest_sha256": "224e6b4e21c5701c84fdccab885b0e15d212509b73e3720c7fd64d6716928be8",
+      "computed_sha256": "224e6b4e21c5701c84fdccab885b0e15d212509b73e3720c7fd64d6716928be8",
+      "sha256_matches_manifest": true,
+      "pdf_metadata": {
+        "format": "PDF 1.6",
+        "title": "",
+        "author": "",
+        "producer": "iLovePDF",
+        "creationDate": "",
+        "modDate": "D:20261114033952Z",
+        "encryption": null
+      },
+      "bookmarks": [
+        {
+          "level": 1,
+          "title": "Chapter-6",
+          "destination_physical_pdf_page": 92
+        },
+        {
+          "level": 1,
+          "title": "107",
+          "destination_physical_pdf_page": 107
+        },
+        {
+          "level": 1,
+          "title": "108",
+          "destination_physical_pdf_page": 108
+        },
+        {
+          "level": 1,
+          "title": "109",
+          "destination_physical_pdf_page": 109
+        },
+        {
+          "level": 1,
+          "title": "110",
+          "destination_physical_pdf_page": 110
+        }
+      ]
+    }
+  ],
+  "books": [
+    {
+      "class": 11,
+      "subject": "Chemistry",
+      "volumes": [
+        {
+          "part": "Part I",
+          "source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-1.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-1.pdf",
+          "toc_physical_pdf_pages": [
+            29,
+            30,
+            31
+          ],
+          "inventory_kind": "active_volume",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Some Basic Concepts of Chemistry",
+              "printed_page_range": {
+                "start": 1,
+                "end": 28
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 2,
+              "title": "Structure of Atom",
+              "printed_page_range": {
+                "start": 29,
+                "end": 73
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 3,
+              "title": "Classification of Elements and Periodicity in Properties",
+              "printed_page_range": {
+                "start": 74,
+                "end": 99
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 4,
+              "title": "Chemical Bonding and Molecular Structure",
+              "printed_page_range": {
+                "start": 100,
+                "end": 135
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 5,
+              "title": "Thermodynamics",
+              "printed_page_range": {
+                "start": 136,
+                "end": 167
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 6,
+              "title": "Equilibrium",
+              "printed_page_range": {
+                "start": 168,
+                "end": 214
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": []
+        },
+        {
+          "part": "Part II",
+          "source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-2.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-2.pdf",
+          "toc_physical_pdf_pages": [
+            9
+          ],
+          "inventory_kind": "active_volume",
+          "chapters": [
+            {
+              "number": 7,
+              "title": "Redox Reactions",
+              "printed_page_range": {
+                "start": 235,
+                "end": 255
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 8,
+              "title": "Organic Chemistry ? Some Basic Principles and Techniques",
+              "printed_page_range": {
+                "start": 256,
+                "end": 294
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 9,
+              "title": "Hydrocarbons",
+              "printed_page_range": {
+                "start": 295,
+                "end": 327
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": [
+            {
+              "source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-2.pdf",
+              "physical_pdf_page": 10,
+              "role": "repeated Part I contents summary; not Part II chapter entries"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": 11,
+      "subject": "Mathematics",
+      "volumes": [
+        {
+          "part": "Single volume",
+          "source_pdf": "data/raw_pdfs/NCERT-Class-11-Math.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-11-Math.pdf",
+          "toc_physical_pdf_pages": [
+            52,
+            53,
+            54,
+            55
+          ],
+          "inventory_kind": "active_volume",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Sets",
+              "printed_page_range": {
+                "start": 1,
+                "end": 23
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": 64,
+              "physical_mapping_status": "directly_observed_chapter_opener_high"
+            },
+            {
+              "number": 2,
+              "title": "Relations and Functions",
+              "printed_page_range": {
+                "start": 24,
+                "end": 42
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 3,
+              "title": "Trigonometric Functions",
+              "printed_page_range": {
+                "start": 43,
+                "end": 75
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 4,
+              "title": "Complex Numbers and Quadratic Equations",
+              "printed_page_range": {
+                "start": 76,
+                "end": 88
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 5,
+              "title": "Linear Inequalities",
+              "printed_page_range": {
+                "start": 89,
+                "end": 99
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 6,
+              "title": "Permutations and Combinations",
+              "printed_page_range": {
+                "start": 100,
+                "end": 125
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 7,
+              "title": "Binomial Theorem",
+              "printed_page_range": {
+                "start": 126,
+                "end": 134
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 8,
+              "title": "Sequences and Series",
+              "printed_page_range": {
+                "start": 135,
+                "end": 150
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 9,
+              "title": "Straight Lines",
+              "printed_page_range": {
+                "start": 151,
+                "end": 175
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 10,
+              "title": "Conic Sections",
+              "printed_page_range": {
+                "start": 176,
+                "end": 207
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 11,
+              "title": "Introduction to Three Dimensional Geometry",
+              "printed_page_range": {
+                "start": 208,
+                "end": 216
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 12,
+              "title": "Limits and Derivatives",
+              "printed_page_range": {
+                "start": 217,
+                "end": 256
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 13,
+              "title": "Statistics",
+              "printed_page_range": {
+                "start": 257,
+                "end": 288
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 14,
+              "title": "Probability",
+              "printed_page_range": {
+                "start": 289,
+                "end": 313
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": []
+        }
+      ]
+    },
+    {
+      "class": 11,
+      "subject": "Physics",
+      "volumes": [
+        {
+          "part": "Part I",
+          "source_pdf": "data/raw_pdfs_new/NCERT-Class-11-Physics-Part-1_143p.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-11-Physics-Part-2.pdf",
+          "toc_physical_pdf_pages": [
+            14
+          ],
+          "inventory_kind": "active_volume",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Units and Measurements",
+              "printed_page_range": {
+                "start": 1,
+                "end": 12
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_cross_volume_TOC_title_start_medium_derived_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 2,
+              "title": "Motion in a Straight Line",
+              "printed_page_range": {
+                "start": 13,
+                "end": 36
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_cross_volume_TOC_title_start_medium_derived_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 3,
+              "title": "Motion in a Plane",
+              "printed_page_range": {
+                "start": 37,
+                "end": 48
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_cross_volume_TOC_title_start_medium_derived_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 4,
+              "title": "Laws of Motion",
+              "printed_page_range": {
+                "start": 49,
+                "end": 70
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_cross_volume_TOC_title_start_medium_derived_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 5,
+              "title": "Work, Energy and Power",
+              "printed_page_range": {
+                "start": 71,
+                "end": 91
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_cross_volume_TOC_title_start_medium_derived_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 6,
+              "title": "System of Particles and Rotational Motion",
+              "printed_page_range": {
+                "start": 92,
+                "end": 126
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_cross_volume_TOC_title_start_medium_derived_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 7,
+              "title": "Gravitation",
+              "printed_page_range": {
+                "start": 127,
+                "end": 143
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_cross_volume_TOC_title_start_medium_derived_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": []
+        },
+        {
+          "part": "Part II",
+          "source_pdf": "data/raw_pdfs/NCERT-Class-11-Physics-Part-2.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-11-Physics-Part-2.pdf",
+          "toc_physical_pdf_pages": [
+            15,
+            16
+          ],
+          "inventory_kind": "active_volume",
+          "chapters": [
+            {
+              "number": 8,
+              "title": "Mechanical Properties of Solids",
+              "printed_page_range": {
+                "start": 167,
+                "end": 179
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "medium_OCR_title_high_start_medium_derived_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 9,
+              "title": "Mechanical Properties of Fluids",
+              "printed_page_range": {
+                "start": 180,
+                "end": 201
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "medium_OCR_title_high_start_medium_derived_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 10,
+              "title": "Thermal Properties of Matter",
+              "printed_page_range": {
+                "start": 202,
+                "end": 225
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 11,
+              "title": "Thermodynamics",
+              "printed_page_range": {
+                "start": 226,
+                "end": 243
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 12,
+              "title": "Kinetic Theory",
+              "printed_page_range": {
+                "start": 244,
+                "end": 258
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 13,
+              "title": "Oscillations",
+              "printed_page_range": {
+                "start": 259,
+                "end": 277
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 14,
+              "title": "Waves",
+              "printed_page_range": {
+                "start": 278,
+                "end": 299
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": [
+            {
+              "source_pdf": "data/raw_pdfs/NCERT-Class-11-Physics-Part-2.pdf",
+              "physical_pdf_page": 14,
+              "role": "cross-volume Part I contents; supplies active 143-page Part I entries"
+            }
+          ]
+        },
+        {
+          "part": "Part I, old 234-page edition",
+          "source_pdf": "data/raw_pdfs/NCERT-Class-11-Physics-Part-1.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-11-Physics-Part-1.pdf",
+          "toc_physical_pdf_pages": [
+            2,
+            3,
+            4
+          ],
+          "inventory_kind": "frozen_historical_evidence",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Physical World",
+              "printed_page_range": {
+                "start": 1,
+                "end": 15
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 2,
+              "title": "Units and Measurements",
+              "printed_page_range": {
+                "start": 16,
+                "end": 38
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 3,
+              "title": "Motion in a Straight Line",
+              "printed_page_range": {
+                "start": 39,
+                "end": 64
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 4,
+              "title": "Motion in a Plane",
+              "printed_page_range": {
+                "start": 65,
+                "end": 88
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 5,
+              "title": "Laws of Motion",
+              "printed_page_range": {
+                "start": 89,
+                "end": 113
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 6,
+              "title": "Work, Energy and Power",
+              "printed_page_range": {
+                "start": 114,
+                "end": 140
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 7,
+              "title": "System of Particles and Rotational Motion",
+              "printed_page_range": {
+                "start": 141,
+                "end": 182
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 8,
+              "title": "Gravitation",
+              "printed_page_range": {
+                "start": 183,
+                "end": 202
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": []
+        }
+      ]
+    },
+    {
+      "class": 12,
+      "subject": "Chemistry",
+      "volumes": [
+        {
+          "part": "Part I",
+          "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-1.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-1.pdf",
+          "toc_physical_pdf_pages": [
+            31,
+            32
+          ],
+          "inventory_kind": "active_volume",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Solutions",
+              "printed_page_range": {
+                "start": 1,
+                "end": 30
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 2,
+              "title": "Electrochemistry",
+              "printed_page_range": {
+                "start": 31,
+                "end": 60
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 3,
+              "title": "Chemical Kinetics",
+              "printed_page_range": {
+                "start": 61,
+                "end": 88
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 4,
+              "title": "The d-and f-Block Elements",
+              "printed_page_range": {
+                "start": 89,
+                "end": 117
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 5,
+              "title": "Coordination Compounds",
+              "printed_page_range": {
+                "start": 118,
+                "end": 140
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": []
+        },
+        {
+          "part": "Part II",
+          "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-2.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-2.pdf",
+          "toc_physical_pdf_pages": [
+            19,
+            20
+          ],
+          "inventory_kind": "active_volume",
+          "chapters": [
+            {
+              "number": 6,
+              "title": "Haloalkanes and Haloarenes",
+              "printed_page_range": {
+                "start": 159,
+                "end": 192
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 7,
+              "title": "Alcohols, Phenols and Ethers",
+              "printed_page_range": {
+                "start": 193,
+                "end": 226
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 8,
+              "title": "Aldehydes, Ketones and Carboxylic Acids",
+              "printed_page_range": {
+                "start": 227,
+                "end": 258
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 9,
+              "title": "Amines",
+              "printed_page_range": {
+                "start": 259,
+                "end": 280
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 10,
+              "title": "Biomolecules",
+              "printed_page_range": {
+                "start": 281,
+                "end": 302
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": [
+            {
+              "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-2.pdf",
+              "physical_pdf_page": 18,
+              "role": "repeated Part I contents summary"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": 12,
+      "subject": "Mathematics",
+      "volumes": [
+        {
+          "part": "Part I",
+          "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-1.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-1.pdf",
+          "toc_physical_pdf_pages": [
+            49,
+            50
+          ],
+          "inventory_kind": "active_volume",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Relations and Functions",
+              "printed_page_range": {
+                "start": 1,
+                "end": 17
+              },
+              "range_basis": "explicit_in_cross_volume_contents_summary",
+              "status": "high_explicit_TOC_range",
+              "physical_pdf_start_page": 51,
+              "physical_mapping_status": "inferred_from_adjacent_printed_page_sequence_medium"
+            },
+            {
+              "number": 2,
+              "title": "Inverse Trigonometric Functions",
+              "printed_page_range": {
+                "start": 18,
+                "end": 33
+              },
+              "range_basis": "explicit_in_cross_volume_contents_summary",
+              "status": "high_explicit_TOC_range",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 3,
+              "title": "Matrices",
+              "printed_page_range": {
+                "start": 34,
+                "end": 75
+              },
+              "range_basis": "explicit_in_cross_volume_contents_summary",
+              "status": "high_explicit_TOC_range",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 4,
+              "title": "Determinants",
+              "printed_page_range": {
+                "start": 76,
+                "end": 103
+              },
+              "range_basis": "explicit_in_cross_volume_contents_summary",
+              "status": "high_explicit_TOC_range",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 5,
+              "title": "Continuity and Differentiability",
+              "printed_page_range": {
+                "start": 104,
+                "end": 146
+              },
+              "range_basis": "explicit_in_cross_volume_contents_summary",
+              "status": "high_explicit_TOC_range",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 6,
+              "title": "Application of Derivatives",
+              "printed_page_range": {
+                "start": 147,
+                "end": 186
+              },
+              "range_basis": "explicit_in_cross_volume_contents_summary",
+              "status": "high_explicit_TOC_range",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": [
+            {
+              "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-2.pdf",
+              "physical_pdf_page": 32,
+              "role": "cross-volume Part I contents summary with explicit printed page ranges"
+            }
+          ]
+        },
+        {
+          "part": "Part II",
+          "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-2.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-2.pdf",
+          "toc_physical_pdf_pages": [
+            33,
+            34
+          ],
+          "inventory_kind": "active_volume",
+          "chapters": [
+            {
+              "number": 7,
+              "title": "Integrals",
+              "printed_page_range": {
+                "start": 225,
+                "end": 291
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": 35,
+              "physical_mapping_status": "directly_observed_chapter_opener_high"
+            },
+            {
+              "number": 8,
+              "title": "Application of Integrals",
+              "printed_page_range": {
+                "start": 292,
+                "end": 299
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 9,
+              "title": "Differential Equations",
+              "printed_page_range": {
+                "start": 300,
+                "end": 337
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 10,
+              "title": "Vector Algebra",
+              "printed_page_range": {
+                "start": 338,
+                "end": 376
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 11,
+              "title": "Three Dimensional Geometry",
+              "printed_page_range": {
+                "start": 377,
+                "end": 393
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 12,
+              "title": "Linear Programming",
+              "printed_page_range": {
+                "start": 394,
+                "end": 405
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 13,
+              "title": "Probability",
+              "printed_page_range": {
+                "start": 406,
+                "end": 438
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": [
+            {
+              "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-2.pdf",
+              "physical_pdf_page": 32,
+              "role": "Part I contents summary; Part II detailed contents are pages 33-34"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class": 12,
+      "subject": "Physics",
+      "volumes": [
+        {
+          "part": "Part I",
+          "source_pdf": "data/raw_pdfs/NCERT-Class-12-Physics-Part-1.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-12-Physics-Part-1.pdf",
+          "toc_physical_pdf_pages": [
+            19,
+            20,
+            21
+          ],
+          "inventory_kind": "active_volume",
+          "chapters": [
+            {
+              "number": 1,
+              "title": "Electric Charges and Fields",
+              "printed_page_range": {
+                "start": 1,
+                "end": 44
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 2,
+              "title": "Electrostatic Potential and Capacitance",
+              "printed_page_range": {
+                "start": 45,
+                "end": 80
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 3,
+              "title": "Current Electricity",
+              "printed_page_range": {
+                "start": 81,
+                "end": 106
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 4,
+              "title": "Moving Charges and Magnetism",
+              "printed_page_range": {
+                "start": 107,
+                "end": 135
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 5,
+              "title": "Magnetism and Matter",
+              "printed_page_range": {
+                "start": 136,
+                "end": 153
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 6,
+              "title": "Electromagnetic Induction",
+              "printed_page_range": {
+                "start": 154,
+                "end": 176
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 7,
+              "title": "Alternating Current",
+              "printed_page_range": {
+                "start": 177,
+                "end": 200
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 8,
+              "title": "Electromagnetic Waves",
+              "printed_page_range": {
+                "start": 201,
+                "end": 214
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": []
+        },
+        {
+          "part": "Part II",
+          "source_pdf": "data/raw_pdfs/NCERT-Class-12-Physics-Part-2.pdf",
+          "toc_source_pdf": "data/raw_pdfs/NCERT-Class-12-Physics-Part-2.pdf",
+          "toc_physical_pdf_pages": [
+            26,
+            27,
+            28
+          ],
+          "inventory_kind": "active_volume",
+          "chapters": [
+            {
+              "number": 9,
+              "title": "Ray Optics and Optical Instruments",
+              "printed_page_range": {
+                "start": 221,
+                "end": 254
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 10,
+              "title": "Wave Optics",
+              "printed_page_range": {
+                "start": 255,
+                "end": 273
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 11,
+              "title": "Dual Nature of Radiation and Matter",
+              "printed_page_range": {
+                "start": 274,
+                "end": 289
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 12,
+              "title": "Atoms",
+              "printed_page_range": {
+                "start": 290,
+                "end": 305
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 13,
+              "title": "Nuclei",
+              "printed_page_range": {
+                "start": 306,
+                "end": 322
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            },
+            {
+              "number": 14,
+              "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+              "printed_page_range": {
+                "start": 323,
+                "end": 343
+              },
+              "range_basis": "derived_from_next_TOC_start_or_end_matter",
+              "status": "high_title_start_medium_end",
+              "physical_pdf_start_page": null,
+              "physical_mapping_status": "not_confidently_mapped_in_this_discovery"
+            }
+          ],
+          "supplemental_contents_pages": [
+            {
+              "source_pdf": "data/raw_pdfs/NCERT-Class-12-Physics-Part-2.pdf",
+              "physical_pdf_page": 25,
+              "role": "repeated Part I contents summary"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "duplicate_archival_copy": {
+    "source_pdf": "data/raw_pdfs_old/NCERT-Class-11-Physics-Part-1_234p.pdf",
+    "edition": "old_234p",
+    "status": "archive_only",
+    "sha256": "8f572fb02e5865b18d219639e548a17a222817c0f35834b833828393666c46b1",
+    "same_sha256_as": "data/raw_pdfs/NCERT-Class-11-Physics-Part-1.pdf",
+    "note": "Same-byte copy of frozen historical Physics Part I; not a separate edition."
+  },
+  "printed_to_physical_examples": [
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-11-Math.pdf",
+      "printed_page": 1,
+      "physical_pdf_page": 64,
+      "confidence": "high",
+      "basis": "Chapter 1 opener and consecutive printed pagination; answers and front matter precede the body."
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-1.pdf",
+      "printed_page": 2,
+      "physical_pdf_page": 52,
+      "confidence": "high",
+      "basis": "Printed page number visible in page header; physical page 51 is chapter opening/epigraph."
+    },
+    {
+      "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-2.pdf",
+      "printed_page": 225,
+      "physical_pdf_page": 35,
+      "confidence": "high",
+      "basis": "Chapter 7 opener carries printed page 225."
+    }
+  ],
+  "ambiguous_or_missing_mappings": [
+    {
+      "case": "Most chapter printed ranges are not mapped page-by-page to physical PDF pages.",
+      "reason": "PDFs include front matter, answers, appendices, and cross-volume TOCs in nontrivial order. Numeric tokens in contents pages create false matches. Printed ranges must not be treated as PDF intervals."
+    },
+    {
+      "case": "Active Class 11 Physics Part I new_143p has no contents page in its own file.",
+      "reason": "Titles and starts come from physical page 14 of companion Part II. Its own PDF begins with chapter content. Cross-volume contents says ?Units and Measurements?; active chapter opener says ?Units and Measurement?."
+    },
+    {
+      "case": "Class 11 Physics Part I old_234p differs from active new_143p.",
+      "reason": "Frozen old TOC has Chapter 1 Physical World and Chapter 8 Gravitation; active part I begins Units and Measurement and follows a different rationalized sequence."
+    },
+    {
+      "case": "Class 11 Physics Part II text layer corrupts chapter 8 and 9 titles.",
+      "reason": "Titles read from in-memory OCR on the actual contents-page images; manual visual confirmation recommended."
+    }
+  ],
+  "recommended_manual_verification": [
+    "Visually verify OCR-read Class 11 Physics Part II chapter 8 and 9 titles on physical PDF pages 15-16.",
+    "Confirm singular/plural Units and Measurement(s) discrepancy for active Class 11 Physics Part I.",
+    "Build a separate printed-page-to-physical-page map for each PDF and edition before assigning ranges to corpus pages.",
+    "Keep old 234-page Physics Part I separate from active 143-page edition.",
+    "Confirm active 143-page Physics Part I is complete despite having no contents/front matter."
+  ],
+  "coverage_summary": {
+    "class_subject_combinations": 6,
+    "active_chapter_or_unit_entries": 74,
+    "historical_old_physics_entries": 8,
+    "unresolved_active_chapter_inventory": "Active Class 11 Physics Part I own-PDF TOC absent; inventory recovered from companion Part II TOC; verify title discrepancy."
+  },
+  "restriction_incident": {
+    "description": "During a preliminary page-header summary pass, the first few extracted lines were inadvertently read from two protected held-out physical PDF pages, despite later contents-page scans skipping protected pages.",
+    "pages": [
+      {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Math.pdf",
+        "physical_pdf_page": 37
+      },
+      {
+        "source_pdf": "data/raw_pdfs_new/NCERT-Class-11-Physics-Part-1_143p.pdf",
+        "physical_pdf_page": 14
+      }
+    ],
+    "use_in_discovery": "These snippets were not used to identify chapters, titles, ranges, or mappings in this report. No further text was read from those pages."
+  }
+}

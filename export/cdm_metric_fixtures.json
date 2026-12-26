@@ -1,0 +1,22 @@
+[
+  {
+    "img_id": "must_match_1",
+    "gt": "x^2",
+    "pred": "x^{2}"
+  },
+  {
+    "img_id": "must_differ_1",
+    "gt": "v^{2}",
+    "pred": "v_{2}"
+  },
+  {
+    "img_id": "must_differ_2",
+    "gt": "K = \\frac{I \\omega^{2}}{2}",
+    "pred": "K = \\frac{I \\omega}{2}"
+  },
+  {
+    "img_id": "must_differ_3",
+    "gt": "\\overline{v}",
+    "pred": "\\vec{v}"
+  }
+]

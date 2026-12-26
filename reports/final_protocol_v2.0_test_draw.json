@@ -1,0 +1,36 @@
+{
+  "protocol": "docs/final_protocol_v2.0.md",
+  "protocol_sha256": "1a441b5b4ec69625f2f2347fa4ae7d7903f5977f14bd45ee51739671d230bd84",
+  "seed": 20261115,
+  "generator": "numpy.random.Generator(PCG64)",
+  "sample_manifest_sha256": "fe04e941f9f448883b68f842a85728e9dc5d469f2bdd85a6df5d1297a4c230f8",
+  "book_manifest_sha256": "5d165febd293aa64c6f2727581e8d551e06b95cc707d2993fc384380fc97c8ed",
+  "pool_counts": {
+    "Chemistry": 5,
+    "Math": 5,
+    "Physics_new_143p": 5
+  },
+  "selected_page_ids_by_stratum": {
+    "Chemistry": [
+      "11_Chemistry_2_p50",
+      "11_Chemistry_2_p49",
+      "12_Chemistry_2_p20",
+      "12_Chemistry_1_p82",
+      "12_Chemistry_2_p25"
+    ],
+    "Math": [
+      "11_Math_1_p185",
+      "12_Math_1_p92",
+      "12_Math_1_p112",
+      "12_Math_2_p58",
+      "11_Math_1_p37"
+    ],
+    "Physics_new_143p": [
+      "11_Physics_1n_p14",
+      "11_Physics_1n_p66",
+      "11_Physics_1n_p39",
+      "11_Physics_1n_p40",
+      "11_Physics_1n_p72"
+    ]
+  }
+}

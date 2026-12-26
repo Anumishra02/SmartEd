@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import uuid
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -37,9 +38,18 @@ class QuizSessionManager:
                     submitted INTEGER NOT NULL DEFAULT 0,
                     submission_answers TEXT,
                     evaluation_results TEXT,
+                    owner_id TEXT,
+                    submitted_at TEXT,
                     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
                 );
             """)
+            connection.execute("BEGIN IMMEDIATE")
+            columns = {row["name"] for row in connection.execute("PRAGMA table_info(quiz_sessions)")}
+            if "owner_id" not in columns:
+                connection.execute("ALTER TABLE quiz_sessions ADD COLUMN owner_id TEXT")
+            if "submitted_at" not in columns:
+                connection.execute("ALTER TABLE quiz_sessions ADD COLUMN submitted_at TEXT")
+            connection.execute("CREATE INDEX IF NOT EXISTS quiz_sessions_owner ON quiz_sessions(owner_id, submitted)")
             connection.commit()
         finally:
             connection.close()
@@ -47,7 +57,8 @@ class QuizSessionManager:
     def create_session(self, subject: str | dict[str, Any] = "Physics", grade: int = 11,
                        quiz_result: dict[str, Any] | None = None,
                        *, question_count: int = 5, question_type: str = "mcq",
-                       difficulty: str = "medium", topic: str | None = None) -> dict[str, Any]:
+                       difficulty: str = "medium", topic: str | None = None,
+                       owner_id: str | None = None) -> dict[str, Any]:
         if isinstance(subject, dict):
             quiz_result = subject
             subject = "Physics"
@@ -77,9 +88,9 @@ class QuizSessionManager:
         connection = self._connect()
         try:
             connection.execute(
-                "INSERT INTO quiz_sessions (session_id, public_quiz, answer_keys) VALUES (?, ?, ?)",
+                "INSERT INTO quiz_sessions (session_id, public_quiz, answer_keys, owner_id) VALUES (?, ?, ?, ?)",
                 (session_id, json.dumps(public_quiz, ensure_ascii=False),
-                 json.dumps(answer_key, ensure_ascii=False)),
+                 json.dumps(answer_key, ensure_ascii=False), owner_id),
             )
             connection.commit()
         finally:
@@ -87,12 +98,12 @@ class QuizSessionManager:
         return {"status": "ok", "session_id": session_id,
                 "quiz": public_quiz, "evidence_page_ids": quiz_result.get("evidence_page_ids", [])}
 
-    def get_quiz(self, session_id: str) -> dict[str, Any]:
+    def get_quiz(self, session_id: str, *, owner_id: str | None = None) -> dict[str, Any]:
         connection = self._connect()
         try:
             row = connection.execute(
-                "SELECT public_quiz, submitted FROM quiz_sessions WHERE session_id = ?",
-                (session_id,),
+                "SELECT public_quiz, submitted FROM quiz_sessions WHERE session_id = ? AND owner_id IS ?",
+                (session_id, owner_id),
             ).fetchone()
         finally:
             connection.close()
@@ -102,14 +113,14 @@ class QuizSessionManager:
         return {"status": "ok", "session_id": session_id,
                 "submitted": bool(row["submitted"]), "quiz": quiz}
 
-    def submit_answers(self, session_id: str, answers: dict[str, Any]) -> dict[str, Any]:
+    def submit_answers(self, session_id: str, answers: dict[str, Any], *, owner_id: str | None = None) -> dict[str, Any]:
         if not isinstance(answers, dict):
             raise ValueError("answers must be an object keyed by question_id")
         connection = self._connect()
         try:
             row = connection.execute(
-                "SELECT public_quiz, answer_keys, submitted FROM quiz_sessions WHERE session_id = ?",
-                (session_id,),
+                "SELECT public_quiz, answer_keys, submitted FROM quiz_sessions WHERE session_id = ? AND owner_id IS ?",
+                (session_id, owner_id),
             ).fetchone()
             if row is None:
                 raise KeyError("Quiz session not found")
@@ -139,21 +150,25 @@ class QuizSessionManager:
             payload = {"status": "ok", "session_id": session_id,
                        "submitted": True, "score": total, "maximum_score": maximum,
                        "evaluations": evaluations}
-            connection.execute(
-                "UPDATE quiz_sessions SET submitted = 1, submission_answers = ?, evaluation_results = ? WHERE session_id = ?",
-                (json.dumps(answers, ensure_ascii=False), json.dumps(payload, ensure_ascii=False), session_id),
+            updated = connection.execute(
+                "UPDATE quiz_sessions SET submitted = 1, submission_answers = ?, evaluation_results = ?, submitted_at = ? "
+                "WHERE session_id = ? AND owner_id IS ? AND submitted = 0",
+                (json.dumps(answers, ensure_ascii=False), json.dumps(payload, ensure_ascii=False),
+                 datetime.now(timezone.utc).isoformat(sep=" "), session_id, owner_id),
             )
+            if updated.rowcount != 1:
+                raise ValueError("This quiz session has already been submitted")
             connection.commit()
         finally:
             connection.close()
         return payload
 
-    def get_feedback(self, session_id: str) -> dict[str, Any]:
+    def get_feedback(self, session_id: str, *, owner_id: str | None = None) -> dict[str, Any]:
         connection = self._connect()
         try:
             row = connection.execute(
-                "SELECT submitted, evaluation_results FROM quiz_sessions WHERE session_id = ?",
-                (session_id,),
+                "SELECT submitted, evaluation_results FROM quiz_sessions WHERE session_id = ? AND owner_id IS ?",
+                (session_id, owner_id),
             ).fetchone()
         finally:
             connection.close()

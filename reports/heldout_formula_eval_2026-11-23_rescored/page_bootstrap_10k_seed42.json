@@ -1,0 +1,42 @@
+{
+  "interval": "95% percentile (2.5th and 97.5th percentiles)",
+  "method": "page-level cluster bootstrap; sample 15 page rows with replacement; equations remain grouped by page",
+  "per_page_results_sha256": "c980f885104882906612d1b87ef43fe8eaa3ff9578ff34e9c25b6d63236cbbf5",
+  "readers": {
+    "docling": {
+      "automatic_matches": 8,
+      "automatic_normalized_recall": 0.049079754601226995,
+      "automatic_recall_bootstrap_95": [
+        0.0,
+        0.11905156102175964
+      ],
+      "gold_equations": 163,
+      "human_correct": 51,
+      "human_recall": 0.3128834355828221,
+      "human_recall_bootstrap_95": [
+        0.20245398773006135,
+        0.39496057682332186
+      ],
+      "pages": 15
+    },
+    "mineru_kit_local_vlm": {
+      "automatic_matches": 8,
+      "automatic_normalized_recall": 0.049079754601226995,
+      "automatic_recall_bootstrap_95": [
+        0.008064516129032258,
+        0.10526315789473684
+      ],
+      "gold_equations": 163,
+      "human_correct": 52,
+      "human_recall": 0.31901840490797545,
+      "human_recall_bootstrap_95": [
+        0.23204309392265193,
+        0.4201249387555119
+      ],
+      "pages": 15
+    }
+  },
+  "replicates": 10000,
+  "scored_utc": "2026-11-24T23:59:22+00:00",
+  "seed": 42
+}

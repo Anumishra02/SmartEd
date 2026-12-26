@@ -101,7 +101,7 @@ class RAGPipeline:
                                   modality=modality, evidence=context["evidence"], citations=citations,
                                   answer=generated.get("answer"), explanation=generated.get("explanation"),
                                   provider=type(self.generator).__name__,
-                                  model=getattr(self.generator, "text_model", None),
+                                  model=getattr(self.generator, "vision_model" if modality == "image" else "text_model", None),
                                   visual_observations=generated.get("visual_observations", visual_observations))
         return self._response(status=status, question=question, subject=subject, grade=grade,
                               modality=modality, evidence=context["evidence"], citations=context["citations"],

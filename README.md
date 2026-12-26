@@ -1,130 +1,274 @@
-# Formula extraction evaluation
+# Personalized SmartEd — Multimodal AI Learning Assistant
 
-## Goal
+Personalized SmartEd is a local learning platform for **NCERT Class 11–12 Physics, Chemistry, and Mathematics (PCM)**. It includes a study library, original chapter knowledge checks, textbook evidence, revision, and a student progress dashboard.
 
-This project compares local formula candidates from Docling and MinerU on selected Physics, Chemistry, and Mathematics textbook pages. It separates automatic normalized-string matching from human judgments about mathematical correctness. A separate, fixed-query experiment evaluates retrieval for Class 11 Chemistry chapters.
-
-Source PDFs, page images, extracted textbook text, and other NCERT-derived content are local inputs and are not included in the repository. The `.gitignore` excludes these files and the audit key.
-
-## Pipeline
-
-1. Select development and held-out test pages from the manifests. The test IDs, final gold, and protocol are frozen and hash-checked before scoring.
-2. Run local Docling and MinerU extraction on the selected pages. Candidate arrays are retained with extraction records and source hashes.
-3. Score each page with the frozen one-to-one normalized-string scorer. This is an automatic notation match, not a semantic judgment.
-4. Adjudicate each test gold equation as `correct`, `wrong`, or `not_found`; calculate human recall and compare it with the automatic result.
-5. Run the independently registered Chemistry retrieval experiment over its fixed query set and report query-bootstrap intervals.
-
-The final test gold contains 163 equations across 15 pages (including one page with no equations). The same 15-page, 163-equation denominator is used for each reader.
-
-## Formula results
-
-The automatic-status match is a normalized-string metric. The automatic test result of **8/163 (4.91%)** for each reader does not measure semantic equivalence. Human results are reported separately. Wilson intervals are equation-level; bootstrap intervals resample pages with replacement (10,000 replicates, seed 42).
-
-| Split / reader | Coverage | Gold / candidates | Automatic exact normalized matches | Automatic recall (95% Wilson; page bootstrap) | Human correct / denominator | Human recall (95% Wilson; page bootstrap) |
-|---|---:|---:|---:|---:|---:|---:|
-| Dev, Docling (historical) | 9/9 | 33 / 42 | 4 | 0.121 (intervals not recorded) | Not adjudicated | — |
-| Dev, MinerU (historical common coverage) | 7/9 | 26 / 141 | 8 | 0.308 (intervals not recorded) | Not adjudicated | — |
-| Test, Docling | 15/15 | 163 / 82 | 8 | 0.049 (0.025–0.094; 0.000–0.119) | 51/163 | 0.313 (0.247–0.388; 0.202–0.395) |
-| Test, MinerU | 15/15 | 163 / 78 | 8 | 0.049 (0.025–0.094; 0.008–0.105) | 52/163 | 0.319 (0.252–0.394; 0.232–0.420) |
-
-Candidate counts for the test are in the scorer artifacts; the table leaves them blank because candidate totals are not comparable to the gold-equation denominator. The development result (MinerU 25/26) and held-out test result (about 32%) come from different protocols, including gold completeness, extraction method, OCR setting, and judge; see below.
-
-| Test precision sample | Correct / sampled | Precision (95% Wilson) |
-|---|---:|---:|
-| Docling | 20/40 | 0.500 (0.352–0.648) |
-| MinerU | 25/40 | 0.625 (0.470–0.758) |
-
-The official held-out scorer output is `reports/heldout_formula_eval_2026-11-23/aggregate_results.json`. A separately written `_rescored` output was checked against it; per-reader human counts, automatic-status counts, and precision-sample counts are identical. In the 40-candidate precision samples, Docling returned 16 fragments; MinerU returned 5 fragments and 5 duplicates.
-
-### Blind audit
-
-The blinded 40-row second-review sheet is `reports/heldout_formula_eval_2026-11-23/audit_sheet.html`; its identity and existing-label mapping is in the locally ignored `audit_key.csv`. Audit agreement, binary Cohen's kappa, and the Wilson interval are pending the reviewer’s exported labels.
-
-| Audit measure | Result |
-|---|---|
-| Rows reviewed | [pending] |
-| Correct/not-correct agreement | [pending] |
-| Cohen's kappa | [pending] |
-| 95% Wilson interval for agreement | [pending] |
-
-### Exploratory breakdowns (not pre-registered)
-
-The following union and subset results are exploratory, not pre-registered. They use only the saved human adjudication rows. Intervals are 95% percentile intervals from 10,000 page bootstrap resamples (seed 42); estimates are correct / gold equations. The paired Chemistry difference is Docling minus MinerU.
-
-| Metric | Reader / group | Correct / gold | Recall or difference (95% page bootstrap) |
-|---|---|---:|---:|
-| Union recall | Either reader, all subjects | 75/163 | 0.460 (0.345–0.568) |
-| Subject recall | Docling, Chemistry | 1/25 | 0.040 (0.000–0.143) |
-| Subject recall | Docling, Math | 15/50 | 0.300 (0.152–0.396) |
-| Subject recall | Docling, Physics | 35/88 | 0.398 (0.308–0.493) |
-| Subject recall | MinerU, Chemistry | 7/25 | 0.280 (0.143–0.600) |
-| Subject recall | MinerU, Math | 16/50 | 0.320 (0.143–0.442) |
-| Subject recall | MinerU, Physics | 29/88 | 0.330 (0.234–0.500) |
-| Equation type recall | Docling, display | 38/106 | 0.358 (0.198–0.495) |
-| Equation type recall | Docling, inline | 13/57 | 0.228 (0.091–0.362) |
-| Equation type recall | MinerU, display | 42/106 | 0.396 (0.270–0.522) |
-| Equation type recall | MinerU, inline | 10/57 | 0.175 (0.070–0.319) |
-| Paired Chemistry difference | Docling minus MinerU | −6/25 | −0.240 (−0.600–0.000) |
-
-Machine-readable values are in `results/heldout/extra_breakdown.csv`. Similarity is only an automatic diagnostic, not a human label: among the 223 human-labeled misses, 183 have closest-candidate similarity strictly below 0.5 (185 are at or below 0.5).
-
-## Retrieval results
-
-Retrieval uses 72 fixed queries. A triggered-relevant query has at least one relevant page whose native text meets the registered mixed-case trigger. There are 29 triggered-relevant queries and 43 other queries. Intervals below are 95% percentile intervals from 10,000 query bootstrap resamples (seed 20261118).
-
-| System | Text | Query subset | Recall@5 (95% bootstrap) | MRR (95% bootstrap) |
-|---|---|---|---:|---:|
-| BM25 | Native | Triggered-relevant (n=29) | 0.527 (0.411–0.650) | 0.787 (0.677–0.891) |
-| BM25 | Native | Other (n=43) | 0.519 (0.430–0.608) | 0.770 (0.670–0.864) |
-| BM25 | Repaired | Triggered-relevant (n=29) | 0.507 (0.399–0.623) | 0.744 (0.629–0.856) |
-| BM25 | Repaired | Other (n=43) | 0.510 (0.423–0.599) | 0.748 (0.642–0.846) |
-| MiniLM | Native | Triggered-relevant (n=29) | 0.294 (0.206–0.389) | 0.571 (0.422–0.722) |
-| MiniLM | Native | Other (n=43) | 0.331 (0.247–0.418) | 0.456 (0.348–0.567) |
-| MiniLM | Repaired | Triggered-relevant (n=29) | 0.367 (0.261–0.480) | 0.670 (0.527–0.809) |
-| MiniLM | Repaired | Other (n=43) | 0.334 (0.251–0.420) | 0.451 (0.346–0.563) |
-
-## Development versus test comparability
-
-- **Gold completeness:** The test transcription was confirmed complete, frozen, and hash-checked for all 15 pages. Development gold is a separate, earlier working set; its transcription completeness was not certified by the final-test freeze. Historical MinerU dev coverage was 7/9 pages, so its dev result uses a smaller common-coverage denominator than Docling.
-- **Extraction methods:** Test Docling candidates are `FormulaItem` items from a one-page conversion. Test MinerU candidates are `middle_json` blocks of type `equation`; inline math embedded in ordinary text blocks is not included. Dev Docling also selected `FormulaItem` items. Historical dev MinerU candidates were parsed from MinerU Markdown using display `$$...$$` and inline `$...$` delimiters. Thus dev MinerU could include inline formulas that the held-out test extraction omitted.
-- **OCR settings:** Test Docling used `do_ocr=False`. In the dev Docling run, the known broken Physics book was flattened and processed with full-page OCR; the other dev pages used no OCR. Historical dev MinerU used Markdown output with OCR mode `ocr`; test MinerU used `middle_json` with `--ocr-mode auto`. These setting and candidate-type differences limit direct dev-to-test comparison.
-- **Judge and metric:** Development results are automatic normalized-string matches used during development; there is no corresponding human adjudication result. Test results include the same frozen automatic scorer plus separate human labels. Human correctness does not replace or modify the automatic score.
-
-## Limits
-
-- The held-out formula set is small (15 pages) and covers only the selected books, editions, and subjects.
-- Normalized-string matching can miss equivalent notation and can accept only exact normalized forms; it is not a proof of semantic correctness.
-- Reader outputs differ in coverage and extraction granularity, particularly for inline formulas.
-- Retrieval is measured on a fixed 72-query Class 11 Chemistry set and a 305-page corpus; results do not establish performance for other books or subjects.
-- Blind-audit agreement is pending exported labels.
-
-## Reproduction
-
-Run commands from the repository root in the existing virtual environment. Source books and derived page content must remain local.
+The project combines hybrid retrieval, evidence-grounded tutoring, and persistent assessment sessions. Start the app from the repository root with the existing virtual environment.
 
 ```powershell
-# Reproduce the already-frozen test extraction only when explicitly authorized;
-# it is not necessary to reproduce the checked-in reports.
-.\venv\Scripts\python.exe .\src\extraction\final_formula_evaluation_v2.py score `
-  --run-dir .\reports\heldout_formula_eval_2026-11-23
-
-# Reproduce the recorded retrieval analysis from the registered inputs.
-.\venv\Scripts\python.exe .\src\extraction\chem11_retrieval_v1.py
-
-# After the blind audit export is saved as audit_labels_filled.csv:
-.\venv\Scripts\python.exe .\src\extraction\score_blind_audit.py
+& .\venv\Scripts\python.exe -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
 ```
 
-The scorer refuses to overwrite existing results. To score the existing labels into a fresh directory, copy the frozen run metadata first and provide the completed CSVs:
+Open [SmartEd](http://127.0.0.1:8765). The chapter notes, question bank, and progress tracking work offline. The approved local NCERT assets power source-page reading and evidence search where available. Live generated answers and photo tutoring require a configured provider. [Platform guide and engineering assessment](docs/learning_platform.md)
+
+## Contents
+
+- [Problem and goal](#problem-and-goal)
+- [Current capabilities](#current-capabilities)
+- [Architecture](#architecture)
+- [Retrieval approach](#retrieval-approach)
+- [Development retrieval results](#development-retrieval-results)
+- [Quiz engine](#quiz-engine)
+- [Repository structure](#repository-structure)
+- [Setup](#setup)
+- [Provider configuration](#provider-configuration)
+- [Local data and index requirements](#local-data-and-index-requirements)
+- [Testing and evaluation status](#testing-and-evaluation-status)
+- [Limitations](#limitations)
+- [Roadmap](#roadmap)
+
+## Problem and goal
+
+Students often need more than a generic answer. They need explanations grounded in their prescribed textbook, practice questions that match the topic and difficulty, feedback on their answers, and a way to identify topics that need revision.
+
+SmartEd is being developed around this learning loop:
+
+1. A student submits a doubt.
+2. The retrieval layer finds relevant textbook evidence.
+3. The RAG layer builds a context from the retrieved evidence.
+4. A configured generation provider can use that context to produce an answer with references.
+5. The quiz engine can create an assessment from retrieved evidence.
+6. Submitted answers are evaluated and stored in a quiz session.
+7. Missed chapter checks populate a revision queue. Activity and original question-bank results inform the progress dashboard.
+
+The intended input modalities include text and images. Voice input/output is a future extension, not a current working feature.
+
+## Current capabilities
+
+### Implemented
+
+- **PCM corpus preparation:** A local NCERT corpus was prepared with 2,211 page records across Class 11 and Class 12 Physics, Chemistry, and Mathematics. The source material and derived corpus are not included in this repository.
+- **Hybrid retrieval:** BM25 lexical retrieval and MiniLM dense retrieval are combined with page-level Reciprocal Rank Fusion (RRF).
+- **Evidence construction:** Retrieved pages are assembled into context with available class, subject, chapter, page-number, and page-ID metadata.
+- **Retrieval filtering:** Retrieval is restricted to the eligible, mapped page set. Restricted records are excluded.
+- **Citation validation:** The RAG pipeline checks that cited evidence corresponds to the supplied retrieval context.
+- **Generation interface:** A provider interface and environment-based OpenAI-compatible provider configuration are present.
+- **Image input validation:** Image input handling and validation interfaces are present.
+- **Quiz generation interface:** The quiz engine supports MCQ and short-answer question workflows using retrieved evidence.
+- **Answer evaluation:** Deterministic MCQ option matching, normalized exact-match short-answer evaluation, and rubric-based partial credit are supported. A semantic evaluator can be supplied through the evaluator interface; semantic grading is not claimed as active by default.
+- **Quiz sessions:** SQLite-backed session management stores quiz state and separates answer keys from the pre-submission question view. Duplicate submissions are prevented, and feedback is made available after submission.
+- **Unavailable-provider handling:** When a generation provider is not configured, the system reports generation as unavailable instead of inventing a generated answer or quiz.
+
+### Public deployment and evaluation
+
+- A public school deployment still needs managed sign-in, account recovery, privacy controls, and operations support.
+- Live text and photo tutoring require provider configuration and separate model-quality evaluation.
+- Subject practice estimates need longitudinal calibration before they can support mastery claims.
+
+## Architecture
+
+The current code is organized as a modular Python backend:
+
+```text
+Student request
+      |
+      v
+RAG pipeline
+      |
+      +--> Hybrid retriever
+      |       |
+      |       +--> BM25 lexical retrieval
+      |       |
+      |       +--> MiniLM dense retrieval
+      |       |
+      |       +--> Page-level Reciprocal Rank Fusion
+      |
+      v
+Eligible evidence and context builder
+      |
+      v
+Generation provider interface
+      |
+      v
+Answer / unavailable status with evidence references
+
+
+Quiz request
+      |
+      v
+Quiz engine
+      |
+      +--> Retrieve eligible evidence
+      +--> Request question generation from provider
+      +--> Validate question structure and evidence references
+      |
+      v
+Quiz session manager (SQLite)
+      |
+      +--> Keep answer key separate before submission
+      +--> Evaluate submitted answers
+      +--> Return feedback after submission
+```
+
+This is a **modular monolith**. The current repository does not implement a microservices deployment.
+
+## Retrieval approach
+
+SmartEd uses three retrieval components:
+
+1. **BM25:** Sparse lexical retrieval for matching terms and textbook wording.
+2. **MiniLM embeddings:** Dense semantic retrieval using `sentence-transformers/all-MiniLM-L6-v2`.
+3. **Reciprocal Rank Fusion:** Combines the rankings from BM25 and dense retrieval. The selected development configuration uses page-level RRF with `k = 60`.
+
+The selected hybrid configuration is BM25 with 400-token chunks, MiniLM dense retrieval, and page-level RRF (`k=60`). Results are deduplicated at page level and filtered to the eligible mapped page set.
+
+## Development retrieval results
+
+The following are the recorded results on the project's **24 usable development queries**. One uncertain query was excluded. The labels were AI-assisted silver labels; they were not human-verified held-out test labels.
+
+| Retrieval system                          |   Recall@5 |  Recall@10 |     MRR@10 |    nDCG@10 |
+| ----------------------------------------- | ---------: | ---------: | ---------: | ---------: |
+| BM25, 400-token chunks                    |     0.6875 |     0.7917 |     0.5307 |     0.5792 |
+| BM25, 600-token chunks                    |     0.7083 |     0.7708 |     0.4973 |     0.5521 |
+| BM25, 800-token chunks                    |     0.6667 |     0.7708 |     0.5016 |     0.5572 |
+| MiniLM dense baseline                     |     0.6458 |     0.8333 |     0.4546 |     0.5504 |
+| **Hybrid BM25-400 + MiniLM + RRF (k=60)** | **0.7500** | **0.8542** | **0.6076** | **0.6597** |
+
+The selected hybrid configuration improved all four reported metrics over the corresponding BM25-400 baseline and the dense baseline.
+
+**How to interpret these results:**
+
+- These are development results, not a final independent benchmark.
+- The query labels were AI-assisted and have not been fully human-verified.
+- There is no human-verified held-out retrieval test set represented by this table.
+- The results should not be interpreted as a guarantee of answer correctness or learning improvement.
+
+## Quiz engine
+
+The quiz package provides the backend workflow for evidence-grounded assessments.
+
+Current supported behavior includes:
+
+- MCQ and short-answer question types.
+- Configurable question count, class, subject, topic/chapter, and difficulty.
+- Retrieval of eligible evidence before generation.
+- Validation of generated question structure and evidence references.
+- Deterministic MCQ option matching.
+- Normalized exact-match short-answer evaluation.
+- Rubric-based partial credit.
+- Handling of missing or invalid answers.
+- SQLite-backed quiz sessions.
+- Separation of answer keys from the question view before submission.
+- Prevention of duplicate submissions.
+- Feedback returned after submission.
+
+The default practice route draws from the original question bank. The optional generation route uses the evidence-grounded quiz engine and requires a configured provider.
+
+## Repository structure
+
+```text
+SmartEd/
+├── .gitignore
+├── README.md
+├── requirements.txt
+└── src/
+    ├── api/              # Student API, browser UI, curriculum and progress
+    ├── rag/
+    │   ├── __init__.py
+    │   ├── context_builder.py
+    │   ├── generator.py
+    │   ├── image_input.py
+    │   ├── pipeline.py
+    │   └── retriever.py
+    └── quiz/
+        ├── __init__.py
+        ├── engine.py
+        ├── evaluator.py
+        └── session.py
+```
+
+## Setup
+
+The commands below use Windows PowerShell. Run them from the repository root.
+
+### 1. Create and activate a virtual environment
 
 ```powershell
-$repro = '.\reports\heldout_formula_eval_2026-11-23_reproduction'
-New-Item -ItemType Directory $repro
-Copy-Item .\reports\heldout_formula_eval_2026-11-23\run_metadata.json "$repro\run_metadata.json"
-.\venv\Scripts\python.exe .\src\extraction\final_formula_evaluation_v2.py score `
-  --run-dir $repro `
-  --adjudication-csv .\reports\heldout_formula_eval_2026-11-23\human_adjudication_filled.csv `
-  --precision-csv .\reports\heldout_formula_eval_2026-11-23\precision_adjudication_filled.csv
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
-The final formula protocol and retrieval query set are frozen; no new protocol version is introduced by this README.
+### 2. Install dependencies
+
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+The dependency versions are pinned to the versions used in the development environment. PyTorch and Sentence Transformers are large dependencies; installation time and disk usage can be significant.
+
+### 3. Configure optional generation
+
+Set the provider variables in the server process or use a local secrets manager. The platform guide describes the optional text and vision settings and the data sent for provider requests. [Provider and server setup](docs/learning_platform.md#run-and-use)
+
+## Provider configuration
+
+The provider reads the following environment variables.
+
+| Variable                 | Purpose                                                                |
+| ------------------------ | ---------------------------------------------------------------------- |
+| `OPENAI_API_KEY`         | API key for the configured OpenAI-compatible provider                  |
+| `OPENAI_TEXT_MODEL`      | Text-generation model identifier                                       |
+| `OPENAI_VISION_MODEL`    | Vision model identifier, if a compatible vision workflow is configured |
+| `OPENAI_BASE_URL`        | Optional provider-compatible API base URL                              |
+| `OPENAI_TIMEOUT_SECONDS` | Optional request timeout                                               |
+
+A valid provider account, model access, and configuration are required for live generation. No API key is included in this repository.
+
+The presence of a provider interface does not by itself demonstrate that live text or vision generation works. Verify provider configuration and run an end-to-end check before describing those features as operational.
+
+## Local data and index requirements
+
+The NCERT source PDFs, extracted page text, page images, retrieval chunks, embeddings, and local indexes are intentionally excluded from this public repository.
+
+The development corpus contains 2,211 page records:
+
+| Dimension   |     Count |
+| ----------- | --------: |
+| Class 11    |     1,027 |
+| Class 12    |     1,184 |
+| Physics     |       682 |
+| Chemistry   |       678 |
+| Mathematics |       851 |
+| **Total**   | **2,211** |
+
+The local runtime uses the approved corpus and retrieval assets at the paths expected by the retriever. The build scripts under `src/` operate on local source material. The original chapter notes, offline practice, and progress tracking are available without these assets.
+
+## Testing and evaluation status
+
+Before the platform release, the repository recorded the following backend test results.
+
+| Test scope                      |    Result |
+| ------------------------------- | --------: |
+| RAG and image-input phase suite | 12 passed |
+| Quiz phase suite                | 14 passed |
+| Full project test suite         | 75 passed |
+
+The full-suite run used a project-local pytest temporary directory. These results demonstrate software behavior covered by the tests; they are **not model accuracy scores**, and they do not prove that a live provider is configured.
+
+The platform integration suite covers a browser-scoped profile, private quiz ownership, feedback, revision, and concurrent submission protection. The local browser verification exercised navigation, practice, and original page rendering on desktop and mobile.
+
+## Limitations
+
+- Textbook coverage depends on the approved local edition and page map. Nine Class 12 Chemistry chapters currently have original study material and no mapped textbook pages.
+- The question bank provides one introductory check per chapter. Difficulty is configurable for provider-generated practice.
+- Browser profiles are local to the SmartEd server and browser session.
+- Development retrieval metrics come from a small AI-assisted query set. A public release needs independent content and model evaluation.
+
+## Roadmap
+
+1. Expand the original practice bank by topic and difficulty and review the NCERT coverage gaps.
+2. Evaluate generated text and image answers with human-verified evidence and notation checks.
+3. Calibrate practice estimates and measure revision effectiveness with delayed recall.
+4. Add managed identity and deployment controls for a school release.
+- **Student workspace:** FastAPI and a browser interface for 74 chapters, saved lessons, offline practice, evidence search, progress, and scheduled revision.
+- **Student sessions:** Browser-scoped profiles and persistent SQLite history, including owner-scoped assessment access.

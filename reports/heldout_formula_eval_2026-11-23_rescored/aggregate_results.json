@@ -1,0 +1,876 @@
+{
+  "adjudication_sha256": {
+    "human_adjudication_csv": "15fa791afe2e16e391bf77acec12ef03ea6a23ddbf78d11d6b94dacc488c2948",
+    "precision_adjudication_csv": "f77100830b60b026f631f5087a4c6cf4ecac02496e4bae36e938eb99f20123ab"
+  },
+  "metadata": {
+    "adjudication_immutable_sha256": {
+      "docling:11_Chemistry_2_p49:11_Chemistry_2_p49_eq1": "cbcfcd271b531368e52faeeadd84917fa4ea81993cf6bbcbe6080da063c8c0d3",
+      "docling:11_Chemistry_2_p49:11_Chemistry_2_p49_eq2": "f095ce41b14371e42b0febf51e8ea54ad5e6e499f0391f22fc2e3e19e3c88c67",
+      "docling:11_Chemistry_2_p49:11_Chemistry_2_p49_eq3": "c8f6116f9270dbb96000f86bc95e89897e8bf569cea65756d938419c6f2c1575",
+      "docling:11_Chemistry_2_p49:11_Chemistry_2_p49_eq4": "946141727bef8bb79a2f7b382089fae49a4d2855ee3f085ff682af7b0600f2ed",
+      "docling:11_Chemistry_2_p49:11_Chemistry_2_p49_eq5": "02df0e7efe0cdd4baad3610db9fb22c0150be12a069e7862c06e65b60cdb9d6a",
+      "docling:11_Chemistry_2_p49:11_Chemistry_2_p49_eq6": "2239212ea363b242632aab6122f7b5f0a366233ea77b19fd4775cc0555f02cd7",
+      "docling:11_Chemistry_2_p50:11_Chemistry_2_p50_eq1": "f40412491a48f5e6095233dc26eb9f939e8630660a97ef17f52892bbff41db1d",
+      "docling:11_Math_1_p185:11_Math_1_p185_eq1": "34b69309729d3be89907685a95c4d6a45603b8ad4ad92d1210f5cf9453dfb78b",
+      "docling:11_Math_1_p185:11_Math_1_p185_eq2": "46569296887b9a7373a181dea85f39df9c0dfc7f83531d468d1e145ee82bae23",
+      "docling:11_Math_1_p185:11_Math_1_p185_eq3": "2d765e6f73519be5013ce570b76cfe901a1c6acf51bdf3dfed397994cbdff6d4",
+      "docling:11_Math_1_p185:11_Math_1_p185_eq4": "2737da6de3267777f556c15446952064dd7494e4c6736822854d5d478dc9b42a",
+      "docling:11_Math_1_p185:11_Math_1_p185_eq5": "3a187cbe6b9ba2e7407e091817d8c17d394b8ca60f28a16027626156e7c940df",
+      "docling:11_Math_1_p185:11_Math_1_p185_eq6": "a232c3db96321bd177c1de399ea1f870f14728844e9918395050d265deedffa8",
+      "docling:11_Math_1_p185:11_Math_1_p185_eq7": "688146e1e91bc6414ab9d60b2962efae74326e3e694e75fbadb627a497e7763d",
+      "docling:11_Math_1_p185:11_Math_1_p185_eq8": "d68390dfd7396048a51888e6f8bec6280205395c8edc3f74098822981199c998",
+      "docling:11_Math_1_p37:11_Math_1_p37_eq1": "0f8e58986346494f4894b4ab27fabe9cb27c87f752ab140e42a0092de31a2b9c",
+      "docling:11_Math_1_p37:11_Math_1_p37_eq2": "7e61ae82663afbc97fb6574a419c2085eeee59312c713e0b567b47a8f6c7442c",
+      "docling:11_Math_1_p37:11_Math_1_p37_eq3": "3d8cc51a08f024d52e78f10172d88d855ae3a94dea2b0b6ae646f520e53f1472",
+      "docling:11_Math_1_p37:11_Math_1_p37_eq4": "5759362b29cfbedf947b09a3e32a2a2a6dd46ba72c4de2e72eaa75c5009fd757",
+      "docling:11_Math_1_p37:11_Math_1_p37_eq5": "c48fd3a3aed0ecc1679defa02e8552efa98ed19c68c540695feb9b11b998971b",
+      "docling:11_Math_1_p37:11_Math_1_p37_eq6": "087b94fab762f6260a35dad97ae448e99529a4badccac4b47d0376929ad73ca9",
+      "docling:11_Math_1_p37:11_Math_1_p37_eq7": "7de4de0b90a2d0d0a8de613a955376afc80ff595f342143f6f59aae880ab1b6e",
+      "docling:11_Math_1_p37:11_Math_1_p37_eq8": "28a9540e7e1cff4caedd20d6b615de422651c5cf29b053a65c58225f4c6a6835",
+      "docling:11_Math_1_p37:11_Math_1_p37_eq9": "92541dd74025ced90a9c3162c96314ce5750c0b545835199d4a9e547293d23cf",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq1": "2705c8063a4ee8c3afe327fa2928ae40bc95320df5cf9b940af647053f137a56",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq10": "ce41d9b5f46e1b9eff93021ba03181d424c4775bf0433424e220bcbbec49d602",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq11": "01f1de2f4521a8630f396d80c1293b1ba0a9d2a39a96254ae5cd5dd697201451",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq12": "eb6b2862c02756b1e657f2f543d4d617befe2ce9ab26e2700848b8ec01f0af79",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq13": "bcc8004c44d0a47b8b31c37dee3f9a2767c93604f5e117165423c2ce7b475417",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq14": "83d72fc6596b90e3ab859360ce6fd38d158b1396f4ac976b9422c7437d5bde8b",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq2": "d5474d6e6b3f689ceaa1731e407c55b4e82b7d4372d3efae16b75a5ab7492482",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq3": "28e15e4837c34b7908b3480443aa61db58f6f1e06c3aafc4f4eb448f0ae2270a",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq4": "1bd0ed48765c85e5841d4d0b069cae5b4001d9a0ff340cbf09a10241539bfd8c",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq5": "cec402cd28049d2cbb6e243f5544637ab35630c3896ed97a4966391098c16b01",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq6": "508e0ecfcd3fd13fce343f49a17316bee108f9ee5b8ddcb5444813d4d734c785",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq7": "27f8d540fcbba79e9d3a3ba2348d6fbfdf7ba2ba580ce2af171ed54237cd4c7c",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq8": "26ee74e73bf2f11ef749393f4706a046839b00d7862b93acf13b2a55b898c807",
+      "docling:11_Physics_1n_p14:11_Physics_1n_p14_eq9": "1d92a5ea6430a7486a0cb33685eb28d34668a006448f25f2a92da93e51eb6c74",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq1": "72fe251dd1b52896da14cc11ce1383c35ba304d78cc80661e6fd4383af806e49",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq10": "ab26410650dfa5c7dcd34b01dbf2d529fd0e4d140bcee1d856c48ab2e5988ccb",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq11": "d221fa7fe0d1f962d81ad8d529229e82e31d349b8e60a1ec544cf8e3ca133581",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq12": "52f39274454c0724cd58c22d6687eed4c39f7b34616fe8d9f3e2cd498a42834c",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq13": "11ef6a6982d454cb2efea937a0614e9f3f0e780dbb3ccaf0ba00add830e2a6ab",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq14": "ee9838a5b7e41ff0d34281678876d9411a55002b68254d4e6d2e3a5858d114a0",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq15": "4caf3025254c4c21251650cb93a12562e998998dd7c05533921ad53528a219d2",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq16": "2c192fea81e545665a1a8d6ed343a8bbe4f35ff1e96fc431815e2b5d549ff6d9",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq17": "8b41028372042249fe70438b2e287a6e6d5d4af3783919d5d4498ee8da87e9af",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq2": "ea08340c6cd0220598daf932a4108f63fc898fe2e9a5486195ffa832c33b0194",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq3": "9780105b240b1eba6020550c1d55a4de47f46cb197b5d4affa154a468890089f",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq4": "a09492e7bef2f6fc110db905dc5e6d85d3d1da50bcb2efad81ee1c277735d571",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq5": "ac7d29a02f6fe300d9f2825a248350ce728388c65e5798478a6e3bad7df1cfbf",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq6": "47bb893f3c785ded170cb0c08b23487c0483049e82c89afd576181893563a9de",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq7": "5a43cb4229de560354fd95e51ceaafdd826261a3f5110b898a8ed0d40b2ae146",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq8": "9ee2bb1160e245bf1bd534f448c5d5a7006744244c6114820cfe29c7ce5e8824",
+      "docling:11_Physics_1n_p39:11_Physics_1n_p39_eq9": "cd6d641ef0704a2abe8d6ac5af711b2f9e3290e4165cc4fb45246912bd229693",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq1": "88bf1ae5c6a8705f21a88738f826a5172101fb4b3f3a95d51456a7937534ac58",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq10": "2525dde036da0910b78f90f302de5291490ec028871e8af20df4db64b3eb48b4",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq11": "bd762db4503ea4d473c5276980f7d0b85c0618ac4ed98c290b4a8add3d9e932c",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq12": "9d7958ef8e5d9d4c501f87f7a5dcb003d81458db0092fb06041cca134e8ed054",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq13": "eca394271f9849a459fa2fbf4c72ac11ba79296b30f9d0c2b5adfda57dc07c7f",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq14": "f0b7ea9404431bdc9579ef09aa6d8755525555c624ce714d150e1e71cd9f4192",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq15": "1164eca0184d3dc218aef941438668eb86a9582e37bf3a7af061db87762bfd22",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq16": "b59ed81923d38021390f6737f943bcbadfe5a307a83d4dd286c87baedf908865",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq17": "77f232ec529290aba78405a872ad68367b6e3be59ca94fd54566082aa00b5c20",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq18": "1dbbee3b271222b74e4a9aaf6f62bd03eceb8bc7eae4dc90ecb576286f64620d",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq19": "a20351ec756d104b919df16cbe5ea7afc8cdbc0c943fe4ce750cf10efac57dbe",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq2": "90eefec6eded6a4ac1892f16613263c787d548a7b5cb84761b5bc51c78f7371b",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq20": "73fc82a2c7255a95abd7a3a618db8186496748d20053604b342201d20cb287c0",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq21": "e9c33ac6de7a3b77f90d4f388b9694adf355eacdc4c6c666e33b4bff13f1b1d8",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq22": "032c143821b8801cddc973532151d0c3e8a3800a49512dd0f79f369ec860a870",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq23": "a23d2d351842cb67cca432f6d3efae54c4b32cf2abc3d96e3f90b23b4abc04e9",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq24": "b16a3c2ff543f68706f890d4b7805a8cd00ea206f2aa25757b2bd40a1634e41d",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq25": "746efc2aa41dcf3edfc57a593d90c8295592130a081a67e8d313d8c89892e737",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq26": "d479c50ca74f1a0bd283d0c74ec85da25e9d56a84ca2efcf3746a3373b4a6328",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq27": "6ac7babdc809a84b6b23574017cac133fdea4d52df766b9498feddda2b71cd9f",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq28": "ad9ddaad246da3b7d2f8ebf8a085ba9bfc9561ef2ab760c176d8d116c1411097",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq29": "7ae1d804e8bca2ea8f7182ad31c00e38b13b72bcfa56dc0be51bf819c7d8ff74",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq3": "26b60efaba3b204985a09cc72036a1afe88362621687cad5bae5673c55718602",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq30": "20fc912109ee70f96e2926817f436ac573c7539bf903ae1c635199227f679eae",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq31": "2c8b63b5d57c2639016b6de74d10ba96934b163e9d147e44344dd1fd5d1389aa",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq32": "2e27594429a3ffab43bd4c2bb692d23b761dc59cb9392dcfbadc32eca67c371d",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq4": "3b9c602f7e1438a9951ab9ec829ea4cb961115bf5a9850a7c3dff47e2c0450cc",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq5": "18a66954b87cd34501c5283488d0671f2180f4243262bfd7bacfa62d18c1ae5c",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq6": "9ffb447de2905f70c019dd06aade30d1b647b2fcf693d64b5d9faf5b6a30ac32",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq7": "5b7822e32e527c3382722cfd013294c9efdb42a7a05f540eeab6b75e4eeb7bd1",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq8": "49247b56ac62d7fe21ab7371b862b358c7d6b40e30932cfb93a06b3c6c15e2a9",
+      "docling:11_Physics_1n_p40:11_Physics_1n_p40_eq9": "6a05cf2bfd7d1a8702b3eb7329ba3ba19d94f4d214e4831344973a6126ceb4c8",
+      "docling:11_Physics_1n_p66:11_Physics_1n_p66_eq1": "1b11d000f9686c4bc1310f462fa77b77cd1bc43f2b4456bdfa36d5133c05c0ad",
+      "docling:11_Physics_1n_p66:11_Physics_1n_p66_eq2": "d1f88d286c892d3ee22b242f2f12a000cab08bad3cabad8c21eb80197dd6daf8",
+      "docling:11_Physics_1n_p66:11_Physics_1n_p66_eq3": "f75c5645ea56fa90019b316331852012ecc5a9222db607256e831b205dc4d4e5",
+      "docling:11_Physics_1n_p66:11_Physics_1n_p66_eq4": "ad8a26883f3c3b7bdefb50cd71f22c34f1587f348fb60e82a6dd055a0b3b361f",
+      "docling:11_Physics_1n_p66:11_Physics_1n_p66_eq5": "b0281911772e2b231fd0133dc7f3eb95f3c04f19f721f9a3ac1910bee20f07d8",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq1": "83173d705ca25d34526b0fd9a1338f82ac0c65c90c7b38fedd3ea5088fb953ba",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq10": "1c61ea5462c51699433eab431bcb33a324a31f2710dd7f0bdba2c230b5a95b9f",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq11": "a1cb2e7d34c1ec07e9680ebc931ffd4b558f012574df966e3f5ebeb60f4a4b87",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq12": "7fee5b075f6c34fbce57d447e4f515f82438e1632842d52acaaf4dc6398d4990",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq13": "fb22eedafb11e629f6ba6b5dae06837a46001a154e4aa42413affb03b1ebe0d1",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq14": "0330036d517ef10c143ae887ebf1192905d12106d10da4bfdf00b5208cec1b33",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq15": "994d3b9a1888615df4e106c259efa242f9fc37e181450448a072654992b881f6",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq16": "59fd727863c51c9242c93ecb098e8d2fe353b3fadbb2752ad6f1939ae92cf43a",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq17": "8880c6b14efd66efffd56db71f40cd5671e1566c54e9cf2dfe719a4cb6bda3a4",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq18": "f60ade143af0e4b153c8c606ebdda552ff4b15910bb8f6a9447b7e74777b4d75",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq19": "e3f6dfe6047198c96a841e034496d856629086dbf6b18c175988a94c9dbf2d04",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq2": "ec11f98b101cb11895c1d7a067a800ef0e72f9a2f339b59d36a59926c6d7183d",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq20": "863a7722c2d75f5393122250aabd0404e8fe17e7b6a127d5ede061cf93fadde2",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq3": "839ce4014b2ea10b31e239258af839933216cc49f6499d76f1775b16ad69e94d",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq4": "a1a6a126f5faa4b25f51d130c5c2fe5ee21c7fb50524b841b0ef7bebbc4e464d",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq5": "902de0f4e1e6e76ebab27f0660745780fe1aedd22b0d9cc544bae9016e148abe",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq6": "aee4d3710b76587a1522d6542bd4d6758f850ce9051840f959365dea6115e51e",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq7": "bbd9398bf5d48666e4efefe4bb00e999f8d9c7d809db96a7abd78a75da379cb4",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq8": "317878bec867116563536280b692f646ad3e305b528b5a14689c77512abc7b65",
+      "docling:11_Physics_1n_p72:11_Physics_1n_p72_eq9": "86db6033b894b617dc1088e9b2b180f36daeb8b432a6449b83dfbcd3d52f9c59",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq1": "e9dfc2eda6ab3be5766f09fac7d65c283b24ab59e3a1c59d84fec24560244f32",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq10": "dace6629ff0232af8bd736697a503808f19c615d9b4f7c90bfd2bcc1cc2fd204",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq11": "e802ea920f2fed4af2d4b386f9bf84d2a064f89a91ee070a5de68cbb0b8b45d3",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq12": "29d3f64485ab12794f6c686633b940e93662cbe0b56ef6543c9460ceb73b809c",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq13": "2ed954056475465954a8b41bd3db3258a9c00a5db7bf46c6327f2c7d21dda47e",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq14": "17e6ceed995b8badd42b165b47b447bdddb5419d4b1d86a438a1be99306ca164",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq2": "31351b671d47a743d7e014fca76ba33571164eb3881eb04ffef127ee308c0fa5",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq3": "d0c113821eb049f93d6de9ca4067fe7fae400f98bff96de3a0597b20c508a303",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq4": "41528c0c2a1e21ae1867dea32ee03ef1eb532a4b729c93367a77b71d2b6794be",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq5": "42def73c2e45065d47f8573d1cbd595184a6cc055e5cfca19a70b4bb69d81e5a",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq6": "fe12e37d04b91234b9d377270cc8b331ccfc483026dd06d024902b22d8b15bde",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq7": "eef8280e1d839ac4a8b253d57bdfdd1c84a38d799700e4c56c8be451d3917350",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq8": "eed75a6743bb8f88ac310bac5d0c9853099000b436c9daddaa36daef1e2fb3ac",
+      "docling:12_Chemistry_1_p82:12_Chemistry_1_p82_eq9": "0ccd266074159eee78f68c57a7914e9cf83f6b2beaf9d0530ecc6da47d3555ab",
+      "docling:12_Chemistry_2_p25:12_Chemistry_2_p25_eq1": "75338e46b582572943373e973842bb12a9866fed8bb0d6a27b7563fa9d8d8392",
+      "docling:12_Chemistry_2_p25:12_Chemistry_2_p25_eq2": "31867a81f7272698bf7529eb6f0c60b9555367b7e2f5114ac41c5f532e96c7a3",
+      "docling:12_Chemistry_2_p25:12_Chemistry_2_p25_eq3": "6eee821dfe821d3e400eb7256b89b69e93c20ef63e3a95e30d603dec29f78c9e",
+      "docling:12_Chemistry_2_p25:12_Chemistry_2_p25_eq4": "70b7344358b4d4551b4c706fcb7231066698ec2aba3d014463c9771df8a185eb",
+      "docling:12_Math_1_p112:12_Math_1_p112_eq1": "a6f9c853a99ba54a80ee28a445cf087afb5d5049aaae7b8439daa84f3addcf56",
+      "docling:12_Math_1_p112:12_Math_1_p112_eq10": "1d929068218bbd6550efdbbb84554f1d5312f872a774d38c3425377552f2b54c",
+      "docling:12_Math_1_p112:12_Math_1_p112_eq2": "4cdfb8e3f3c035a256d114642cea7113e64280b827b5083a6dc2573fbcced536",
+      "docling:12_Math_1_p112:12_Math_1_p112_eq3": "ac8ca32d7c78c4293de1d742c7d348bfa25951c322bdc816f98e690978a1ecfd",
+      "docling:12_Math_1_p112:12_Math_1_p112_eq4": "edb7fa90129d975c5e7a4ffdf12a7d5d4df3dfd4616db5e4db4ea1fa1ffe1f9b",
+      "docling:12_Math_1_p112:12_Math_1_p112_eq5": "c1d0c2fc6745893980e484249702270f9ea2ca4e6b973c8b41a76965a68324fb",
+      "docling:12_Math_1_p112:12_Math_1_p112_eq6": "79c625e8a0c28b03e0f502bfe8ac237ad4f95583a8318eedee8da0cab414b60e",
+      "docling:12_Math_1_p112:12_Math_1_p112_eq7": "b286b15448175324575571c000dc2b47a6311148a1916faa5eacf9bf289c8b19",
+      "docling:12_Math_1_p112:12_Math_1_p112_eq8": "a4f2a61e9d2696fb4a2e22f1de95f4f0466d1622fc40334745474b3a975be17c",
+      "docling:12_Math_1_p112:12_Math_1_p112_eq9": "6a8842b5327a0a6c101662b17a7ea50be8788c50d722bbdd1efd50c93f1ab939",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq1": "3c62beed91a247adcacd3c88cddab60d98e8305de714a70d6392e3481c245055",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq10": "80092191fca63c5d1f753e492a1cfd6bf0d8e4963cd122e1bb7368eafaf416e1",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq11": "32d2d87c56ad42f5cdc8fb93a8b60eb2881a7e184ebdffba5f857c2a4e301408",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq12": "329e3d214cd43efe2965465aa5269f1da5e13ca20155a222ed2fedccec1d159f",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq13": "42ef2950f412e0b4d0a97a2dc412d177f98d5699d695cdae2f2a20ee753598b7",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq14": "fa35b2bccf457d211ac3c6906646237c837485fbfeb20f2b425155196736cbce",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq2": "7a01a521c7d84e0572e1d357701f0ca115c4c8158977ad46064151442cd83a46",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq3": "bb3a7400844de5734b4842cce1124ce5f9d26767c053a8fa1721b9d5d3dc948c",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq4": "f7f91fbdb821ebe1515da5e5b0f6cb35f1bcfc6f6fa281fb8acf66f2c456880a",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq5": "6b6a6adff878c0d7f900a2f77983695ad40eca423f3cd249934afd088f6ef02f",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq6": "a82aa4071e34f288bd0ed6c7b6216ffe9342d823c92f5ae112cc3d605a021bfb",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq7": "d7384efd9f482c42b92a5bdc402f5035bb49a85c1043118dc912ba1f28c32f4f",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq8": "221e72d839442d7fe998528b9671a6047524184d3eca0854cbb07c4b15f639bc",
+      "docling:12_Math_1_p92:12_Math_1_p92_eq9": "dc2d3d3267610a69cba67e2c4acea289765c2dcc8659d8b3f0c171d41b3f4d52",
+      "docling:12_Math_2_p58:12_Math_2_p58_eq1": "28837998b7dea564cd494addafe2111004cfc97e559e550451c15ce7f82a6198",
+      "docling:12_Math_2_p58:12_Math_2_p58_eq2": "c79cf13f7a775a19233b2c780a954fc7f00c758fc12a71d3260e02968dbe861e",
+      "docling:12_Math_2_p58:12_Math_2_p58_eq3": "f520ba782e631fd8d08138c50d21b6192aa98979b3a27b051191b596eebe083f",
+      "docling:12_Math_2_p58:12_Math_2_p58_eq4": "e66a309be79711939007b1000e6b4f8ed438981c2f653716a4234d80c1b11725",
+      "docling:12_Math_2_p58:12_Math_2_p58_eq5": "f7fde28d408c3510cf9c9743e3ee49447b269dd2920b2999eb3eac7be9ae6792",
+      "docling:12_Math_2_p58:12_Math_2_p58_eq6": "442d53b7b7e111a54eafc5b2273b66c3bfc6800920478bae80fcc957d182e357",
+      "docling:12_Math_2_p58:12_Math_2_p58_eq7": "efb089c273fee9f9eedacfc44c140657f691a1568ac43b6f6b198fbd0dbc243c",
+      "docling:12_Math_2_p58:12_Math_2_p58_eq8": "65bf43168d47af7143ba3923687e692cb091b078c7b74b4def0055f6893cd782",
+      "docling:12_Math_2_p58:12_Math_2_p58_eq9": "fb53f31ef2a6afd5d01ae8d3848c49e5432011c8fe61d2ff3824810b0c5f0814",
+      "mineru_kit_local_vlm:11_Chemistry_2_p49:11_Chemistry_2_p49_eq1": "be44a34d785f541286da3dde4325b555ce871ac8a29f5fd2493db4e69f6f94bf",
+      "mineru_kit_local_vlm:11_Chemistry_2_p49:11_Chemistry_2_p49_eq2": "93e6391afb48200f10aa2aba68a500c1add2815fbd494df75b87ba9e77c3858e",
+      "mineru_kit_local_vlm:11_Chemistry_2_p49:11_Chemistry_2_p49_eq3": "e17d7c5c2d43c7e5829bbb4cc134b9d43269d36baa2100eb3dfc523107ae79e9",
+      "mineru_kit_local_vlm:11_Chemistry_2_p49:11_Chemistry_2_p49_eq4": "5c26fe44d4f1f882d91af3f5d79e666375300e49b0321a8997c1782dc1a08ecf",
+      "mineru_kit_local_vlm:11_Chemistry_2_p49:11_Chemistry_2_p49_eq5": "4c5e07c340dd71684bf6fced2946455a03e69e345c8ebda2777007d39f104187",
+      "mineru_kit_local_vlm:11_Chemistry_2_p49:11_Chemistry_2_p49_eq6": "709efe9532d6fdbf4e58b15dd8f84bdc191ac5762fb5bb46d9d38f9756c9dfb2",
+      "mineru_kit_local_vlm:11_Chemistry_2_p50:11_Chemistry_2_p50_eq1": "8417eb32999b35b3f75b4cad8e28498b62665a0c427c8a156ca624dcc2e63eaf",
+      "mineru_kit_local_vlm:11_Math_1_p185:11_Math_1_p185_eq1": "9aeacde1278a0a39fc12c3cf416dbcb5e47ce0dc84b27dd14fd947a605d83680",
+      "mineru_kit_local_vlm:11_Math_1_p185:11_Math_1_p185_eq2": "3a01ead609eae4c27a08e26951e559875bd57e0d6c55eb641e7ae7970ed00dff",
+      "mineru_kit_local_vlm:11_Math_1_p185:11_Math_1_p185_eq3": "28c5aae1623894d1386c60795db97a1020e690d79bd215f89b4e1c5a81549e81",
+      "mineru_kit_local_vlm:11_Math_1_p185:11_Math_1_p185_eq4": "d0b4abcd47bfcc7a053d6efa7259d665a87a1c2c13cadfc95b45410376d723a7",
+      "mineru_kit_local_vlm:11_Math_1_p185:11_Math_1_p185_eq5": "8f62061e514b910bdcc9e37f38a23c68f638852eae31eef680426501d32bd591",
+      "mineru_kit_local_vlm:11_Math_1_p185:11_Math_1_p185_eq6": "4e09624b00a3ae7f01a00a65910801a16c3cdae15f9dcc5bc0cbb1a1fc273c11",
+      "mineru_kit_local_vlm:11_Math_1_p185:11_Math_1_p185_eq7": "49a33d8e5f90055b3d07debfa144370405bb2dc966216cf71cfa5a840c973127",
+      "mineru_kit_local_vlm:11_Math_1_p185:11_Math_1_p185_eq8": "b48ff0c1f937ccfe5e42a6938ddf2ac4b75f508eaeba9d1234300479ccf865ed",
+      "mineru_kit_local_vlm:11_Math_1_p37:11_Math_1_p37_eq1": "5fb770f36b834055c9b566631f57ead7740e46d577fadd605927a7f87ff9d9d3",
+      "mineru_kit_local_vlm:11_Math_1_p37:11_Math_1_p37_eq2": "111515a3d2c9bd4791d82e6f696bc59e51f24d910b1d5652ab24f6ef22c808be",
+      "mineru_kit_local_vlm:11_Math_1_p37:11_Math_1_p37_eq3": "0b9240e9bfd177bc16501d3d5d6aa7ab73845cb14e37acd8931f6ecf31b32efc",
+      "mineru_kit_local_vlm:11_Math_1_p37:11_Math_1_p37_eq4": "8d60cd5430a14be737bdd2a5ed05265271f442e07265d383b0d00a2b82331ca1",
+      "mineru_kit_local_vlm:11_Math_1_p37:11_Math_1_p37_eq5": "10fdd6ddf74fde106a88517dea611e0944f8dcdb241ead25724b7d87b9ebcef6",
+      "mineru_kit_local_vlm:11_Math_1_p37:11_Math_1_p37_eq6": "636bd893efe51facdfec35108b19bca88a1a5098fbc68bb099ded6436e6611bb",
+      "mineru_kit_local_vlm:11_Math_1_p37:11_Math_1_p37_eq7": "2650c83c95d5ddd192282b8a9f1e27c90e6b4f0d6db331a0dd0c855f9ab09e52",
+      "mineru_kit_local_vlm:11_Math_1_p37:11_Math_1_p37_eq8": "44d9ec7c130fc173ab863c7670f8f659c082728872272c13aa38602744822aef",
+      "mineru_kit_local_vlm:11_Math_1_p37:11_Math_1_p37_eq9": "2a29369a0e7f753445f015667e4c01f1419908de417f1e9fc860e618ce0c4bc8",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq1": "410b9df7caceda6eb8cb0ece41b86b9cc98d8312b40024dda2bd3cd51c0ac4a2",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq10": "06444913c8060610848f3409442ed6433111cbd1ceec14dc862a0949cdaff2d8",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq11": "5171b2d195867b873793b714e0b87f3152b20120b0ad626d67df1bf3453c4492",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq12": "55f9e9f9033bcbce273d80ddea9735564dd9e0fb93cec2438092d034141335d9",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq13": "442b17e9da888c9b719a6e7ca60b602ad86853d0fda2d9cdd9165e631804b8c5",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq14": "a68e44bf347e2d80e40bf8c86ea0f02ac055d2372d27ca82b765031569bbfb38",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq2": "46b0fa74c15d5f01e35e20376d10589729833ec6a6e08d6c7d4cfc2df39ebd70",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq3": "833ae0e15fe5612f06b47ef75581a044dba700357f9a6e1ed77127f7d6136d2f",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq4": "682ba994102dce466fb14a670a90cb8236b7dcfd2a3866a9a953d463e9e4b54a",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq5": "339c3470c2a6647fa51175c34e782e769f5ae7eca5e5869bed6464b2bfd0cb89",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq6": "b6c7440cd8842040ccb1e5549775c9ad120997cd542fcf5a0accc00db50f0328",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq7": "51c2a075966fda50e4bc892a842b02bc58978202755b3b65a08162e85faed6a8",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq8": "8f374921aa17d059b813628dd213abed7439a25be59324d1146c07d6f5db3396",
+      "mineru_kit_local_vlm:11_Physics_1n_p14:11_Physics_1n_p14_eq9": "be7c20a74c4e72dcb1a7ef78ad0e0ff92427f1b755809c9504c015ae1162614e",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq1": "cde5bde4e5122e2a876a5252e5760d1a539d3daed1cc7127cdf369c7ea7d0e04",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq10": "22b84c4c3da9508d3ee9b2c31a4275d91bc4ff9432dd0dd28e0548d689b7c759",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq11": "765aa84625bdfb1d2e53c2453b7d26276824ec11e774c6b72ac621af24ae5a3e",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq12": "0bc68aa6988e1ac4459fa5bb299afd1d6b9bde4f2f34d801c4b38aa52fb1c054",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq13": "801c7d7e5eea7ec47e71af02e48ac7def3c48e77252ea6e9faadb2a67b05e489",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq14": "917454babfc669db759c361ca744496ee8b188a7dd02488aee24c647a03c9318",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq15": "dbc0aa9f9587e2961fee4ec84b70c7e6444cb3997a1470d64b0b37477d6cd959",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq16": "46575e892ff02cd3d423310d9cc9479b9dffe34f957c9a2d01088fcefa138b93",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq17": "8bd9163c7c8479bd215f6feb0ab1e5f22f4c4918d1492d1271611eac7d3fd64c",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq2": "89d4db63ad4b7aac9246bbd2f668bfd73082a5c67b874ee7b79ba11c3ca3afb7",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq3": "6f1e85e8a2a96a31baaea9fa69f20927c48f1173ce4276d5954d22e9055dd2d3",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq4": "0962b70bbe0684c1773f4639b50e0d4ec683e6be00acb9352872402ad4faeb12",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq5": "a3f27564feb8b24c7b955749056f34441d916db4d1452aff27f5ffe72e264f23",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq6": "b3ac0095c49208503c45e5367427bf0760d9db7f0af53f3c974fdab3a90c2fe2",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq7": "d56eb436a8f0a6fd2296d5aec61f71b2036921e1cd3911284ffc0cddde2ab71f",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq8": "971a4069d28713d31e6964cdf624a969dd977d0cf57e7a9f690b906121fca9bb",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:11_Physics_1n_p39_eq9": "b0e090cfda12369bef4fc2550e9c0e5c17f5bf843772c2778b785474969b2754",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq1": "9aee850829ac4ea7b5c95708cda7765a2d55e08d91235f253593f660244700d8",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq10": "4d41f898a3a52e7f4c2c3bea7ad14cf69e853a4d0fa69a8bc7ea5180924081e3",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq11": "88049d5351befb434545aea8c919f17fc0785adf2c46935e12c0eb69a1c1cb40",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq12": "1ec5fdefb4f3b3fc93b029b60553d8a20f23190b8d3ec61e56d4479f4088a340",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq13": "8a4040d32afb105e0ad016667b8b4440896dc34913a82667ee78812140e2a509",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq14": "1da2b31df4f0c8f3c9502cdee773888c21bdc01899dccd3556b891db4a7baf64",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq15": "82ed17458d0f247994bb664be4acec541f68517ed36f76f5e570c2517de1ca0c",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq16": "63b452a01a2d661f2107aa313f1741d15ffd03dd1a87d435a3a42a5ebd5bd0dc",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq17": "b99fc834e41ab95e1e6309ed96ce6bd8927029113c3a025a1c1fd37584931af8",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq18": "ab91f3db124a3558cb4203aa4b11dd383d30d81d39fe0c145eb8c93a1aea89fa",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq19": "6efd85860ca4378d4d307775233c3177a08354491b77f043c70e0efe0b6e445a",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq2": "6a2ad9960c34aed22ca361f9478532497cc6c8e5e9097d42f74be80b9c7a3b85",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq20": "3aa29cdaf0475403618a1d448f92e4af0db1265b68570a9e397e24dc406b37c2",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq21": "57bb3f8f848d99182d9e5821942e964d47b39a32f7c02e326638754b6ab94c3c",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq22": "93c5701f19e0f7e7e979d89312ab753e73b38abf718dad72f964e2ef85ac0110",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq23": "135eb2db5b16a07feed0daf3e02cef5c069a2ba67681f757a7c5bd2d8960c9a3",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq24": "f32c1ecc52467453d817d0943f2d828e24c255f460d9e858df986277af2161bd",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq25": "52ffcc06363f75719ff8ab04bd3399d6dd1f0254d8b7d6ef1ee5e50de4e2e2dd",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq26": "dda78b6a25d53bc232fd768ddcf03dcceeec29fe611e64e2e6d6c9b7469ed96d",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq27": "30a87fc083f2a7e7966a75373cb2ee0e90d5a52853f5e06ceeb851726d5b8d70",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq28": "f0c1675e7f53202e36c219d705f8285ec90cf707e83e5f045a446f96e9e898a2",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq29": "90a6cb06dffeeb14de6068d7cefcf6f3e065e64ac458a6c4615edbf43e94a62a",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq3": "16f0f021fa1eba71a0551be6b5e26c696785fb6ca0edaee0b0bdf00db94bfc40",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq30": "5f2ba3c10ef4578a708adc824a50818261975c2993ac7bcb3e18d1939467c051",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq31": "894873732949a0d23f23753496c94278ea038ee5a5e6a141147a13bea1039f71",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq32": "093a889a5443871f01f697df69b9ada5793ec38bd419e4c1c47582f5878341e5",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq4": "29ab772be34177846220a753fa8a518a57bb16a2c49f7785ce37ec5b437aa821",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq5": "27760d2bcac608c63aa1fa4427537328ba098cfa5f33bf2a61de76251da181b3",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq6": "cd5a8727307df1b32996451c7530df417be9a6545d58053a770977e252beec19",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq7": "b1f8be21ab51da13d16e10988a736e71af934d3d7e194466c4990614dbd09cc1",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq8": "8e63d455d922fce4aaf769381d9c5ede49cfbaecdb6eca2ee92a7e2475e88a5e",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:11_Physics_1n_p40_eq9": "ad4321a1bcf36e366bcddca55bafd9d2e54200dff0a13ca1448e8b7c93df7e94",
+      "mineru_kit_local_vlm:11_Physics_1n_p66:11_Physics_1n_p66_eq1": "1c45c2aba21b06ad03ff327e213f0ac295e83b9db2795ead069a2667cef59aa2",
+      "mineru_kit_local_vlm:11_Physics_1n_p66:11_Physics_1n_p66_eq2": "450711ccadfc538b578cc12862fb61c59014d7acfad5886718328433a56018ce",
+      "mineru_kit_local_vlm:11_Physics_1n_p66:11_Physics_1n_p66_eq3": "8fa0bd7731f7b85b374aaa8434ebaaacc527656447a947ceb0d77451b9bc770d",
+      "mineru_kit_local_vlm:11_Physics_1n_p66:11_Physics_1n_p66_eq4": "4a19a005839dbcbdc730780badd7aca2e16729b2cb1ed4baf6f3d1512b384e63",
+      "mineru_kit_local_vlm:11_Physics_1n_p66:11_Physics_1n_p66_eq5": "a150dc045e65badb03eba9c82a92691a12ef2405b47a8488f5bd9c27acae058e",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq1": "50ec8611fb58efbdf5879e4a279867df79fed2108fa339918e3c83d0f09939e9",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq10": "143a23501c843a40c7fae8490a64d30f80701d00fe523b6c957517a16bfb7f55",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq11": "ce4e3c9d05a0fdc5496dfe8f02cecd711c353536308a9b7b6da705bac27d5232",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq12": "bbe54f2d57599a60a1d79ce3ede373d86470a939504dd2d39b581c5274010439",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq13": "388fac161b23a6f3b6721632f55170853457e0518a1cedceb846bec839f236f3",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq14": "e1b0240a2d1b971221495133185f6d1dfd709347514793020506efede46ffd4b",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq15": "2180580e57d8ac96638a72b06dcea11592ec37318ae7bda518712965ddb70719",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq16": "2ee7d31575f0c429c447349b0cf6d9c19f3efeeced2b6119d61c86a2107602d6",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq17": "7ca8ec9d73211b949a168aa1b15903550a3ab0ec329a0bbf4790df2f48b219ed",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq18": "e7f1f4329794bec34ffa98caeb0e8450b30ad6404a529096ba73596989c79be1",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq19": "c0d95571f1837184d7201c522f057e7b0a6dd1a206a461d359a47c79dde295b1",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq2": "4bd2f98734a0260bd6c643205440dbb775c0c91370020f5adbbc71987e6e39dc",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq20": "30bb2da1a3ff74b26c75a575ae1f229e303d83d8724523c61b5f698d97627420",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq3": "babd0562d153261c4b13196a9992955d8cf26a4eb31bddf388ea875b8f8ca89c",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq4": "29403cdde3c8c7988741a749e46d790f32018ced9bf654efb6cb91c5ee0ea16a",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq5": "c97c31f5f8f2a513c6accebd8de7f10a5a4302b9ad4f51c4cdcd9d479ca998f8",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq6": "a194ad0d2be0c3e335bf32e772890315cdbbc0afd94aa4711cc037b17c9131cf",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq7": "a107e23be21caf9ce8cbe1e4fa29e78397e0aa8e821c9c66ee59a7d6e0ecc33b",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq8": "25f60e1691339f394437fbe7b4e4dc2b50caae3fc7cda8fa1e10bd7d5935cea8",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:11_Physics_1n_p72_eq9": "a70eb1662aae77edd4ffbf0dd1356900dc4b6fffffc2f47dda02a88535a9e0ac",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq1": "d13586624e151fc53923573973a48a091b18986a0db151fca66881ea60277d49",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq10": "203d48658f4f7c674e045fe98cde1f1d6b043cf7ba4dbb9ddedd2d5b2aea396a",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq11": "5705eba68455bcc59727ab85561c716835dfe1a1cc0b8f660a6a571f0a5587bf",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq12": "c53b534d76477ce28cd92b790989671f5b6341ba20e58b53d2857e0b359e46dd",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq13": "b2d90780d7dfd0d9557123bd7aa837e6970d6b7d2c5deeb836b6e6e9c99c00ef",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq14": "80747b5dc42468833fd6eb47c26829a053f90fe93d2b6289d74f9fc882f7eb88",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq2": "5eaba72ece08b332e46d3fc0ea66dbe8e154461cb4aac5ef6a92543966a61e09",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq3": "8fc09437cb8614bf3d57201cf7d2cfd53869b32ff23a38e56ec7e007cbfd6bc0",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq4": "d19a3ff2a378b70a4b412ddb0a24a4e15c4dedc8c4e779b0f3c9a9748e3e8494",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq5": "45613d701bd444148456d85246adcefc6d479c1265350c97ec898b74b5a4c0d8",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq6": "7124044bfb6fc03f9ce3d83ac8f9ed21c88ab5a789d527646497aa822069f6c9",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq7": "a76177706f78b0a1c48a13c8377dd4d75ae50ddf2d7aefce7e84208076749995",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq8": "3292eaae238315b426b0c9d4ecb7892cf5c4a316626fc9c6c0f236c56e6eec19",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:12_Chemistry_1_p82_eq9": "dc2e76d864bd5af52e29d9f148b4c298c35d3be43eaf537bc91067cdfc071942",
+      "mineru_kit_local_vlm:12_Chemistry_2_p25:12_Chemistry_2_p25_eq1": "b3b9a81d8069bb33ad88740a44a1d6f9f9d7ee4b57bfc2909ca4076c695cb54e",
+      "mineru_kit_local_vlm:12_Chemistry_2_p25:12_Chemistry_2_p25_eq2": "0c32b7423d41860dc92061e9f000c7a5b2c887cc775db35d7492a87d0effc882",
+      "mineru_kit_local_vlm:12_Chemistry_2_p25:12_Chemistry_2_p25_eq3": "332fdbb954795f2dbdcf4d2930b33db920906ea912ed722330507016b3d85af8",
+      "mineru_kit_local_vlm:12_Chemistry_2_p25:12_Chemistry_2_p25_eq4": "8f29a75d243fedb2880a6e0ae63f1d68e9f62c66cc4a6b12d003788823360bb2",
+      "mineru_kit_local_vlm:12_Math_1_p112:12_Math_1_p112_eq1": "3d1d4a1b15306201e147783be4bfa73f4883dbd2772ec6426c70813e15689938",
+      "mineru_kit_local_vlm:12_Math_1_p112:12_Math_1_p112_eq10": "be60e21a4621a4fcd34029ca3b7b30bb33b8f235916378ab5704357c05637f39",
+      "mineru_kit_local_vlm:12_Math_1_p112:12_Math_1_p112_eq2": "8c4e9011feaa955fa3c350ca099ee73be2741ecf4312bd600ca99c7b98b23582",
+      "mineru_kit_local_vlm:12_Math_1_p112:12_Math_1_p112_eq3": "9bb78395cd750289b7b84f97527d939a7f1ef51f6e5e85b2c7c61220d83af32f",
+      "mineru_kit_local_vlm:12_Math_1_p112:12_Math_1_p112_eq4": "6c9e18404c676505108699e3f081aff7a7367bee1072bca56e88549cc77e96cf",
+      "mineru_kit_local_vlm:12_Math_1_p112:12_Math_1_p112_eq5": "bf51eac42bc107afe3650b6b5ff99b555a0e7601dedf17bd6bc1bad73e573fc9",
+      "mineru_kit_local_vlm:12_Math_1_p112:12_Math_1_p112_eq6": "8cefdb302636385fbf580b41f4f16ceabc94becbc320916a72a88124dca3b12f",
+      "mineru_kit_local_vlm:12_Math_1_p112:12_Math_1_p112_eq7": "e012756b1776febe2918ebeee69529f363459aef8125979878cb95a9fe2dd1c9",
+      "mineru_kit_local_vlm:12_Math_1_p112:12_Math_1_p112_eq8": "e9796779108022bbb32277385a53c4ba1cda77252692f1eccf376825baea5d3f",
+      "mineru_kit_local_vlm:12_Math_1_p112:12_Math_1_p112_eq9": "54de75d2c585cbb0a8a97ed31aab76744563eac5e1f5b55c45de9bd659ac16b3",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq1": "aa3372b24bd5abba47d0943b8771dd08c6b362066f17be6b74ac785728dc9e70",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq10": "6a416a2f67306048bf5efbdb956813584386e94c7904b7d7628f825004bdef59",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq11": "043a61c2bc8cfb4b378794788c382f955fc3a4bdba27566545fa1126790e220f",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq12": "d190a43fd5495cec64fa505b0181641b6e398b75f686dedd4fefb94c2ebb8273",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq13": "e4a2d0d62e9774593f78c2c61b6d4988b4293d9fa0d8133b4f05740a7e8d71e0",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq14": "ef65e055f65485f7332437b2e6a52d94f43b4a965682c9a2b4d5cb5bf5ebfa91",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq2": "7def137020d8d9e258aa12c8629cdb91ea40839612f949a0596d7501fb480b01",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq3": "40e9d3e4d86e861daffc798e5e16deb177637d4824e2bbc2fe1cd40b958d6dd0",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq4": "f7d5be569155bc31da6aadd87237e513fc5c7832fa6254f2a6a7f7a991982275",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq5": "12b94fbb7ee49fd688f08aa2aced8a684e58ff65fcd0aaa36100245981a33b02",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq6": "9928b35a07169e0edec56a0d3bfd8632ecd6a8781764164b9e7981dd3548c6f5",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq7": "34a45ed6cc33e8d6128eea648911f32dac735fd38128c31ae5f8b53176f3af0e",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq8": "7bfbc0022277e5b6b4962e38cd404b2de6d5a955c02a92e3c30bcb927e92fdca",
+      "mineru_kit_local_vlm:12_Math_1_p92:12_Math_1_p92_eq9": "220f50807e9b4a457f59eda770e638b90c434ecb208318f88745d811875ebc6c",
+      "mineru_kit_local_vlm:12_Math_2_p58:12_Math_2_p58_eq1": "b376c5a1a9c6757ea62f0b2807446b09d08f2ef23c7ec4817dce85fe9728f428",
+      "mineru_kit_local_vlm:12_Math_2_p58:12_Math_2_p58_eq2": "d6010bb908e75cd528fcb554abe57441ae2f3ffbc1f27b10fd44b65286d0a4d3",
+      "mineru_kit_local_vlm:12_Math_2_p58:12_Math_2_p58_eq3": "7eab706a02940dc70024110e399313636f4ce157ae1e26d5ced9c65d0534e820",
+      "mineru_kit_local_vlm:12_Math_2_p58:12_Math_2_p58_eq4": "3a30a7401eaed724edf8c54311ab2097b7ea24f6e9ea329be986e1995470132c",
+      "mineru_kit_local_vlm:12_Math_2_p58:12_Math_2_p58_eq5": "48c741e03412a738544742c9e4e4794f5538f7007fab481777e5d42472ebcd2e",
+      "mineru_kit_local_vlm:12_Math_2_p58:12_Math_2_p58_eq6": "8fd226e4528e48090e9d1546fbdd30695843e96031098e37bbb70dfe32810bfd",
+      "mineru_kit_local_vlm:12_Math_2_p58:12_Math_2_p58_eq7": "5be7376da285841ef8f84aeb63911bfc7c88d429ec40a54bc3648c0acac99847",
+      "mineru_kit_local_vlm:12_Math_2_p58:12_Math_2_p58_eq8": "9d4435f79a56c4badf8952431b2f3124b5269ca4f5f9bb3428f1fb24ca02f5a1",
+      "mineru_kit_local_vlm:12_Math_2_p58:12_Math_2_p58_eq9": "a5f939c5d99b2bdf90cc70092d8bcd966b1c896ca6f524cfd24d7d1eb573e593"
+    },
+    "automatic_status_rule": "exact one-to-one match=correct; no normalized candidates=not_found; otherwise=wrong",
+    "code_sha256": "79a2843f9f4c34929ed5082faab60320aa0543d5fa38b3732207669385703433",
+    "code_version": "final-formula-evaluation-v2.0.1",
+    "created_utc": "2026-11-23T20:57:48+00:00",
+    "gold_equation_counts": {
+      "11_Chemistry_2_p49": 6,
+      "11_Chemistry_2_p50": 1,
+      "11_Math_1_p185": 8,
+      "11_Math_1_p37": 9,
+      "11_Physics_1n_p14": 14,
+      "11_Physics_1n_p39": 17,
+      "11_Physics_1n_p40": 32,
+      "11_Physics_1n_p66": 5,
+      "11_Physics_1n_p72": 20,
+      "12_Chemistry_1_p82": 14,
+      "12_Chemistry_2_p20": 0,
+      "12_Chemistry_2_p25": 4,
+      "12_Math_1_p112": 10,
+      "12_Math_1_p92": 14,
+      "12_Math_2_p58": 9
+    },
+    "gold_freeze_sha256": "de60a56eda9fbdcfc1065f0c5ccd1b86ece2e52eed431a1db4a6536c080fb7d6",
+    "gold_sha256": {
+      "11_Chemistry_2_p49": "30db131fcf00c07a308739eb32c420a7fcb2dda3747d120ba11aa7f14a9a6c2a",
+      "11_Chemistry_2_p50": "d564e1b4e751a3ee4ae5eda78971cc3c423b8d1ff3d0211067f2202a0f44d99e",
+      "11_Math_1_p185": "0f9ea46261298e70a0ff2d30ba2db04d26e1f3264ac67c6ee4cafce0725477ec",
+      "11_Math_1_p37": "967036be94fe33bbd7277b8854effefa4f8acdb398691f7954488ab8ad0acb02",
+      "11_Physics_1n_p14": "93fbf5ae4f01a47d166708c8de72fccb079fd26fd77d0626092a027921e2eac8",
+      "11_Physics_1n_p39": "f302b5d0044655e445dd2e62634e0ae8663b0332b428310906341b849125112f",
+      "11_Physics_1n_p40": "c6dab8a4907662997a8a49d05551de321081efa93933de9dc9dd5fa6fa691eb3",
+      "11_Physics_1n_p66": "1d3a5ba79b4ff736887c7cc8a868f2aa382da2153b1f10c9e4a3dcbf5d627d4d",
+      "11_Physics_1n_p72": "183b2df40cb874f635e522415b3592a47d30f31fe08d8878dc47e195dee64b28",
+      "12_Chemistry_1_p82": "c30e62cd317b4c9e6eb47cbc81160dcb75f63a8ed5e08eb01a349ed7cc1c79e2",
+      "12_Chemistry_2_p20": "941f7edf79d7a85db9d2cfa79cec431dbd22f0b36907634709c3ee8d384c49b2",
+      "12_Chemistry_2_p25": "ea1bef8621201787a93744e8807353d5d004bd634708c955c118a17a66756799",
+      "12_Math_1_p112": "e02ba8ae8651a618ddb7e8a7e85d172f40dd6c1a94bdd6ad619a1a58351cb24c",
+      "12_Math_1_p92": "3cb074e2d777df6f5f87e119437e6df526c2bf1bc6e1a02ebf095b03e364ca36",
+      "12_Math_2_p58": "975774517af898cde5ef6968b30dbcad978776e3015d0c98fad1edb926608cc8"
+    },
+    "normalizer_version": "formula-token-v1",
+    "page_count": 15,
+    "precision_sample_counts": {
+      "docling": 40,
+      "mineru_kit_local_vlm": 40
+    },
+    "precision_sample_immutable_sha256": {
+      "docling:11_Math_1_p37:2": "e6ceb7b5c72c3316bdda603b61ca3ff6432a2798441aaeaa3cc6831cdc9c3a80",
+      "docling:11_Physics_1n_p14:1": "1d52447705fad7c36b13c85d543b9a50febaf3e4e3752a1580b75f34360442c8",
+      "docling:11_Physics_1n_p14:2": "5279670fd1a91616eadc9fba08c2e828373e95b16eea2f6f745ab9f56e22911b",
+      "docling:11_Physics_1n_p14:3": "e3e9d2aafcab79c7815416ff97a64037104cd9e806592ae973d6156d34777f2a",
+      "docling:11_Physics_1n_p14:4": "f292b961a2c1b0b1da8da125897e8289038ea81cc38782a66c42f305a696cffe",
+      "docling:11_Physics_1n_p39:1": "a2ce93294bd57942e44067a83757144ac7ddb7eae63e9ed12a4d17436645325a",
+      "docling:11_Physics_1n_p39:2": "ff1397a05cd1c5103032e1da271d4bb0709fb6e123b8ab011e7e5beedb394939",
+      "docling:11_Physics_1n_p39:4": "b6293a8e84c080b6379be14c0f516f587fe408fdf1a47d12340c3792788046b7",
+      "docling:11_Physics_1n_p39:5": "ba19905c1200579503d179171c0933ee8d55936100994b31108cff1b58fb7d15",
+      "docling:11_Physics_1n_p39:8": "0d4dd885423b470afdfd7d5fcb6c76459331f3ffc298c42a1b6b9759bace88d2",
+      "docling:11_Physics_1n_p39:9": "d50d81ad61f70dfd3ea4de4e159e29990d649339abef2711ba17bac1d6e7bd20",
+      "docling:11_Physics_1n_p40:1": "1ecbc6090510f5ab9d8017ed74f8a3b8d886c775be0ebbb958fabef78b41a364",
+      "docling:11_Physics_1n_p40:10": "6bbe27cc897d5e99ac4f5ce806f74b5960b26e24813875df1f985ee581fb2f7d",
+      "docling:11_Physics_1n_p40:11": "91d93f8cc1af249a1a2dc7f571d94e5ea5b0ae0866fbf58b7f8c3ee16b707fe6",
+      "docling:11_Physics_1n_p40:2": "ac1c5b20dfed747e167f55f7dd60fd9ae40207ee779c0d7e9e2a40b345acf383",
+      "docling:11_Physics_1n_p40:6": "60b0525ba175ca1bdbd437661bf66f822ad39821802f5a5b7e6bc62f1723a13a",
+      "docling:11_Physics_1n_p40:9": "56fbe532a4d9c5893348675b8e1f9d77c4046a5902fcc6d2b04a5bc0f0ec6826",
+      "docling:11_Physics_1n_p66:2": "14a41e76816b4ddc58f029761590c589ac7173bc7a9028ed84886861cb660a36",
+      "docling:11_Physics_1n_p72:1": "e8f3109d9007771c1262fc3c1b1faac9f288d2b0020fe9194dccb3a5c30eaae4",
+      "docling:11_Physics_1n_p72:10": "ac3a8edfd89bfe73cff77543ded2733987958b4cfdbfc490873a35ee19bb3045",
+      "docling:11_Physics_1n_p72:4": "fab21b3f338da1776867c432b97706ef0dce367e00e7966362690f8558278437",
+      "docling:12_Chemistry_1_p82:1": "5f34e8850e2af33886f3677ec16d02854c8e13c908354f1e38b4464d7b08359e",
+      "docling:12_Chemistry_1_p82:2": "8d1fe92ba117b894ee1e56b5d678ae475c23fe66d8c99e277a939f27dd3cdcca",
+      "docling:12_Chemistry_1_p82:3": "05157ded5e816dce858bb72838485bef6d068e9f7f71630ce9e1b31e905cedca",
+      "docling:12_Math_1_p112:1": "5cbd21431998a6b8b248c19dc61ac030e0524cb7c6f63507f8ce1df250e35e15",
+      "docling:12_Math_1_p112:4": "561c15fd03357c63e15fc215979350c3cd6bbb5950d3320ee775b1f63ff372ac",
+      "docling:12_Math_1_p112:6": "39245e7cd44d2bd030badc2eefa9a5bb1082070f1f2dcde7af212ed2312bea72",
+      "docling:12_Math_1_p112:7": "379fd3331b9f5138c4d86672e0b756f0ede5f86a35aa22a175acba537025f12f",
+      "docling:12_Math_1_p112:8": "837dddd3f4f15d982081de52a509503acdd3a2ef719414b9144049a0b483bb53",
+      "docling:12_Math_1_p92:10": "82dbc3710241abb1dd6e4de48a5d7e69f4718b4831a58a30bd4b06e670ee4ab0",
+      "docling:12_Math_1_p92:2": "73dd5946f789bdac1aebd14d0fb60614a2f1cedba5b4c743d4c74a9db89211be",
+      "docling:12_Math_1_p92:4": "43391dc09b00c11dd4f5e42d60795dfa6738df269ae67b10b9da28ee1350173d",
+      "docling:12_Math_1_p92:5": "299f3b64b80834ba7323f033e02e32a2b88d0d3add96608eec156b6aa1751211",
+      "docling:12_Math_1_p92:6": "5df89db1a25997bc3dc8ba36679f2b422f19fd1f0cce985d0e44ce2d8e977cce",
+      "docling:12_Math_2_p58:2": "6010a7a430594d05e81f5e598bee52b81e0069a46420666004158db637148e3e",
+      "docling:12_Math_2_p58:4": "55aedd6ba47f590c8baf25650c5fe2fab508266746cbe1fea01c3740f7a6aa0a",
+      "docling:12_Math_2_p58:5": "9e7764fbe07eed8c45dcbe8b82c756a000c7a84b17ffa5e17b047ceff1f0c73e",
+      "docling:12_Math_2_p58:6": "477cb0417d966b03d325ce05879ed5ed91c31cd2c8523172ab303a7b5d402b46",
+      "docling:12_Math_2_p58:7": "df90b1b317707bdeb7c4337cb89060be39df3a823b823a3ca44e8349e7e0d0aa",
+      "docling:12_Math_2_p58:9": "5f810d3c071a248b81305436ebd14801b070b8f70b496dd83bb14ec90ba9a972",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:1": "36699c547062168ff02cbe0e8040aabd157b0ca41737d86c064fd93f75e8bff5",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:2": "817d5be914939ae7abf6011cb17b92a3a02580af2b1606437cb74645dfbd993b",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:3": "3414a06e789b30f376fdbcc29aa3d86b76632468dc4bd8a28aa06da0e7678678",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:4": "c20bb3dc1948004fec3bcbfc3f0c3d3d9e8f032e082b356151924a11720ba3ab",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:6": "9d0209c03a8b95b84869fb6821ec569df3f9ec0c091a4dc5c3b586b966bdde8e",
+      "mineru_kit_local_vlm:11_Physics_1n_p39:8": "ac046ecbecdc00b4bc9946650885abda207baa81e5590d6742df6f30af5e2cb2",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:1": "70cff8299c82489ffa6de27fee0879de37ddd38af37a6d4c7dcd3610e66048fa",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:10": "44fe2e9fbe44c4b687bf6505ba5e8fdf25068cfd105f8436c8946d93503cadea",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:3": "3ca4f29e9ebe7956a12f1854242bb04ae19a8ca9bb48dd4d39a233664e676444",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:5": "f27f7bf829300edd29a272c4cbbf35cbf659bd8dd0f172442034ccaea8652144",
+      "mineru_kit_local_vlm:11_Physics_1n_p40:6": "be9289f1b771fb83aaef09288dc3d5c9dda485cbaa443b0c897dd196199bb14a",
+      "mineru_kit_local_vlm:11_Physics_1n_p66:3": "14005cbca93573a1779cb0511464222b8ceb7f21a1136dad88824e5efa3b9615",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:1": "f220aa32b0d0a9966a77bafb905180493762f8d62c481941a5e36ff430f2824d",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:14": "a3c935d95d46302ffc3275aec5e73aea5349a558b6c664c0c1bfc46bba18194f",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:5": "5dbdd523d270945dbe9c721355f0f96eb6ad264f83f051d5931a73de2ee90384",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:6": "a6ab3f60c1100d393152016e755d52ec60781ec2cacf7307ecf2bbea900185a6",
+      "mineru_kit_local_vlm:11_Physics_1n_p72:9": "a0f020aa02db49a87cefb59d1f412d6a65615ed1b563a53e2fe9807b85dc8031",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:2": "b7d48ed3b9861c508a1b7a54760d958bdd18e459f70c0944e2e540ac5da485d8",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:3": "a7296a4e48eb728cbffb7013d272eb970b9becceb5e8cafff7380a110090d4c8",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82:5": "830c075298e57d4587e5f9f8d4df820e89d98ef829d9c98df3ca039370af5785",
+      "mineru_kit_local_vlm:12_Chemistry_2_p25:1": "78268c038771df9a33c600a26ba527436c96e802027afb24b18d9f4efa4682a2",
+      "mineru_kit_local_vlm:12_Chemistry_2_p25:3": "34a55601ddcfa1fccee0086c50e19a31eda1836f5ea7e8bd16d386d9f795b82a",
+      "mineru_kit_local_vlm:12_Chemistry_2_p25:4": "71dfb6bf36d0d6e01fa57ee1fcff9f285496a5fb9aa89ce72e53678d586ed0b1",
+      "mineru_kit_local_vlm:12_Math_1_p112:2": "8657733f081008b53db491191d901bf0c7b07f0988533d61043bc8f7fbbaa381",
+      "mineru_kit_local_vlm:12_Math_1_p112:4": "82d69cf35a9cf6066b3ed9799401becf3d868da077ad5de6d2e15cc69bbad404",
+      "mineru_kit_local_vlm:12_Math_1_p112:5": "24a77daecd4de99bad3ac19ae1016075c6af2d1e512695b26cff7e4418689b9a",
+      "mineru_kit_local_vlm:12_Math_1_p112:6": "a341a8dd218d6a9dede3f18e6bc1d54e3da41a50759336647668e914a2e5f3cc",
+      "mineru_kit_local_vlm:12_Math_1_p112:7": "890595d4c7c8f7173083c173dcd6fa6387d634aaefe0717df1fcda146d26ddec",
+      "mineru_kit_local_vlm:12_Math_1_p112:8": "008cf87663be864fa5adc36733d6a756ba09539e77a0d0338d798e3ba20d5261",
+      "mineru_kit_local_vlm:12_Math_1_p112:9": "402c3d90478377d36e3f869839ac1af9f9f5242cdb2f9ff7b9932e5aaa35ef57",
+      "mineru_kit_local_vlm:12_Math_1_p92:1": "4b1882eb9c59f9b42beccda0dc47b597f22e6c83e7f44f6939108dd59820a867",
+      "mineru_kit_local_vlm:12_Math_1_p92:4": "ca7a183b8d42801ae1d1e24f52ddb433f3f7270ea72ce4c2b00f9cdf9c329e6e",
+      "mineru_kit_local_vlm:12_Math_1_p92:6": "1e8a1620359e850001c1a5e465f054268c79fb89b588a8000585153c7b4d528a",
+      "mineru_kit_local_vlm:12_Math_1_p92:7": "922e904047ecb68fbb4b3e641bf60e11075d721528af8a5641682f41fab40bec",
+      "mineru_kit_local_vlm:12_Math_1_p92:8": "cc1f48e26e07267622619516d462d3212ed38c37d4e1e5f5ac37e0b54638a3b0",
+      "mineru_kit_local_vlm:12_Math_2_p58:1": "0097f5d58d5b0beb50f7d88f5eaa119499fcaae0fd62ec8defc262d212966d2d",
+      "mineru_kit_local_vlm:12_Math_2_p58:2": "dde7a0e5604e9538f5dd9497062469a21365900d50065d4bbd8780ddae8b2982",
+      "mineru_kit_local_vlm:12_Math_2_p58:3": "e59f19aa8b83ab4c8bd8566b1aed3e87140597d876f55d2fd9c634f6f93d2460",
+      "mineru_kit_local_vlm:12_Math_2_p58:4": "9542568788a533c7b5f2be0ea55124c1d874ccfd7ac1c91644f2e14a34f236cf",
+      "mineru_kit_local_vlm:12_Math_2_p58:5": "ef6b49c1e6f14a3e3e27b6c49c71fe15dfc044e838714020bf3738870376967a"
+    },
+    "precision_seed": 20261116,
+    "prediction_page_metrics": {
+      "docling:11_Chemistry_2_p49": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 1
+      },
+      "docling:11_Chemistry_2_p50": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 0
+      },
+      "docling:11_Math_1_p185": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 3
+      },
+      "docling:11_Math_1_p37": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 2
+      },
+      "docling:11_Physics_1n_p14": {
+        "automatic_matches": 1,
+        "automatic_recall": 0.07142857142857142,
+        "candidate_count": 4
+      },
+      "docling:11_Physics_1n_p39": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 9
+      },
+      "docling:11_Physics_1n_p40": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 13
+      },
+      "docling:11_Physics_1n_p66": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 3
+      },
+      "docling:11_Physics_1n_p72": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 12
+      },
+      "docling:12_Chemistry_1_p82": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 6
+      },
+      "docling:12_Chemistry_2_p20": {
+        "automatic_matches": 0,
+        "automatic_recall": null,
+        "candidate_count": 0
+      },
+      "docling:12_Chemistry_2_p25": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 0
+      },
+      "docling:12_Math_1_p112": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 9
+      },
+      "docling:12_Math_1_p92": {
+        "automatic_matches": 4,
+        "automatic_recall": 0.2857142857142857,
+        "candidate_count": 10
+      },
+      "docling:12_Math_2_p58": {
+        "automatic_matches": 3,
+        "automatic_recall": 0.3333333333333333,
+        "candidate_count": 10
+      },
+      "mineru_kit_local_vlm:11_Chemistry_2_p49": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 1
+      },
+      "mineru_kit_local_vlm:11_Chemistry_2_p50": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 0
+      },
+      "mineru_kit_local_vlm:11_Math_1_p185": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 2
+      },
+      "mineru_kit_local_vlm:11_Math_1_p37": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 0
+      },
+      "mineru_kit_local_vlm:11_Physics_1n_p14": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 2
+      },
+      "mineru_kit_local_vlm:11_Physics_1n_p39": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 8
+      },
+      "mineru_kit_local_vlm:11_Physics_1n_p40": {
+        "automatic_matches": 1,
+        "automatic_recall": 0.03125,
+        "candidate_count": 11
+      },
+      "mineru_kit_local_vlm:11_Physics_1n_p66": {
+        "automatic_matches": 1,
+        "automatic_recall": 0.2,
+        "candidate_count": 3
+      },
+      "mineru_kit_local_vlm:11_Physics_1n_p72": {
+        "automatic_matches": 2,
+        "automatic_recall": 0.1,
+        "candidate_count": 16
+      },
+      "mineru_kit_local_vlm:12_Chemistry_1_p82": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 8
+      },
+      "mineru_kit_local_vlm:12_Chemistry_2_p20": {
+        "automatic_matches": 0,
+        "automatic_recall": null,
+        "candidate_count": 0
+      },
+      "mineru_kit_local_vlm:12_Chemistry_2_p25": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 4
+      },
+      "mineru_kit_local_vlm:12_Math_1_p112": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 9
+      },
+      "mineru_kit_local_vlm:12_Math_1_p92": {
+        "automatic_matches": 4,
+        "automatic_recall": 0.2857142857142857,
+        "candidate_count": 9
+      },
+      "mineru_kit_local_vlm:12_Math_2_p58": {
+        "automatic_matches": 0,
+        "automatic_recall": 0.0,
+        "candidate_count": 5
+      }
+    },
+    "prediction_sha256": {
+      "docling:11_Chemistry_2_p49": "b90a5434f0906eb8c2bfe4722ca1419efc975606c267cf68e0868624cc67c876",
+      "docling:11_Chemistry_2_p50": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "docling:11_Math_1_p185": "f70d0786bff2bc3828c38be5e4fe516b9abfcd0c257b69b631066d3ba260e70e",
+      "docling:11_Math_1_p37": "61425465b90227bb8c5b3f740fbf56158bbdc3b8dd88d0b16fe75a8fee6a5646",
+      "docling:11_Physics_1n_p14": "40458f359b6b110006b5fd863da9289ee3386f28ea385b4f91b4e04b1bac2c04",
+      "docling:11_Physics_1n_p39": "4ca28d53f35eae3fc0409bb3a8594279160f05b1d0ff8598a4f29a2d78120cd1",
+      "docling:11_Physics_1n_p40": "94e4786489b1260cb85bc762367c03c7269c9f147d00cc807b9e8dc1fac136fd",
+      "docling:11_Physics_1n_p66": "3866fca80b3129ad9ee0dc68c518cf77d2185058faabd672b885dddffa69f6a0",
+      "docling:11_Physics_1n_p72": "2505a94c34f0976270577e26d6d94b8b96212cd01e26d0286b8ade403cf9a430",
+      "docling:12_Chemistry_1_p82": "8819ee98bb41308921974162ca84a67e2ca3d350690cff60686de78732f2b2c0",
+      "docling:12_Chemistry_2_p20": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "docling:12_Chemistry_2_p25": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "docling:12_Math_1_p112": "00f4d78237f80b00617df931c70faf64860dca8faef9857e9548b075796903ff",
+      "docling:12_Math_1_p92": "2a69329ace9acde61c76a275bca5795f5b6c76d4d856056838eb3c320d80f2f3",
+      "docling:12_Math_2_p58": "3c9a2ebedf2a5a22e9501048c4f03d9d6676dbb43d6b4e4f8c1e66f4a726c3cc",
+      "mineru_kit_local_vlm:11_Chemistry_2_p49": "7363c74b885e63530973639d34352bfc82eed3a7802092d85f9a0d40b8e9f81e",
+      "mineru_kit_local_vlm:11_Chemistry_2_p50": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "mineru_kit_local_vlm:11_Math_1_p185": "8b343f6e45fd6e101a610a00dcdd2af29adaaf166d3dbf17c83d894336522436",
+      "mineru_kit_local_vlm:11_Math_1_p37": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "mineru_kit_local_vlm:11_Physics_1n_p14": "1d004b1e073e279d17102fd90c0da6caff0c0a5dbda51ba070b1e81024ff18dd",
+      "mineru_kit_local_vlm:11_Physics_1n_p39": "76eae26601e279ed9bd65c4b592bb8046d42e5a32270136c45eae534dc6e8267",
+      "mineru_kit_local_vlm:11_Physics_1n_p40": "53026eba0aab3eb8d81ead2e871afda0b3ce28f638da49a97b53b7f99c8619d4",
+      "mineru_kit_local_vlm:11_Physics_1n_p66": "7a9996c6a52fbd73af848495f3c30d1f2a56cf85e35993b8107f1649dafea960",
+      "mineru_kit_local_vlm:11_Physics_1n_p72": "0d87536263ff1050626f77b3b3fe606dfabfc003b0bde620177b6574849dd110",
+      "mineru_kit_local_vlm:12_Chemistry_1_p82": "c2c36c80885c1e850ff98999a907709179052b29dbb258bd72f5dcd0d4aff07a",
+      "mineru_kit_local_vlm:12_Chemistry_2_p20": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "mineru_kit_local_vlm:12_Chemistry_2_p25": "215d67d1fb334a1067e57170c0773991a52eeac5cfaada5a0e0605274a972257",
+      "mineru_kit_local_vlm:12_Math_1_p112": "8d86c122abcaca35111dbaaa2a1812daf5fa634bc6047b2fd5228cf0de624bce",
+      "mineru_kit_local_vlm:12_Math_1_p92": "4e7dcbde8dd645d48055e10496515ab269c01002285d3d2c15e0518162984f57",
+      "mineru_kit_local_vlm:12_Math_2_p58": "5ac49b903d194ccc83e81da8030968905abf94e5b66b6a8bf585acfb97f937e2"
+    },
+    "primary_metric": "human correct / all gold equations; wrong and not_found are misses",
+    "protocol_sha256": "9004031bc8dc21c59246733bfe452007451c8dd956501ba298c0b5e6c02bdfd0",
+    "readers": [
+      "docling",
+      "mineru_kit_local_vlm"
+    ],
+    "run_kind": "preparation_only",
+    "scorer_sha256": "a0b6e7759bd87b0f5db1d332b3df5a91d8b2ca1d81c483477450615df1e6b182",
+    "scorer_version": "2.0.0",
+    "source_hashes": {
+      "11_Chemistry_2_p49": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-2.pdf",
+        "source_sha256": "537e2957f36eba5a198f40d9e656c5b4abb9d636c20eff71bb5e938c084031bb"
+      },
+      "11_Chemistry_2_p50": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-2.pdf",
+        "source_sha256": "537e2957f36eba5a198f40d9e656c5b4abb9d636c20eff71bb5e938c084031bb"
+      },
+      "11_Math_1_p185": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Math.pdf",
+        "source_sha256": "c4e8d9160bafc4e55029483e2110e1cd3463600298ab748fc0aa434890c01cdc"
+      },
+      "11_Math_1_p37": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Math.pdf",
+        "source_sha256": "c4e8d9160bafc4e55029483e2110e1cd3463600298ab748fc0aa434890c01cdc"
+      },
+      "11_Physics_1n_p14": {
+        "source_pdf": "data/raw_pdfs_new/NCERT-Class-11-Physics-Part-1_143p.pdf",
+        "source_sha256": "224e6b4e21c5701c84fdccab885b0e15d212509b73e3720c7fd64d6716928be8"
+      },
+      "11_Physics_1n_p39": {
+        "source_pdf": "data/raw_pdfs_new/NCERT-Class-11-Physics-Part-1_143p.pdf",
+        "source_sha256": "224e6b4e21c5701c84fdccab885b0e15d212509b73e3720c7fd64d6716928be8"
+      },
+      "11_Physics_1n_p40": {
+        "source_pdf": "data/raw_pdfs_new/NCERT-Class-11-Physics-Part-1_143p.pdf",
+        "source_sha256": "224e6b4e21c5701c84fdccab885b0e15d212509b73e3720c7fd64d6716928be8"
+      },
+      "11_Physics_1n_p66": {
+        "source_pdf": "data/raw_pdfs_new/NCERT-Class-11-Physics-Part-1_143p.pdf",
+        "source_sha256": "224e6b4e21c5701c84fdccab885b0e15d212509b73e3720c7fd64d6716928be8"
+      },
+      "11_Physics_1n_p72": {
+        "source_pdf": "data/raw_pdfs_new/NCERT-Class-11-Physics-Part-1_143p.pdf",
+        "source_sha256": "224e6b4e21c5701c84fdccab885b0e15d212509b73e3720c7fd64d6716928be8"
+      },
+      "12_Chemistry_1_p82": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-1.pdf",
+        "source_sha256": "5834a598500406f45b4087c33e9b7769138885646061a68c3e9a90869ed8e5a7"
+      },
+      "12_Chemistry_2_p20": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-2.pdf",
+        "source_sha256": "52a83f64c338396574f31f043aa98623faa901651463b1c144f42dd25dc8749b"
+      },
+      "12_Chemistry_2_p25": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-2.pdf",
+        "source_sha256": "52a83f64c338396574f31f043aa98623faa901651463b1c144f42dd25dc8749b"
+      },
+      "12_Math_1_p112": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-1.pdf",
+        "source_sha256": "55ada3f6f46e75b89c7f8813ba50ed17607c2b0f9e916e54057ce201da913d50"
+      },
+      "12_Math_1_p92": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-1.pdf",
+        "source_sha256": "55ada3f6f46e75b89c7f8813ba50ed17607c2b0f9e916e54057ce201da913d50"
+      },
+      "12_Math_2_p58": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-2.pdf",
+        "source_sha256": "613107f5aadbf86dc906048c4de46c478db2f3461f5c620ddcf060a77a223b17"
+      }
+    },
+    "split": "test"
+  },
+  "overall": {
+    "automatic_human_agreement_rate": 0.7331288343558282,
+    "automatic_human_cohen_kappa": 0.34107752712403877,
+    "human_correct": 103,
+    "human_denominator": 326,
+    "human_recall": 0.3159509202453988,
+    "wilson_95": [
+      0.26787810065325424,
+      0.3683107507147799
+    ]
+  },
+  "readers": {
+    "docling": {
+      "automatic_normalized": {
+        "counts": {
+          "correct": 8,
+          "not_found": 5,
+          "wrong": 150
+        },
+        "recall": 0.049079754601226995,
+        "wilson_95": [
+          0.02507639118181778,
+          0.09384763981708341
+        ]
+      },
+      "automatic_vs_human": {
+        "agreement_rate": 0.7361963190184049,
+        "cohen_kappa": 0.30507634344636114
+      },
+      "human": {
+        "correct": 51,
+        "counts": {
+          "correct": 51,
+          "not_found": 5,
+          "wrong": 107
+        },
+        "denominator": 163,
+        "display_inline": {
+          "display": {
+            "correct": 38,
+            "recall": 0.3584905660377358,
+            "total": 106,
+            "wilson_95": [
+              0.27362108379207367,
+              0.4532579988230598
+            ]
+          },
+          "inline": {
+            "correct": 13,
+            "recall": 0.22807017543859648,
+            "total": 57,
+            "wilson_95": [
+              0.13841890498962192,
+              0.3520601104567349
+            ]
+          }
+        },
+        "error_type_counts": {
+          "garbled_formula": 10,
+          "incomplete_formula": 2,
+          "wrong_formula": 95
+        },
+        "recall": 0.3128834355828221,
+        "wilson_95": [
+          0.2467036986267937,
+          0.3876797428081245
+        ]
+      },
+      "precision_sample": {
+        "correct": 20,
+        "counts": {
+          "correct": 20,
+          "fragment": 16,
+          "wrong": 4
+        },
+        "denominator": 40,
+        "precision": 0.5,
+        "wilson_95": [
+          0.35199526933465386,
+          0.6480047306653461
+        ]
+      }
+    },
+    "mineru_kit_local_vlm": {
+      "automatic_normalized": {
+        "counts": {
+          "correct": 8,
+          "not_found": 10,
+          "wrong": 145
+        },
+        "recall": 0.049079754601226995,
+        "wilson_95": [
+          0.02507639118181778,
+          0.09384763981708341
+        ]
+      },
+      "automatic_vs_human": {
+        "agreement_rate": 0.7300613496932515,
+        "cohen_kappa": 0.3713183730715288
+      },
+      "human": {
+        "correct": 52,
+        "counts": {
+          "correct": 52,
+          "not_found": 10,
+          "wrong": 101
+        },
+        "denominator": 163,
+        "display_inline": {
+          "display": {
+            "correct": 42,
+            "recall": 0.39622641509433965,
+            "total": 106,
+            "wilson_95": [
+              0.30831473858285496,
+              0.4913965886682431
+            ]
+          },
+          "inline": {
+            "correct": 10,
+            "recall": 0.17543859649122806,
+            "total": 57,
+            "wilson_95": [
+              0.0981885223970996,
+              0.29367352829693927
+            ]
+          }
+        },
+        "error_type_counts": {
+          "garbled_formula": 7,
+          "wrong_formula": 94
+        },
+        "recall": 0.31901840490797545,
+        "wilson_95": [
+          0.2523379939551573,
+          0.3940328756294357
+        ]
+      },
+      "precision_sample": {
+        "correct": 25,
+        "counts": {
+          "correct": 25,
+          "duplicate": 5,
+          "fragment": 5,
+          "wrong": 5
+        },
+        "denominator": 40,
+        "precision": 0.625,
+        "wilson_95": [
+          0.47032439137301096,
+          0.7577702083276673
+        ]
+      }
+    }
+  },
+  "scored_utc": "2026-11-24T23:58:54+00:00"
+}

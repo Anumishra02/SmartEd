@@ -1,0 +1,306 @@
+﻿page_id,chapter,pdf_page,split,mixed_case_trigger
+11_Chemistry_1_p33,Unit 1: Some Basic Concepts of Chemistry,33,train,False
+11_Chemistry_1_p34,Unit 1: Some Basic Concepts of Chemistry,34,train,False
+11_Chemistry_1_p35,Unit 1: Some Basic Concepts of Chemistry,35,train,False
+11_Chemistry_1_p36,Unit 1: Some Basic Concepts of Chemistry,36,train,False
+11_Chemistry_1_p37,Unit 1: Some Basic Concepts of Chemistry,37,train,False
+11_Chemistry_1_p38,Unit 1: Some Basic Concepts of Chemistry,38,train,False
+11_Chemistry_1_p39,Unit 1: Some Basic Concepts of Chemistry,39,train,False
+11_Chemistry_1_p40,Unit 1: Some Basic Concepts of Chemistry,40,train,False
+11_Chemistry_1_p41,Unit 1: Some Basic Concepts of Chemistry,41,train,True
+11_Chemistry_1_p42,Unit 1: Some Basic Concepts of Chemistry,42,train,False
+11_Chemistry_1_p43,Unit 1: Some Basic Concepts of Chemistry,43,train,False
+11_Chemistry_1_p44,Unit 1: Some Basic Concepts of Chemistry,44,train,True
+11_Chemistry_1_p45,Unit 1: Some Basic Concepts of Chemistry,45,train,False
+11_Chemistry_1_p46,Unit 1: Some Basic Concepts of Chemistry,46,train,False
+11_Chemistry_1_p47,Unit 1: Some Basic Concepts of Chemistry,47,train,True
+11_Chemistry_1_p48,Unit 1: Some Basic Concepts of Chemistry,48,train,False
+11_Chemistry_1_p49,Unit 1: Some Basic Concepts of Chemistry,49,train,False
+11_Chemistry_1_p50,Unit 1: Some Basic Concepts of Chemistry,50,train,False
+11_Chemistry_1_p51,Unit 1: Some Basic Concepts of Chemistry,51,train,False
+11_Chemistry_1_p52,Unit 1: Some Basic Concepts of Chemistry,52,train,False
+11_Chemistry_1_p53,Unit 1: Some Basic Concepts of Chemistry,53,train,False
+11_Chemistry_1_p54,Unit 1: Some Basic Concepts of Chemistry,54,train,True
+11_Chemistry_1_p55,Unit 1: Some Basic Concepts of Chemistry,55,test,True
+11_Chemistry_1_p56,Unit 1: Some Basic Concepts of Chemistry,56,test,True
+11_Chemistry_1_p57,Unit 1: Some Basic Concepts of Chemistry,57,test,True
+11_Chemistry_1_p58,Unit 1: Some Basic Concepts of Chemistry,58,test,True
+11_Chemistry_1_p59,Unit 1: Some Basic Concepts of Chemistry,59,test,True
+11_Chemistry_1_p60,Unit 1: Some Basic Concepts of Chemistry,60,test,True
+11_Chemistry_1_p61,Unit 2: Structure of Atom,61,train,False
+11_Chemistry_1_p62,Unit 2: Structure of Atom,62,train,False
+11_Chemistry_1_p63,Unit 2: Structure of Atom,63,train,False
+11_Chemistry_1_p64,Unit 2: Structure of Atom,64,train,False
+11_Chemistry_1_p65,Unit 2: Structure of Atom,65,train,False
+11_Chemistry_1_p66,Unit 2: Structure of Atom,66,train,False
+11_Chemistry_1_p67,Unit 2: Structure of Atom,67,train,False
+11_Chemistry_1_p68,Unit 2: Structure of Atom,68,train,False
+11_Chemistry_1_p69,Unit 2: Structure of Atom,69,train,False
+11_Chemistry_1_p70,Unit 2: Structure of Atom,70,train,False
+11_Chemistry_1_p71,Unit 2: Structure of Atom,71,train,True
+11_Chemistry_1_p72,Unit 2: Structure of Atom,72,train,False
+11_Chemistry_1_p73,Unit 2: Structure of Atom,73,train,False
+11_Chemistry_1_p74,Unit 2: Structure of Atom,74,train,True
+11_Chemistry_1_p75,Unit 2: Structure of Atom,75,train,True
+11_Chemistry_1_p76,Unit 2: Structure of Atom,76,train,False
+11_Chemistry_1_p77,Unit 2: Structure of Atom,77,train,False
+11_Chemistry_1_p78,Unit 2: Structure of Atom,78,train,False
+11_Chemistry_1_p79,Unit 2: Structure of Atom,79,train,False
+11_Chemistry_1_p80,Unit 2: Structure of Atom,80,train,False
+11_Chemistry_1_p81,Unit 2: Structure of Atom,81,train,False
+11_Chemistry_1_p82,Unit 2: Structure of Atom,82,train,False
+11_Chemistry_1_p83,Unit 2: Structure of Atom,83,train,False
+11_Chemistry_1_p84,Unit 2: Structure of Atom,84,train,False
+11_Chemistry_1_p85,Unit 2: Structure of Atom,85,train,False
+11_Chemistry_1_p86,Unit 2: Structure of Atom,86,train,False
+11_Chemistry_1_p87,Unit 2: Structure of Atom,87,train,False
+11_Chemistry_1_p88,Unit 2: Structure of Atom,88,train,False
+11_Chemistry_1_p89,Unit 2: Structure of Atom,89,train,False
+11_Chemistry_1_p90,Unit 2: Structure of Atom,90,train,False
+11_Chemistry_1_p91,Unit 2: Structure of Atom,91,train,False
+11_Chemistry_1_p92,Unit 2: Structure of Atom,92,train,False
+11_Chemistry_1_p93,Unit 2: Structure of Atom,93,train,False
+11_Chemistry_1_p94,Unit 2: Structure of Atom,94,train,False
+11_Chemistry_1_p95,Unit 2: Structure of Atom,95,train,False
+11_Chemistry_1_p96,Unit 2: Structure of Atom,96,train,False
+11_Chemistry_1_p97,Unit 2: Structure of Atom,97,test,False
+11_Chemistry_1_p98,Unit 2: Structure of Atom,98,test,False
+11_Chemistry_1_p99,Unit 2: Structure of Atom,99,test,False
+11_Chemistry_1_p100,Unit 2: Structure of Atom,100,test,False
+11_Chemistry_1_p101,Unit 2: Structure of Atom,101,test,True
+11_Chemistry_1_p102,Unit 2: Structure of Atom,102,test,False
+11_Chemistry_1_p103,Unit 2: Structure of Atom,103,test,False
+11_Chemistry_1_p104,Unit 2: Structure of Atom,104,test,True
+11_Chemistry_1_p105,Unit 2: Structure of Atom,105,test,False
+11_Chemistry_1_p106,Unit 3: Classification of Elements and Periodicity in Properties,106,train,False
+11_Chemistry_1_p107,Unit 3: Classification of Elements and Periodicity in Properties,107,train,False
+11_Chemistry_1_p108,Unit 3: Classification of Elements and Periodicity in Properties,108,train,False
+11_Chemistry_1_p109,Unit 3: Classification of Elements and Periodicity in Properties,109,train,False
+11_Chemistry_1_p110,Unit 3: Classification of Elements and Periodicity in Properties,110,train,False
+11_Chemistry_1_p111,Unit 3: Classification of Elements and Periodicity in Properties,111,train,False
+11_Chemistry_1_p112,Unit 3: Classification of Elements and Periodicity in Properties,112,train,False
+11_Chemistry_1_p113,Unit 3: Classification of Elements and Periodicity in Properties,113,train,False
+11_Chemistry_1_p114,Unit 3: Classification of Elements and Periodicity in Properties,114,train,False
+11_Chemistry_1_p115,Unit 3: Classification of Elements and Periodicity in Properties,115,train,False
+11_Chemistry_1_p116,Unit 3: Classification of Elements and Periodicity in Properties,116,train,False
+11_Chemistry_1_p117,Unit 3: Classification of Elements and Periodicity in Properties,117,train,False
+11_Chemistry_1_p118,Unit 3: Classification of Elements and Periodicity in Properties,118,train,False
+11_Chemistry_1_p119,Unit 3: Classification of Elements and Periodicity in Properties,119,train,False
+11_Chemistry_1_p120,Unit 3: Classification of Elements and Periodicity in Properties,120,train,True
+11_Chemistry_1_p121,Unit 3: Classification of Elements and Periodicity in Properties,121,train,True
+11_Chemistry_1_p122,Unit 3: Classification of Elements and Periodicity in Properties,122,train,True
+11_Chemistry_1_p123,Unit 3: Classification of Elements and Periodicity in Properties,123,train,False
+11_Chemistry_1_p124,Unit 3: Classification of Elements and Periodicity in Properties,124,train,False
+11_Chemistry_1_p125,Unit 3: Classification of Elements and Periodicity in Properties,125,train,False
+11_Chemistry_1_p126,Unit 3: Classification of Elements and Periodicity in Properties,126,test,False
+11_Chemistry_1_p127,Unit 3: Classification of Elements and Periodicity in Properties,127,test,False
+11_Chemistry_1_p128,Unit 3: Classification of Elements and Periodicity in Properties,128,test,False
+11_Chemistry_1_p129,Unit 3: Classification of Elements and Periodicity in Properties,129,test,True
+11_Chemistry_1_p130,Unit 3: Classification of Elements and Periodicity in Properties,130,test,True
+11_Chemistry_1_p131,Unit 3: Classification of Elements and Periodicity in Properties,131,test,False
+11_Chemistry_1_p132,Unit 4: Chemical Bonding and Molecular Structure,132,train,True
+11_Chemistry_1_p133,Unit 4: Chemical Bonding and Molecular Structure,133,train,True
+11_Chemistry_1_p134,Unit 4: Chemical Bonding and Molecular Structure,134,train,True
+11_Chemistry_1_p135,Unit 4: Chemical Bonding and Molecular Structure,135,train,True
+11_Chemistry_1_p136,Unit 4: Chemical Bonding and Molecular Structure,136,train,True
+11_Chemistry_1_p137,Unit 4: Chemical Bonding and Molecular Structure,137,train,True
+11_Chemistry_1_p138,Unit 4: Chemical Bonding and Molecular Structure,138,train,True
+11_Chemistry_1_p139,Unit 4: Chemical Bonding and Molecular Structure,139,train,True
+11_Chemistry_1_p140,Unit 4: Chemical Bonding and Molecular Structure,140,train,True
+11_Chemistry_1_p141,Unit 4: Chemical Bonding and Molecular Structure,141,train,True
+11_Chemistry_1_p142,Unit 4: Chemical Bonding and Molecular Structure,142,train,True
+11_Chemistry_1_p143,Unit 4: Chemical Bonding and Molecular Structure,143,train,True
+11_Chemistry_1_p144,Unit 4: Chemical Bonding and Molecular Structure,144,train,True
+11_Chemistry_1_p145,Unit 4: Chemical Bonding and Molecular Structure,145,train,True
+11_Chemistry_1_p146,Unit 4: Chemical Bonding and Molecular Structure,146,train,False
+11_Chemistry_1_p147,Unit 4: Chemical Bonding and Molecular Structure,147,train,False
+11_Chemistry_1_p148,Unit 4: Chemical Bonding and Molecular Structure,148,train,True
+11_Chemistry_1_p149,Unit 4: Chemical Bonding and Molecular Structure,149,train,True
+11_Chemistry_1_p150,Unit 4: Chemical Bonding and Molecular Structure,150,train,True
+11_Chemistry_1_p151,Unit 4: Chemical Bonding and Molecular Structure,151,train,True
+11_Chemistry_1_p152,Unit 4: Chemical Bonding and Molecular Structure,152,train,True
+11_Chemistry_1_p153,Unit 4: Chemical Bonding and Molecular Structure,153,train,True
+11_Chemistry_1_p154,Unit 4: Chemical Bonding and Molecular Structure,154,train,True
+11_Chemistry_1_p155,Unit 4: Chemical Bonding and Molecular Structure,155,train,True
+11_Chemistry_1_p156,Unit 4: Chemical Bonding and Molecular Structure,156,train,True
+11_Chemistry_1_p157,Unit 4: Chemical Bonding and Molecular Structure,157,train,True
+11_Chemistry_1_p158,Unit 4: Chemical Bonding and Molecular Structure,158,train,True
+11_Chemistry_1_p159,Unit 4: Chemical Bonding and Molecular Structure,159,train,True
+11_Chemistry_1_p160,Unit 4: Chemical Bonding and Molecular Structure,160,test,True
+11_Chemistry_1_p161,Unit 4: Chemical Bonding and Molecular Structure,161,test,True
+11_Chemistry_1_p162,Unit 4: Chemical Bonding and Molecular Structure,162,test,True
+11_Chemistry_1_p163,Unit 4: Chemical Bonding and Molecular Structure,163,test,True
+11_Chemistry_1_p164,Unit 4: Chemical Bonding and Molecular Structure,164,test,True
+11_Chemistry_1_p165,Unit 4: Chemical Bonding and Molecular Structure,165,test,True
+11_Chemistry_1_p166,Unit 4: Chemical Bonding and Molecular Structure,166,test,True
+11_Chemistry_1_p167,Unit 4: Chemical Bonding and Molecular Structure,167,test,True
+11_Chemistry_1_p168,Unit 5: Thermodynamics,168,train,False
+11_Chemistry_1_p169,Unit 5: Thermodynamics,169,train,False
+11_Chemistry_1_p170,Unit 5: Thermodynamics,170,train,True
+11_Chemistry_1_p171,Unit 5: Thermodynamics,171,train,True
+11_Chemistry_1_p172,Unit 5: Thermodynamics,172,train,True
+11_Chemistry_1_p173,Unit 5: Thermodynamics,173,train,True
+11_Chemistry_1_p174,Unit 5: Thermodynamics,174,train,True
+11_Chemistry_1_p175,Unit 5: Thermodynamics,175,train,True
+11_Chemistry_1_p176,Unit 5: Thermodynamics,176,train,True
+11_Chemistry_1_p177,Unit 5: Thermodynamics,177,train,True
+11_Chemistry_1_p178,Unit 5: Thermodynamics,178,train,True
+11_Chemistry_1_p179,Unit 5: Thermodynamics,179,train,True
+11_Chemistry_1_p180,Unit 5: Thermodynamics,180,train,True
+11_Chemistry_1_p181,Unit 5: Thermodynamics,181,train,True
+11_Chemistry_1_p182,Unit 5: Thermodynamics,182,train,True
+11_Chemistry_1_p183,Unit 5: Thermodynamics,183,train,True
+11_Chemistry_1_p184,Unit 5: Thermodynamics,184,train,True
+11_Chemistry_1_p185,Unit 5: Thermodynamics,185,train,True
+11_Chemistry_1_p186,Unit 5: Thermodynamics,186,train,True
+11_Chemistry_1_p187,Unit 5: Thermodynamics,187,train,True
+11_Chemistry_1_p188,Unit 5: Thermodynamics,188,train,True
+11_Chemistry_1_p189,Unit 5: Thermodynamics,189,train,True
+11_Chemistry_1_p190,Unit 5: Thermodynamics,190,train,True
+11_Chemistry_1_p191,Unit 5: Thermodynamics,191,train,False
+11_Chemistry_1_p192,Unit 5: Thermodynamics,192,train,True
+11_Chemistry_1_p193,Unit 5: Thermodynamics,193,test,False
+11_Chemistry_1_p194,Unit 5: Thermodynamics,194,test,True
+11_Chemistry_1_p195,Unit 5: Thermodynamics,195,test,True
+11_Chemistry_1_p196,Unit 5: Thermodynamics,196,test,True
+11_Chemistry_1_p197,Unit 5: Thermodynamics,197,test,True
+11_Chemistry_1_p198,Unit 5: Thermodynamics,198,test,True
+11_Chemistry_1_p199,Unit 5: Thermodynamics,199,test,True
+11_Chemistry_1_p200,Unit 6: Equilibrium,200,train,True
+11_Chemistry_1_p201,Unit 6: Equilibrium,201,train,False
+11_Chemistry_1_p202,Unit 6: Equilibrium,202,train,False
+11_Chemistry_1_p203,Unit 6: Equilibrium,203,train,False
+11_Chemistry_1_p204,Unit 6: Equilibrium,204,train,False
+11_Chemistry_1_p205,Unit 6: Equilibrium,205,train,False
+11_Chemistry_1_p206,Unit 6: Equilibrium,206,train,False
+11_Chemistry_1_p207,Unit 6: Equilibrium,207,train,False
+11_Chemistry_1_p208,Unit 6: Equilibrium,208,train,False
+11_Chemistry_1_p209,Unit 6: Equilibrium,209,train,True
+11_Chemistry_1_p210,Unit 6: Equilibrium,210,train,True
+11_Chemistry_1_p211,Unit 6: Equilibrium,211,train,False
+11_Chemistry_1_p212,Unit 6: Equilibrium,212,train,True
+11_Chemistry_1_p213,Unit 6: Equilibrium,213,train,False
+11_Chemistry_1_p214,Unit 6: Equilibrium,214,train,False
+11_Chemistry_1_p215,Unit 6: Equilibrium,215,train,True
+11_Chemistry_1_p216,Unit 6: Equilibrium,216,train,True
+11_Chemistry_1_p217,Unit 6: Equilibrium,217,train,False
+11_Chemistry_1_p218,Unit 6: Equilibrium,218,train,True
+11_Chemistry_1_p219,Unit 6: Equilibrium,219,train,True
+11_Chemistry_1_p220,Unit 6: Equilibrium,220,train,False
+11_Chemistry_1_p221,Unit 6: Equilibrium,221,train,False
+11_Chemistry_1_p222,Unit 6: Equilibrium,222,train,False
+11_Chemistry_1_p223,Unit 6: Equilibrium,223,train,False
+11_Chemistry_1_p224,Unit 6: Equilibrium,224,train,False
+11_Chemistry_1_p225,Unit 6: Equilibrium,225,train,True
+11_Chemistry_1_p226,Unit 6: Equilibrium,226,train,True
+11_Chemistry_1_p227,Unit 6: Equilibrium,227,train,True
+11_Chemistry_1_p228,Unit 6: Equilibrium,228,train,True
+11_Chemistry_1_p229,Unit 6: Equilibrium,229,train,True
+11_Chemistry_1_p230,Unit 6: Equilibrium,230,train,True
+11_Chemistry_1_p231,Unit 6: Equilibrium,231,train,True
+11_Chemistry_1_p232,Unit 6: Equilibrium,232,train,True
+11_Chemistry_1_p233,Unit 6: Equilibrium,233,train,True
+11_Chemistry_1_p234,Unit 6: Equilibrium,234,train,True
+11_Chemistry_1_p235,Unit 6: Equilibrium,235,train,True
+11_Chemistry_1_p236,Unit 6: Equilibrium,236,train,True
+11_Chemistry_1_p237,Unit 6: Equilibrium,237,test,True
+11_Chemistry_1_p238,Unit 6: Equilibrium,238,test,True
+11_Chemistry_1_p239,Unit 6: Equilibrium,239,test,True
+11_Chemistry_1_p240,Unit 6: Equilibrium,240,test,True
+11_Chemistry_1_p241,Unit 6: Equilibrium,241,test,False
+11_Chemistry_1_p242,Unit 6: Equilibrium,242,test,True
+11_Chemistry_1_p243,Unit 6: Equilibrium,243,test,True
+11_Chemistry_1_p244,Unit 6: Equilibrium,244,test,True
+11_Chemistry_1_p245,Unit 6: Equilibrium,245,test,True
+11_Chemistry_1_p246,Unit 6: Equilibrium,246,test,True
+11_Chemistry_2_p16,Unit 7: Redox Reactions,16,train,False
+11_Chemistry_2_p17,Unit 7: Redox Reactions,17,train,False
+11_Chemistry_2_p18,Unit 7: Redox Reactions,18,train,False
+11_Chemistry_2_p19,Unit 7: Redox Reactions,19,train,False
+11_Chemistry_2_p20,Unit 7: Redox Reactions,20,train,False
+11_Chemistry_2_p21,Unit 7: Redox Reactions,21,train,True
+11_Chemistry_2_p22,Unit 7: Redox Reactions,22,train,False
+11_Chemistry_2_p23,Unit 7: Redox Reactions,23,train,True
+11_Chemistry_2_p24,Unit 7: Redox Reactions,24,train,True
+11_Chemistry_2_p25,Unit 7: Redox Reactions,25,train,False
+11_Chemistry_2_p26,Unit 7: Redox Reactions,26,train,True
+11_Chemistry_2_p27,Unit 7: Redox Reactions,27,train,False
+11_Chemistry_2_p28,Unit 7: Redox Reactions,28,train,False
+11_Chemistry_2_p29,Unit 7: Redox Reactions,29,train,False
+11_Chemistry_2_p30,Unit 7: Redox Reactions,30,train,True
+11_Chemistry_2_p31,Unit 7: Redox Reactions,31,train,False
+11_Chemistry_2_p32,Unit 7: Redox Reactions,32,test,False
+11_Chemistry_2_p33,Unit 7: Redox Reactions,33,test,True
+11_Chemistry_2_p34,Unit 7: Redox Reactions,34,test,False
+11_Chemistry_2_p35,Unit 7: Redox Reactions,35,test,True
+11_Chemistry_2_p36,Unit 7: Redox Reactions,36,test,False
+11_Chemistry_2_p37,Unit 8: Organic Chemistry,37,train,True
+11_Chemistry_2_p38,Unit 8: Organic Chemistry,38,train,True
+11_Chemistry_2_p39,Unit 8: Organic Chemistry,39,train,True
+11_Chemistry_2_p40,Unit 8: Organic Chemistry,40,train,True
+11_Chemistry_2_p41,Unit 8: Organic Chemistry,41,train,True
+11_Chemistry_2_p42,Unit 8: Organic Chemistry,42,train,True
+11_Chemistry_2_p43,Unit 8: Organic Chemistry,43,train,True
+11_Chemistry_2_p44,Unit 8: Organic Chemistry,44,train,False
+11_Chemistry_2_p45,Unit 8: Organic Chemistry,45,train,True
+11_Chemistry_2_p46,Unit 8: Organic Chemistry,46,train,True
+11_Chemistry_2_p47,Unit 8: Organic Chemistry,47,train,True
+11_Chemistry_2_p48,Unit 8: Organic Chemistry,48,train,False
+11_Chemistry_2_p51,Unit 8: Organic Chemistry,51,train,True
+11_Chemistry_2_p52,Unit 8: Organic Chemistry,52,train,True
+11_Chemistry_2_p53,Unit 8: Organic Chemistry,53,train,True
+11_Chemistry_2_p54,Unit 8: Organic Chemistry,54,train,True
+11_Chemistry_2_p55,Unit 8: Organic Chemistry,55,train,True
+11_Chemistry_2_p56,Unit 8: Organic Chemistry,56,train,True
+11_Chemistry_2_p57,Unit 8: Organic Chemistry,57,train,True
+11_Chemistry_2_p58,Unit 8: Organic Chemistry,58,train,True
+11_Chemistry_2_p59,Unit 8: Organic Chemistry,59,train,True
+11_Chemistry_2_p60,Unit 8: Organic Chemistry,60,train,True
+11_Chemistry_2_p61,Unit 8: Organic Chemistry,61,train,True
+11_Chemistry_2_p62,Unit 8: Organic Chemistry,62,train,True
+11_Chemistry_2_p63,Unit 8: Organic Chemistry,63,train,True
+11_Chemistry_2_p64,Unit 8: Organic Chemistry,64,train,True
+11_Chemistry_2_p65,Unit 8: Organic Chemistry,65,train,True
+11_Chemistry_2_p66,Unit 8: Organic Chemistry,66,train,True
+11_Chemistry_2_p67,Unit 8: Organic Chemistry,67,train,True
+11_Chemistry_2_p68,Unit 8: Organic Chemistry,68,test,True
+11_Chemistry_2_p69,Unit 8: Organic Chemistry,69,test,True
+11_Chemistry_2_p70,Unit 8: Organic Chemistry,70,test,True
+11_Chemistry_2_p71,Unit 8: Organic Chemistry,71,test,True
+11_Chemistry_2_p72,Unit 8: Organic Chemistry,72,test,True
+11_Chemistry_2_p73,Unit 8: Organic Chemistry,73,test,True
+11_Chemistry_2_p74,Unit 8: Organic Chemistry,74,test,True
+11_Chemistry_2_p75,Unit 8: Organic Chemistry,75,test,True
+11_Chemistry_2_p76,Unit 9: Hydrocarbons,76,train,False
+11_Chemistry_2_p77,Unit 9: Hydrocarbons,77,train,True
+11_Chemistry_2_p78,Unit 9: Hydrocarbons,78,train,False
+11_Chemistry_2_p79,Unit 9: Hydrocarbons,79,train,True
+11_Chemistry_2_p80,Unit 9: Hydrocarbons,80,train,True
+11_Chemistry_2_p81,Unit 9: Hydrocarbons,81,train,False
+11_Chemistry_2_p82,Unit 9: Hydrocarbons,82,train,False
+11_Chemistry_2_p83,Unit 9: Hydrocarbons,83,train,True
+11_Chemistry_2_p84,Unit 9: Hydrocarbons,84,train,True
+11_Chemistry_2_p85,Unit 9: Hydrocarbons,85,train,False
+11_Chemistry_2_p86,Unit 9: Hydrocarbons,86,train,True
+11_Chemistry_2_p87,Unit 9: Hydrocarbons,87,train,True
+11_Chemistry_2_p88,Unit 9: Hydrocarbons,88,train,False
+11_Chemistry_2_p89,Unit 9: Hydrocarbons,89,train,False
+11_Chemistry_2_p90,Unit 9: Hydrocarbons,90,train,False
+11_Chemistry_2_p91,Unit 9: Hydrocarbons,91,train,True
+11_Chemistry_2_p92,Unit 9: Hydrocarbons,92,train,False
+11_Chemistry_2_p93,Unit 9: Hydrocarbons,93,train,True
+11_Chemistry_2_p94,Unit 9: Hydrocarbons,94,train,False
+11_Chemistry_2_p95,Unit 9: Hydrocarbons,95,train,False
+11_Chemistry_2_p96,Unit 9: Hydrocarbons,96,train,True
+11_Chemistry_2_p97,Unit 9: Hydrocarbons,97,train,False
+11_Chemistry_2_p98,Unit 9: Hydrocarbons,98,train,True
+11_Chemistry_2_p99,Unit 9: Hydrocarbons,99,train,True
+11_Chemistry_2_p100,Unit 9: Hydrocarbons,100,train,False
+11_Chemistry_2_p101,Unit 9: Hydrocarbons,101,train,False
+11_Chemistry_2_p102,Unit 9: Hydrocarbons,102,test,False
+11_Chemistry_2_p103,Unit 9: Hydrocarbons,103,test,False
+11_Chemistry_2_p104,Unit 9: Hydrocarbons,104,test,False
+11_Chemistry_2_p105,Unit 9: Hydrocarbons,105,test,True
+11_Chemistry_2_p106,Unit 9: Hydrocarbons,106,test,True
+11_Chemistry_2_p107,Unit 9: Hydrocarbons,107,test,False
+11_Chemistry_2_p108,Unit 9: Hydrocarbons,108,test,False

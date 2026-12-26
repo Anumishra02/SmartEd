@@ -1,0 +1,37 @@
+{
+  "test_page_ids_excluded": [
+    "11_Chemistry_2_p49",
+    "11_Chemistry_2_p50",
+    "11_Math_1_p185",
+    "11_Math_1_p37",
+    "11_Physics_1n_p14",
+    "11_Physics_1n_p39",
+    "11_Physics_1n_p40",
+    "11_Physics_1n_p66",
+    "11_Physics_1n_p72",
+    "12_Chemistry_1_p82",
+    "12_Chemistry_2_p20",
+    "12_Chemistry_2_p25",
+    "12_Math_1_p112",
+    "12_Math_1_p92",
+    "12_Math_2_p58"
+  ],
+  "book_hashes": {
+    "1": "2be61c95e3c4726f9345418f2783415b26c799296c84d79614728e4273bf92e0",
+    "2": "537e2957f36eba5a198f40d9e656c5b4abb9d636c20eff71bb5e938c084031bb"
+  },
+  "test_pages_used": 0,
+  "trigger_count": 167,
+  "train_pages": 239,
+  "holdout_pages": 66,
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 20261117,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_model_local_only": true,
+  "tesseract_path": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+  "tesseract_dpi": 300,
+  "script_sha256": "86df41fb4b69f49c9ca91b4f7da0f73edc0f76f955a6837298543f1e2e653a96",
+  "repaired_text_cache_sha256": "93b079f510fecd4d29c809e825526a775cc250f16297e33095bb4877dbe6bc94",
+  "metrics_csv_sha256": "2f77ce1d85f1befada7f53164c29e9cf5d9b3094e013852e5393eb8c062da188",
+  "holdout_predictions_sha256": "5dc17f243517b30e033a4d32bfba6fc286fb526814ac3b19cb371aed589839cb"
+}

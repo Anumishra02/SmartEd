@@ -8,9 +8,7 @@ from pathlib import Path
 from typing import Any, Iterable
 
 import numpy as np
-import torch
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
 
 ROOT = Path(__file__).resolve().parents[2]
 WORD = re.compile(r"\w+", re.UNICODE)
@@ -66,6 +64,8 @@ class HybridRetriever:
     """Loads existing BM25-400 and MiniLM artifacts; never rebuilds an index."""
 
     def __init__(self, *, top_pages: int = 8, map_path: Path | None = None):
+        from sentence_transformers import SentenceTransformer
+
         if top_pages < 1:
             raise ValueError("top_pages must be positive")
         self.top_pages = top_pages

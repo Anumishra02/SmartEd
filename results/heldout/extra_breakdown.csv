@@ -1,0 +1,13 @@
+metric,reader,group,numerator,denominator,estimate,ci95_low,ci95_high,bootstrap_unit,resamples,seed,label
+union_recall_two_readers,union,all,75,163,0.4601226993865031,0.34523546144121364,0.5681859058207979,page,10000,42,"exploratory, not pre-registered"
+recall_by_subject,docling,Chemistry,1,25,0.04,0.0,0.14285714285714285,page,10000,42,"exploratory, not pre-registered"
+recall_by_subject,docling,Math,15,50,0.3,0.15217391304347827,0.3958333333333333,page,10000,42,"exploratory, not pre-registered"
+recall_by_subject,docling,Physics,35,88,0.3977272727272727,0.3076923076923077,0.4931506849315068,page,10000,42,"exploratory, not pre-registered"
+recall_by_equation_type,docling,display,38,106,0.3584905660377358,0.19801722359735974,0.49495199519951993,page,10000,42,"exploratory, not pre-registered"
+recall_by_equation_type,docling,inline,13,57,0.22807017543859648,0.09090909090909091,0.3617021276595745,page,10000,42,"exploratory, not pre-registered"
+recall_by_subject,mineru_kit_local_vlm,Chemistry,7,25,0.28,0.14285714285714285,0.6,page,10000,42,"exploratory, not pre-registered"
+recall_by_subject,mineru_kit_local_vlm,Math,16,50,0.32,0.14285714285714285,0.4423076923076923,page,10000,42,"exploratory, not pre-registered"
+recall_by_subject,mineru_kit_local_vlm,Physics,29,88,0.32954545454545453,0.23404255319148937,0.5,page,10000,42,"exploratory, not pre-registered"
+recall_by_equation_type,mineru_kit_local_vlm,display,42,106,0.39622641509433965,0.2696629213483146,0.5217391304347826,page,10000,42,"exploratory, not pre-registered"
+recall_by_equation_type,mineru_kit_local_vlm,inline,10,57,0.17543859649122806,0.07042253521126761,0.3191489361702128,page,10000,42,"exploratory, not pre-registered"
+paired_recall_difference_Chemistry,docling minus mineru_kit_local_vlm,Chemistry,-6,25,-0.24,-0.6,0.0,page,10000,42,"exploratory, not pre-registered"

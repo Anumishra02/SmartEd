@@ -1,0 +1,2400 @@
+{
+  "report_title": "NCERT PCM Printed-to-Physical Pagination Calibration v1",
+  "method": "TOC locations came from the discovery inventory. Arabic folio markers were scanned only in page margin strips, excluding TOC pages and restricted pages before text extraction. No body text, arbitrary sentence matching, or semantic similarity was used. d = printed minus physical, so physical = printed - d. Roman preliminary markers are separate.",
+  "restricted_exclusions": {
+    "unique_restricted_page_ids": 15,
+    "incident_affected_pages": 2,
+    "incident_overlap_with_restricted": 2,
+    "restricted_ids_or_page_numbers_in_output": false,
+    "restricted_pages_used_as_evidence": 0
+  },
+  "source_count": 11,
+  "chapter_mapping_status_counts": {
+    "confirmed": 54,
+    "partial": 11,
+    "unresolved": 9
+  },
+  "sources": [
+    {
+      "class": 11,
+      "subject": "Chemistry",
+      "part": "Part I",
+      "source": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-1.pdf",
+        "edition": "reprint_2026-27",
+        "manifest_page_count": 252,
+        "pdf_page_count": 252,
+        "manifest_sha256": "2be61c95e3c4726f9345418f2783415b26c799296c84d79614728e4273bf92e0",
+        "computed_sha256": "2be61c95e3c4726f9345418f2783415b26c799296c84d79614728e4273bf92e0",
+        "pdf_metadata": {
+          "format": "PDF 1.6",
+          "title": "",
+          "author": "",
+          "producer": "iLovePDF",
+          "creationDate": "",
+          "modDate": "D:20261106111615Z",
+          "encryption": null
+        },
+        "bookmarks": [
+          {
+            "level": 1,
+            "title": "kech106",
+            "destination_physical_pdf_page": 200
+          },
+          {
+            "level": 1,
+            "title": "Index",
+            "destination_physical_pdf_page": 247
+          }
+        ]
+      },
+      "toc_evidence": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-1.pdf",
+        "physical_pdf_pages": [
+          29,
+          30,
+          31
+        ],
+        "confidence": "high",
+        "bookmarks_count": 2,
+        "pdf_page_labels_present": false
+      },
+      "pagination": {
+        "main_segment": {
+          "printed_start": 2,
+          "printed_end": 212,
+          "physical_start": 34,
+          "physical_end": 244,
+          "printed_minus_physical": -32,
+          "rule": "physical_pdf_page = printed_page - printed_minus_physical"
+        },
+        "piecewise_segments": [
+          {
+            "printed_start": 2,
+            "printed_end": 12,
+            "printed_minus_physical": -20,
+            "physical_rule": "physical_pdf_page = printed_page - printed_minus_physical",
+            "anchors": 7,
+            "consistent_adjacent_pairs": 6,
+            "role": "front matter"
+          },
+          {
+            "printed_start": 215,
+            "printed_end": 231,
+            "printed_minus_physical": 214,
+            "physical_rule": "physical_pdf_page = printed_page - printed_minus_physical",
+            "anchors": 16,
+            "consistent_adjacent_pairs": 15,
+            "role": "answers/end matter first"
+          }
+        ],
+        "eligible_anchor_summary": {
+          "count": 149,
+          "printed_span": [
+            2,
+            212
+          ],
+          "physical_span": [
+            34,
+            244
+          ],
+          "consistent_adjacent_pairs": 148,
+          "ambiguous_margin_pages": 50,
+          "no_marker_pages": 27,
+          "roman_preliminary_marker_count_separate": 154,
+          "toc_pages_excluded": 3,
+          "restricted_pages_skipped": 0
+        },
+        "rule_validation": "multiple independent anchors and consecutive transitions support the stated segment",
+        "confidence": "high",
+        "ambiguity_notes": [
+          "The recorded margin scan has competing physical runs for printed labels 2-12 (one front-matter run and one main-pagination run). These labels are excluded from chapter mapping until independently resolved."
+        ],
+        "mapping_validated_by_independent_anchors": true
+      },
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Some Basic Concepts of Chemistry",
+          "printed_page_range": {
+            "start": 1,
+            "end": 28
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "partial",
+          "mapped_subranges": [
+            {
+              "printed_start": 13,
+              "printed_end": 28,
+              "physical_start": 45,
+              "physical_end": 60,
+              "segment": "main_arabic_pagination; overlapping labels 2-12 withheld as ambiguous"
+            }
+          ],
+          "unmapped_printed_page_count": 12
+        },
+        {
+          "number": 2,
+          "title": "Structure of Atom",
+          "printed_page_range": {
+            "start": 29,
+            "end": 73
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 29,
+              "printed_end": 73,
+              "physical_start": 61,
+              "physical_end": 105,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 3,
+          "title": "Classification of Elements and Periodicity in Properties",
+          "printed_page_range": {
+            "start": 74,
+            "end": 99
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 74,
+              "printed_end": 99,
+              "physical_start": 106,
+              "physical_end": 131,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 4,
+          "title": "Chemical Bonding and Molecular Structure",
+          "printed_page_range": {
+            "start": 100,
+            "end": 135
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 100,
+              "printed_end": 135,
+              "physical_start": 132,
+              "physical_end": 167,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 5,
+          "title": "Thermodynamics",
+          "printed_page_range": {
+            "start": 136,
+            "end": 167
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 136,
+              "printed_end": 167,
+              "physical_start": 168,
+              "physical_end": 199,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 6,
+          "title": "Equilibrium",
+          "printed_page_range": {
+            "start": 168,
+            "end": 214
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "partial",
+          "mapped_subranges": [
+            {
+              "printed_start": 168,
+              "printed_end": 212,
+              "physical_start": 200,
+              "physical_end": 244,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 2
+        }
+      ]
+    },
+    {
+      "class": 11,
+      "subject": "Chemistry",
+      "part": "Part II",
+      "source": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-2.pdf",
+        "edition": "reprint_2026-27",
+        "manifest_page_count": 108,
+        "pdf_page_count": 108,
+        "manifest_sha256": "537e2957f36eba5a198f40d9e656c5b4abb9d636c20eff71bb5e938c084031bb",
+        "computed_sha256": "537e2957f36eba5a198f40d9e656c5b4abb9d636c20eff71bb5e938c084031bb",
+        "pdf_metadata": {
+          "format": "PDF 1.7",
+          "title": "",
+          "author": "",
+          "producer": "iLovePDF",
+          "creationDate": "",
+          "modDate": "D:20261106112156Z",
+          "encryption": null
+        },
+        "bookmarks": []
+      },
+      "toc_evidence": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-2.pdf",
+        "physical_pdf_pages": [
+          9
+        ],
+        "confidence": "high",
+        "bookmarks_count": 0,
+        "pdf_page_labels_present": false
+      },
+      "pagination": {
+        "main_segment": {
+          "printed_start": 235,
+          "printed_end": 327,
+          "physical_start": 16,
+          "physical_end": 108,
+          "printed_minus_physical": 219,
+          "rule": "physical_pdf_page = printed_page - printed_minus_physical"
+        },
+        "piecewise_segments": [
+          {
+            "printed_start": 1,
+            "printed_end": 10,
+            "printed_minus_physical": 0,
+            "physical_rule": "physical_pdf_page = printed_page - printed_minus_physical",
+            "anchors": 8,
+            "consistent_adjacent_pairs": 7,
+            "role": "front matter"
+          },
+          {
+            "printed_start": 329,
+            "printed_end": 331,
+            "printed_minus_physical": 317,
+            "physical_rule": "physical_pdf_page = printed_page - printed_minus_physical",
+            "anchors": 3,
+            "consistent_adjacent_pairs": 2,
+            "role": "end matter"
+          }
+        ],
+        "eligible_anchor_summary": {
+          "count": 47,
+          "printed_span": [
+            235,
+            327
+          ],
+          "physical_span": [
+            16,
+            108
+          ],
+          "consistent_adjacent_pairs": 46,
+          "ambiguous_margin_pages": 9,
+          "no_marker_pages": 37,
+          "roman_preliminary_marker_count_separate": 53,
+          "toc_pages_excluded": 1,
+          "restricted_pages_skipped": 2
+        },
+        "rule_validation": "multiple independent anchors and consecutive transitions support the stated segment",
+        "confidence": "high"
+      },
+      "chapters": [
+        {
+          "number": 7,
+          "title": "Redox Reactions",
+          "printed_page_range": {
+            "start": 235,
+            "end": 255
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 235,
+              "printed_end": 255,
+              "physical_start": 16,
+              "physical_end": 36,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 8,
+          "title": "Organic Chemistry ? Some Basic Principles and Techniques",
+          "printed_page_range": {
+            "start": 256,
+            "end": 294
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 256,
+              "printed_end": 294,
+              "physical_start": 37,
+              "physical_end": 75,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 9,
+          "title": "Hydrocarbons",
+          "printed_page_range": {
+            "start": 295,
+            "end": 327
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 295,
+              "printed_end": 327,
+              "physical_start": 76,
+              "physical_end": 108,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        }
+      ]
+    },
+    {
+      "class": 11,
+      "subject": "Mathematics",
+      "part": "Single volume",
+      "source": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Math.pdf",
+        "edition": "reprint_2026-27",
+        "manifest_page_count": 376,
+        "pdf_page_count": 376,
+        "manifest_sha256": "c4e8d9160bafc4e55029483e2110e1cd3463600298ab748fc0aa434890c01cdc",
+        "computed_sha256": "c4e8d9160bafc4e55029483e2110e1cd3463600298ab748fc0aa434890c01cdc",
+        "pdf_metadata": {
+          "format": "PDF 1.6",
+          "title": "",
+          "author": "",
+          "producer": "iLovePDF",
+          "creationDate": "",
+          "modDate": "D:20261105203608Z",
+          "encryption": null
+        },
+        "bookmarks": []
+      },
+      "toc_evidence": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Math.pdf",
+        "physical_pdf_pages": [
+          52,
+          53,
+          54,
+          55
+        ],
+        "confidence": "high",
+        "bookmarks_count": 0,
+        "pdf_page_labels_present": false
+      },
+      "pagination": {
+        "main_segment": {
+          "printed_start": 4,
+          "printed_end": 313,
+          "physical_start": 67,
+          "physical_end": 376,
+          "printed_minus_physical": -63,
+          "rule": "physical_pdf_page = printed_page - printed_minus_physical"
+        },
+        "piecewise_segments": [
+          {
+            "printed_start": 315,
+            "printed_end": 356,
+            "printed_minus_physical": -313,
+            "physical_rule": "physical_pdf_page = printed_page - printed_minus_physical",
+            "anchors": 33,
+            "consistent_adjacent_pairs": 32,
+            "role": "answers first"
+          },
+          {
+            "printed_start": 357,
+            "printed_end": 364,
+            "printed_minus_physical": -301,
+            "physical_rule": "physical_pdf_page = printed_page - printed_minus_physical",
+            "anchors": 8,
+            "consistent_adjacent_pairs": 7,
+            "role": "supplementary matter"
+          }
+        ],
+        "eligible_anchor_summary": {
+          "count": 269,
+          "printed_span": [
+            4,
+            313
+          ],
+          "physical_span": [
+            67,
+            376
+          ],
+          "consistent_adjacent_pairs": 268,
+          "ambiguous_margin_pages": 40,
+          "no_marker_pages": 18,
+          "roman_preliminary_marker_count_separate": 12,
+          "toc_pages_excluded": 4,
+          "restricted_pages_skipped": 2
+        },
+        "rule_validation": "multiple independent anchors and consecutive transitions support the stated segment",
+        "confidence": "high"
+      },
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Sets",
+          "printed_page_range": {
+            "start": 1,
+            "end": 23
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "partial",
+          "mapped_subranges": [
+            {
+              "printed_start": 4,
+              "printed_end": 23,
+              "physical_start": 67,
+              "physical_end": 86,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 3
+        },
+        {
+          "number": 2,
+          "title": "Relations and Functions",
+          "printed_page_range": {
+            "start": 24,
+            "end": 42
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 24,
+              "printed_end": 42,
+              "physical_start": 87,
+              "physical_end": 105,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 3,
+          "title": "Trigonometric Functions",
+          "printed_page_range": {
+            "start": 43,
+            "end": 75
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 43,
+              "printed_end": 75,
+              "physical_start": 106,
+              "physical_end": 138,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 4,
+          "title": "Complex Numbers and Quadratic Equations",
+          "printed_page_range": {
+            "start": 76,
+            "end": 88
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 76,
+              "printed_end": 88,
+              "physical_start": 139,
+              "physical_end": 151,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 5,
+          "title": "Linear Inequalities",
+          "printed_page_range": {
+            "start": 89,
+            "end": 99
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 89,
+              "printed_end": 99,
+              "physical_start": 152,
+              "physical_end": 162,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 6,
+          "title": "Permutations and Combinations",
+          "printed_page_range": {
+            "start": 100,
+            "end": 125
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 100,
+              "printed_end": 125,
+              "physical_start": 163,
+              "physical_end": 188,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 7,
+          "title": "Binomial Theorem",
+          "printed_page_range": {
+            "start": 126,
+            "end": 134
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 126,
+              "printed_end": 134,
+              "physical_start": 189,
+              "physical_end": 197,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 8,
+          "title": "Sequences and Series",
+          "printed_page_range": {
+            "start": 135,
+            "end": 150
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 135,
+              "printed_end": 150,
+              "physical_start": 198,
+              "physical_end": 213,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 9,
+          "title": "Straight Lines",
+          "printed_page_range": {
+            "start": 151,
+            "end": 175
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 151,
+              "printed_end": 175,
+              "physical_start": 214,
+              "physical_end": 238,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 10,
+          "title": "Conic Sections",
+          "printed_page_range": {
+            "start": 176,
+            "end": 207
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 176,
+              "printed_end": 207,
+              "physical_start": 239,
+              "physical_end": 270,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 11,
+          "title": "Introduction to Three Dimensional Geometry",
+          "printed_page_range": {
+            "start": 208,
+            "end": 216
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 208,
+              "printed_end": 216,
+              "physical_start": 271,
+              "physical_end": 279,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 12,
+          "title": "Limits and Derivatives",
+          "printed_page_range": {
+            "start": 217,
+            "end": 256
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 217,
+              "printed_end": 256,
+              "physical_start": 280,
+              "physical_end": 319,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 13,
+          "title": "Statistics",
+          "printed_page_range": {
+            "start": 257,
+            "end": 288
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 257,
+              "printed_end": 288,
+              "physical_start": 320,
+              "physical_end": 351,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 14,
+          "title": "Probability",
+          "printed_page_range": {
+            "start": 289,
+            "end": 313
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 289,
+              "printed_end": 313,
+              "physical_start": 352,
+              "physical_end": 376,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        }
+      ]
+    },
+    {
+      "class": 11,
+      "subject": "Physics",
+      "part": "Part I",
+      "source": {
+        "source_pdf": "data/raw_pdfs_new/NCERT-Class-11-Physics-Part-1_143p.pdf",
+        "edition": "new_143p",
+        "manifest_page_count": 143,
+        "pdf_page_count": 143,
+        "manifest_sha256": "224e6b4e21c5701c84fdccab885b0e15d212509b73e3720c7fd64d6716928be8",
+        "computed_sha256": "224e6b4e21c5701c84fdccab885b0e15d212509b73e3720c7fd64d6716928be8",
+        "pdf_metadata": {
+          "format": "PDF 1.6",
+          "title": "",
+          "author": "",
+          "producer": "iLovePDF",
+          "creationDate": "",
+          "modDate": "D:20261114033952Z",
+          "encryption": null
+        },
+        "bookmarks": [
+          {
+            "level": 1,
+            "title": "Chapter-6",
+            "destination_physical_pdf_page": 92
+          },
+          {
+            "level": 1,
+            "title": "107",
+            "destination_physical_pdf_page": 107
+          },
+          {
+            "level": 1,
+            "title": "108",
+            "destination_physical_pdf_page": 108
+          },
+          {
+            "level": 1,
+            "title": "109",
+            "destination_physical_pdf_page": 109
+          },
+          {
+            "level": 1,
+            "title": "110",
+            "destination_physical_pdf_page": 110
+          }
+        ]
+      },
+      "toc_evidence": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Physics-Part-2.pdf",
+        "physical_pdf_pages": [
+          14
+        ],
+        "confidence": "high",
+        "bookmarks_count": 5,
+        "pdf_page_labels_present": false
+      },
+      "pagination": {
+        "main_segment": {
+          "printed_start": 2,
+          "printed_end": 143,
+          "physical_start": 2,
+          "physical_end": 143,
+          "printed_minus_physical": 0,
+          "rule": "physical_pdf_page = printed_page - printed_minus_physical"
+        },
+        "piecewise_segments": [],
+        "eligible_anchor_summary": {
+          "count": 109,
+          "printed_span": [
+            2,
+            143
+          ],
+          "physical_span": [
+            2,
+            143
+          ],
+          "consistent_adjacent_pairs": 108,
+          "ambiguous_margin_pages": 23,
+          "no_marker_pages": 6,
+          "roman_preliminary_marker_count_separate": 60,
+          "toc_pages_excluded": 0,
+          "restricted_pages_skipped": 5
+        },
+        "rule_validation": "multiple independent anchors and consecutive transitions support the stated segment",
+        "confidence": "high"
+      },
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Units and Measurements",
+          "printed_page_range": {
+            "start": 1,
+            "end": 12
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_cross_volume_TOC_title_start_medium_derived_end",
+          "mapping_status": "partial",
+          "mapped_subranges": [
+            {
+              "printed_start": 2,
+              "printed_end": 12,
+              "physical_start": 2,
+              "physical_end": 12,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 1
+        },
+        {
+          "number": 2,
+          "title": "Motion in a Straight Line",
+          "printed_page_range": {
+            "start": 13,
+            "end": 36
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_cross_volume_TOC_title_start_medium_derived_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 13,
+              "printed_end": 36,
+              "physical_start": 13,
+              "physical_end": 36,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 3,
+          "title": "Motion in a Plane",
+          "printed_page_range": {
+            "start": 37,
+            "end": 48
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_cross_volume_TOC_title_start_medium_derived_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 37,
+              "printed_end": 48,
+              "physical_start": 37,
+              "physical_end": 48,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 4,
+          "title": "Laws of Motion",
+          "printed_page_range": {
+            "start": 49,
+            "end": 70
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_cross_volume_TOC_title_start_medium_derived_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 49,
+              "printed_end": 70,
+              "physical_start": 49,
+              "physical_end": 70,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 5,
+          "title": "Work, Energy and Power",
+          "printed_page_range": {
+            "start": 71,
+            "end": 91
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_cross_volume_TOC_title_start_medium_derived_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 71,
+              "printed_end": 91,
+              "physical_start": 71,
+              "physical_end": 91,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 6,
+          "title": "System of Particles and Rotational Motion",
+          "printed_page_range": {
+            "start": 92,
+            "end": 126
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_cross_volume_TOC_title_start_medium_derived_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 92,
+              "printed_end": 126,
+              "physical_start": 92,
+              "physical_end": 126,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 7,
+          "title": "Gravitation",
+          "printed_page_range": {
+            "start": 127,
+            "end": 143
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_cross_volume_TOC_title_start_medium_derived_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 127,
+              "printed_end": 143,
+              "physical_start": 127,
+              "physical_end": 143,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        }
+      ]
+    },
+    {
+      "class": 11,
+      "subject": "Physics",
+      "part": "Part II",
+      "source": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Physics-Part-2.pdf",
+        "edition": "reprint_2026-27",
+        "manifest_page_count": 164,
+        "pdf_page_count": 164,
+        "manifest_sha256": "2bc5f2f38c6755164a14e899358a20d219331cf1587be8b17227f5e944b24f65",
+        "computed_sha256": "2bc5f2f38c6755164a14e899358a20d219331cf1587be8b17227f5e944b24f65",
+        "pdf_metadata": {
+          "format": "PDF 1.6",
+          "title": "",
+          "author": "",
+          "producer": "iLovePDF",
+          "creationDate": "",
+          "modDate": "D:20261106112711Z",
+          "encryption": null
+        },
+        "bookmarks": []
+      },
+      "toc_evidence": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-11-Physics-Part-2.pdf",
+        "physical_pdf_pages": [
+          15,
+          16
+        ],
+        "confidence": "high",
+        "bookmarks_count": 0,
+        "pdf_page_labels_present": false
+      },
+      "pagination": {
+        "main_segment": {
+          "printed_start": 168,
+          "printed_end": 299,
+          "physical_start": 33,
+          "physical_end": 164,
+          "printed_minus_physical": 135,
+          "rule": "physical_pdf_page = printed_page - printed_minus_physical"
+        },
+        "piecewise_segments": [
+          {
+            "printed_start": 300,
+            "printed_end": 314,
+            "printed_minus_physical": 283,
+            "physical_rule": "physical_pdf_page = printed_page - printed_minus_physical",
+            "anchors": 9,
+            "consistent_adjacent_pairs": 8,
+            "role": "answers before main part"
+          }
+        ],
+        "eligible_anchor_summary": {
+          "count": 109,
+          "printed_span": [
+            168,
+            299
+          ],
+          "physical_span": [
+            33,
+            164
+          ],
+          "consistent_adjacent_pairs": 108,
+          "ambiguous_margin_pages": 22,
+          "no_marker_pages": 20,
+          "roman_preliminary_marker_count_separate": 20,
+          "toc_pages_excluded": 3,
+          "restricted_pages_skipped": 0
+        },
+        "rule_validation": "multiple independent anchors and consecutive transitions support the stated segment",
+        "confidence": "high"
+      },
+      "chapters": [
+        {
+          "number": 8,
+          "title": "Mechanical Properties of Solids",
+          "printed_page_range": {
+            "start": 167,
+            "end": 179
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "medium_OCR_title_high_start_medium_derived_end",
+          "mapping_status": "partial",
+          "mapped_subranges": [
+            {
+              "printed_start": 168,
+              "printed_end": 179,
+              "physical_start": 33,
+              "physical_end": 44,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 1
+        },
+        {
+          "number": 9,
+          "title": "Mechanical Properties of Fluids",
+          "printed_page_range": {
+            "start": 180,
+            "end": 201
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "medium_OCR_title_high_start_medium_derived_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 180,
+              "printed_end": 201,
+              "physical_start": 45,
+              "physical_end": 66,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 10,
+          "title": "Thermal Properties of Matter",
+          "printed_page_range": {
+            "start": 202,
+            "end": 225
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 202,
+              "printed_end": 225,
+              "physical_start": 67,
+              "physical_end": 90,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 11,
+          "title": "Thermodynamics",
+          "printed_page_range": {
+            "start": 226,
+            "end": 243
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 226,
+              "printed_end": 243,
+              "physical_start": 91,
+              "physical_end": 108,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 12,
+          "title": "Kinetic Theory",
+          "printed_page_range": {
+            "start": 244,
+            "end": 258
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 244,
+              "printed_end": 258,
+              "physical_start": 109,
+              "physical_end": 123,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 13,
+          "title": "Oscillations",
+          "printed_page_range": {
+            "start": 259,
+            "end": 277
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 259,
+              "printed_end": 277,
+              "physical_start": 124,
+              "physical_end": 142,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 14,
+          "title": "Waves",
+          "printed_page_range": {
+            "start": 278,
+            "end": 299
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 278,
+              "printed_end": 299,
+              "physical_start": 143,
+              "physical_end": 164,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        }
+      ]
+    },
+    {
+      "class": 12,
+      "subject": "Chemistry",
+      "part": "Part I",
+      "source": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-1.pdf",
+        "edition": "reprint_2026-27",
+        "manifest_page_count": 172,
+        "pdf_page_count": 172,
+        "manifest_sha256": "5834a598500406f45b4087c33e9b7769138885646061a68c3e9a90869ed8e5a7",
+        "computed_sha256": "5834a598500406f45b4087c33e9b7769138885646061a68c3e9a90869ed8e5a7",
+        "pdf_metadata": {
+          "format": "PDF 1.6",
+          "title": "",
+          "author": "",
+          "producer": "Pdftools SDK",
+          "creationDate": "",
+          "modDate": "D:20261105204243Z",
+          "encryption": null
+        },
+        "bookmarks": []
+      },
+      "toc_evidence": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-1.pdf",
+        "physical_pdf_pages": [
+          31,
+          32
+        ],
+        "confidence": "high",
+        "bookmarks_count": 0,
+        "pdf_page_labels_present": false
+      },
+      "pagination": {
+        "main_segment": null,
+        "piecewise_segments": [],
+        "eligible_anchor_summary": {
+          "count": 0,
+          "printed_span": null,
+          "physical_span": null,
+          "consistent_adjacent_pairs": 0,
+          "ambiguous_margin_pages": 5,
+          "no_marker_pages": 154,
+          "roman_preliminary_marker_count_separate": 38,
+          "toc_pages_excluded": 2,
+          "restricted_pages_skipped": 1
+        },
+        "rule_validation": "insufficient independent anchors",
+        "confidence": "insufficient"
+      },
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Solutions",
+          "printed_page_range": {
+            "start": 1,
+            "end": 30
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "unresolved",
+          "mapped_subranges": [],
+          "unmapped_printed_page_count": 30
+        },
+        {
+          "number": 2,
+          "title": "Electrochemistry",
+          "printed_page_range": {
+            "start": 31,
+            "end": 60
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "unresolved",
+          "mapped_subranges": [],
+          "unmapped_printed_page_count": 30
+        },
+        {
+          "number": 3,
+          "title": "Chemical Kinetics",
+          "printed_page_range": {
+            "start": 61,
+            "end": 88
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "unresolved",
+          "mapped_subranges": [],
+          "unmapped_printed_page_count": 28
+        },
+        {
+          "number": 4,
+          "title": "The d-and f-Block Elements",
+          "printed_page_range": {
+            "start": 89,
+            "end": 117
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "unresolved",
+          "mapped_subranges": [],
+          "unmapped_printed_page_count": 29
+        },
+        {
+          "number": 5,
+          "title": "Coordination Compounds",
+          "printed_page_range": {
+            "start": 118,
+            "end": 140
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "unresolved",
+          "mapped_subranges": [],
+          "unmapped_printed_page_count": 23
+        }
+      ]
+    },
+    {
+      "class": 12,
+      "subject": "Chemistry",
+      "part": "Part II",
+      "source": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-2.pdf",
+        "edition": "reprint_2026-27",
+        "manifest_page_count": 164,
+        "pdf_page_count": 164,
+        "manifest_sha256": "52a83f64c338396574f31f043aa98623faa901651463b1c144f42dd25dc8749b",
+        "computed_sha256": "52a83f64c338396574f31f043aa98623faa901651463b1c144f42dd25dc8749b",
+        "pdf_metadata": {
+          "format": "PDF 1.6",
+          "title": "",
+          "author": "",
+          "producer": "Pdftools SDK",
+          "creationDate": "",
+          "modDate": "D:20261105204557Z",
+          "encryption": null
+        },
+        "bookmarks": []
+      },
+      "toc_evidence": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-2.pdf",
+        "physical_pdf_pages": [
+          19,
+          20
+        ],
+        "confidence": "high",
+        "bookmarks_count": 0,
+        "pdf_page_labels_present": false
+      },
+      "pagination": {
+        "main_segment": {
+          "printed_start": 261,
+          "printed_end": 279,
+          "physical_start": 123,
+          "physical_end": 141,
+          "printed_minus_physical": 138,
+          "rule": "physical_pdf_page = printed_page - printed_minus_physical"
+        },
+        "piecewise_segments": [
+          {
+            "printed_start": 344,
+            "printed_end": 354,
+            "printed_minus_physical": 343,
+            "physical_rule": "physical_pdf_page = printed_page - printed_minus_physical",
+            "anchors": 9,
+            "consistent_adjacent_pairs": 8,
+            "role": "appendix/end matter"
+          }
+        ],
+        "eligible_anchor_summary": {
+          "count": 10,
+          "printed_span": [
+            261,
+            279
+          ],
+          "physical_span": [
+            123,
+            141
+          ],
+          "consistent_adjacent_pairs": 9,
+          "ambiguous_margin_pages": 3,
+          "no_marker_pages": 145,
+          "roman_preliminary_marker_count_separate": 22,
+          "toc_pages_excluded": 2,
+          "restricted_pages_skipped": 2
+        },
+        "rule_validation": "multiple independent anchors and consecutive transitions support the stated segment",
+        "confidence": "medium_local_only"
+      },
+      "chapters": [
+        {
+          "number": 6,
+          "title": "Haloalkanes and Haloarenes",
+          "printed_page_range": {
+            "start": 159,
+            "end": 192
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "unresolved",
+          "mapped_subranges": [],
+          "unmapped_printed_page_count": 34
+        },
+        {
+          "number": 7,
+          "title": "Alcohols, Phenols and Ethers",
+          "printed_page_range": {
+            "start": 193,
+            "end": 226
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "unresolved",
+          "mapped_subranges": [],
+          "unmapped_printed_page_count": 34
+        },
+        {
+          "number": 8,
+          "title": "Aldehydes, Ketones and Carboxylic Acids",
+          "printed_page_range": {
+            "start": 227,
+            "end": 258
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "unresolved",
+          "mapped_subranges": [],
+          "unmapped_printed_page_count": 32
+        },
+        {
+          "number": 9,
+          "title": "Amines",
+          "printed_page_range": {
+            "start": 259,
+            "end": 280
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "partial",
+          "mapped_subranges": [
+            {
+              "printed_start": 261,
+              "printed_end": 279,
+              "physical_start": 123,
+              "physical_end": 141,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 3
+        },
+        {
+          "number": 10,
+          "title": "Biomolecules",
+          "printed_page_range": {
+            "start": 281,
+            "end": 302
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "unresolved",
+          "mapped_subranges": [],
+          "unmapped_printed_page_count": 22
+        }
+      ]
+    },
+    {
+      "class": 12,
+      "subject": "Mathematics",
+      "part": "Part I",
+      "source": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-1.pdf",
+        "edition": "reprint_2026-27",
+        "manifest_page_count": 236,
+        "pdf_page_count": 236,
+        "manifest_sha256": "55ada3f6f46e75b89c7f8813ba50ed17607c2b0f9e916e54057ce201da913d50",
+        "computed_sha256": "55ada3f6f46e75b89c7f8813ba50ed17607c2b0f9e916e54057ce201da913d50",
+        "pdf_metadata": {
+          "format": "PDF 1.6",
+          "title": "",
+          "author": "",
+          "producer": "Pdftools SDK",
+          "creationDate": "",
+          "modDate": "D:20261105204646Z",
+          "encryption": null
+        },
+        "bookmarks": []
+      },
+      "toc_evidence": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-1.pdf",
+        "physical_pdf_pages": [
+          49,
+          50
+        ],
+        "confidence": "high",
+        "bookmarks_count": 0,
+        "pdf_page_labels_present": false
+      },
+      "pagination": {
+        "main_segment": {
+          "printed_start": 2,
+          "printed_end": 186,
+          "physical_start": 52,
+          "physical_end": 236,
+          "printed_minus_physical": -50,
+          "rule": "physical_pdf_page = printed_page - printed_minus_physical"
+        },
+        "piecewise_segments": [
+          {
+            "printed_start": 188,
+            "printed_end": 224,
+            "printed_minus_physical": 186,
+            "physical_rule": "physical_pdf_page = printed_page - printed_minus_physical",
+            "anchors": 28,
+            "consistent_adjacent_pairs": 27,
+            "role": "answers first"
+          }
+        ],
+        "eligible_anchor_summary": {
+          "count": 168,
+          "printed_span": [
+            2,
+            186
+          ],
+          "physical_span": [
+            52,
+            236
+          ],
+          "consistent_adjacent_pairs": 167,
+          "ambiguous_margin_pages": 23,
+          "no_marker_pages": 13,
+          "roman_preliminary_marker_count_separate": 9,
+          "toc_pages_excluded": 2,
+          "restricted_pages_skipped": 2
+        },
+        "rule_validation": "multiple independent anchors and consecutive transitions support the stated segment",
+        "confidence": "high"
+      },
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Relations and Functions",
+          "printed_page_range": {
+            "start": 1,
+            "end": 17
+          },
+          "discovery_range_basis": "explicit_in_cross_volume_contents_summary",
+          "discovery_status": "high_explicit_TOC_range",
+          "mapping_status": "partial",
+          "mapped_subranges": [
+            {
+              "printed_start": 2,
+              "printed_end": 17,
+              "physical_start": 52,
+              "physical_end": 67,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 1
+        },
+        {
+          "number": 2,
+          "title": "Inverse Trigonometric Functions",
+          "printed_page_range": {
+            "start": 18,
+            "end": 33
+          },
+          "discovery_range_basis": "explicit_in_cross_volume_contents_summary",
+          "discovery_status": "high_explicit_TOC_range",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 18,
+              "printed_end": 33,
+              "physical_start": 68,
+              "physical_end": 83,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 3,
+          "title": "Matrices",
+          "printed_page_range": {
+            "start": 34,
+            "end": 75
+          },
+          "discovery_range_basis": "explicit_in_cross_volume_contents_summary",
+          "discovery_status": "high_explicit_TOC_range",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 34,
+              "printed_end": 75,
+              "physical_start": 84,
+              "physical_end": 125,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 4,
+          "title": "Determinants",
+          "printed_page_range": {
+            "start": 76,
+            "end": 103
+          },
+          "discovery_range_basis": "explicit_in_cross_volume_contents_summary",
+          "discovery_status": "high_explicit_TOC_range",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 76,
+              "printed_end": 103,
+              "physical_start": 126,
+              "physical_end": 153,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 5,
+          "title": "Continuity and Differentiability",
+          "printed_page_range": {
+            "start": 104,
+            "end": 146
+          },
+          "discovery_range_basis": "explicit_in_cross_volume_contents_summary",
+          "discovery_status": "high_explicit_TOC_range",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 104,
+              "printed_end": 146,
+              "physical_start": 154,
+              "physical_end": 196,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 6,
+          "title": "Application of Derivatives",
+          "printed_page_range": {
+            "start": 147,
+            "end": 186
+          },
+          "discovery_range_basis": "explicit_in_cross_volume_contents_summary",
+          "discovery_status": "high_explicit_TOC_range",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 147,
+              "printed_end": 186,
+              "physical_start": 197,
+              "physical_end": 236,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        }
+      ]
+    },
+    {
+      "class": 12,
+      "subject": "Mathematics",
+      "part": "Part II",
+      "source": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-2.pdf",
+        "edition": "reprint_2026-27",
+        "manifest_page_count": 248,
+        "pdf_page_count": 248,
+        "manifest_sha256": "613107f5aadbf86dc906048c4de46c478db2f3461f5c620ddcf060a77a223b17",
+        "computed_sha256": "613107f5aadbf86dc906048c4de46c478db2f3461f5c620ddcf060a77a223b17",
+        "pdf_metadata": {
+          "format": "PDF 1.4",
+          "title": "",
+          "author": "",
+          "producer": "Pdftools SDK",
+          "creationDate": "",
+          "modDate": "D:20261105204732Z",
+          "encryption": null
+        },
+        "bookmarks": [
+          {
+            "level": 1,
+            "title": "Chapter 11",
+            "destination_physical_pdf_page": 187
+          },
+          {
+            "level": 1,
+            "title": "385-386",
+            "destination_physical_pdf_page": 195
+          },
+          {
+            "level": 1,
+            "title": "387",
+            "destination_physical_pdf_page": 197
+          },
+          {
+            "level": 1,
+            "title": "388-393",
+            "destination_physical_pdf_page": 198
+          }
+        ]
+      },
+      "toc_evidence": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Math-Part-2.pdf",
+        "physical_pdf_pages": [
+          33,
+          34
+        ],
+        "confidence": "high",
+        "bookmarks_count": 4,
+        "pdf_page_labels_present": false
+      },
+      "pagination": {
+        "main_segment": {
+          "printed_start": 226,
+          "printed_end": 438,
+          "physical_start": 36,
+          "physical_end": 248,
+          "printed_minus_physical": 190,
+          "rule": "physical_pdf_page = printed_page - printed_minus_physical"
+        },
+        "piecewise_segments": [],
+        "eligible_anchor_summary": {
+          "count": 123,
+          "printed_span": [
+            226,
+            438
+          ],
+          "physical_span": [
+            36,
+            248
+          ],
+          "consistent_adjacent_pairs": 122,
+          "ambiguous_margin_pages": 70,
+          "no_marker_pages": 51,
+          "roman_preliminary_marker_count_separate": 31,
+          "toc_pages_excluded": 2,
+          "restricted_pages_skipped": 1
+        },
+        "rule_validation": "multiple independent anchors and consecutive transitions support the stated segment",
+        "confidence": "high"
+      },
+      "chapters": [
+        {
+          "number": 7,
+          "title": "Integrals",
+          "printed_page_range": {
+            "start": 225,
+            "end": 291
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "partial",
+          "mapped_subranges": [
+            {
+              "printed_start": 226,
+              "printed_end": 291,
+              "physical_start": 36,
+              "physical_end": 101,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 1
+        },
+        {
+          "number": 8,
+          "title": "Application of Integrals",
+          "printed_page_range": {
+            "start": 292,
+            "end": 299
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 292,
+              "printed_end": 299,
+              "physical_start": 102,
+              "physical_end": 109,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 9,
+          "title": "Differential Equations",
+          "printed_page_range": {
+            "start": 300,
+            "end": 337
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 300,
+              "printed_end": 337,
+              "physical_start": 110,
+              "physical_end": 147,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 10,
+          "title": "Vector Algebra",
+          "printed_page_range": {
+            "start": 338,
+            "end": 376
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 338,
+              "printed_end": 376,
+              "physical_start": 148,
+              "physical_end": 186,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 11,
+          "title": "Three Dimensional Geometry",
+          "printed_page_range": {
+            "start": 377,
+            "end": 393
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 377,
+              "printed_end": 393,
+              "physical_start": 187,
+              "physical_end": 203,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 12,
+          "title": "Linear Programming",
+          "printed_page_range": {
+            "start": 394,
+            "end": 405
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 394,
+              "printed_end": 405,
+              "physical_start": 204,
+              "physical_end": 215,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 13,
+          "title": "Probability",
+          "printed_page_range": {
+            "start": 406,
+            "end": 438
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 406,
+              "printed_end": 438,
+              "physical_start": 216,
+              "physical_end": 248,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        }
+      ]
+    },
+    {
+      "class": 12,
+      "subject": "Physics",
+      "part": "Part I",
+      "source": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Physics-Part-1.pdf",
+        "edition": "reprint_2026-27",
+        "manifest_page_count": 236,
+        "pdf_page_count": 236,
+        "manifest_sha256": "b526a034493d3babd9d618426bd28533bd883c9ee56af7ff4a2c44cfc6235e64",
+        "computed_sha256": "b526a034493d3babd9d618426bd28533bd883c9ee56af7ff4a2c44cfc6235e64",
+        "pdf_metadata": {
+          "format": "PDF 1.6",
+          "title": "",
+          "author": "",
+          "producer": "Pdftools SDK",
+          "creationDate": "",
+          "modDate": "D:20261105204826Z",
+          "encryption": null
+        },
+        "bookmarks": [
+          {
+            "level": 1,
+            "title": "Untitled",
+            "destination_physical_pdf_page": 118
+          }
+        ]
+      },
+      "toc_evidence": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Physics-Part-1.pdf",
+        "physical_pdf_pages": [
+          19,
+          20,
+          21
+        ],
+        "confidence": "high",
+        "bookmarks_count": 1,
+        "pdf_page_labels_present": false
+      },
+      "pagination": {
+        "main_segment": {
+          "printed_start": 2,
+          "printed_end": 214,
+          "physical_start": 24,
+          "physical_end": 236,
+          "printed_minus_physical": -22,
+          "rule": "physical_pdf_page = printed_page - printed_minus_physical"
+        },
+        "piecewise_segments": [
+          {
+            "printed_start": 216,
+            "printed_end": 220,
+            "printed_minus_physical": 214,
+            "physical_rule": "physical_pdf_page = printed_page - printed_minus_physical",
+            "anchors": 5,
+            "consistent_adjacent_pairs": 4,
+            "role": "answers first"
+          }
+        ],
+        "eligible_anchor_summary": {
+          "count": 190,
+          "printed_span": [
+            2,
+            214
+          ],
+          "physical_span": [
+            24,
+            236
+          ],
+          "consistent_adjacent_pairs": 189,
+          "ambiguous_margin_pages": 19,
+          "no_marker_pages": 18,
+          "roman_preliminary_marker_count_separate": 29,
+          "toc_pages_excluded": 3,
+          "restricted_pages_skipped": 0
+        },
+        "rule_validation": "multiple independent anchors and consecutive transitions support the stated segment",
+        "confidence": "high"
+      },
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Electric Charges and Fields",
+          "printed_page_range": {
+            "start": 1,
+            "end": 44
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "partial",
+          "mapped_subranges": [
+            {
+              "printed_start": 2,
+              "printed_end": 44,
+              "physical_start": 24,
+              "physical_end": 66,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 1
+        },
+        {
+          "number": 2,
+          "title": "Electrostatic Potential and Capacitance",
+          "printed_page_range": {
+            "start": 45,
+            "end": 80
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 45,
+              "printed_end": 80,
+              "physical_start": 67,
+              "physical_end": 102,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 3,
+          "title": "Current Electricity",
+          "printed_page_range": {
+            "start": 81,
+            "end": 106
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 81,
+              "printed_end": 106,
+              "physical_start": 103,
+              "physical_end": 128,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 4,
+          "title": "Moving Charges and Magnetism",
+          "printed_page_range": {
+            "start": 107,
+            "end": 135
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 107,
+              "printed_end": 135,
+              "physical_start": 129,
+              "physical_end": 157,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 5,
+          "title": "Magnetism and Matter",
+          "printed_page_range": {
+            "start": 136,
+            "end": 153
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 136,
+              "printed_end": 153,
+              "physical_start": 158,
+              "physical_end": 175,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 6,
+          "title": "Electromagnetic Induction",
+          "printed_page_range": {
+            "start": 154,
+            "end": 176
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 154,
+              "printed_end": 176,
+              "physical_start": 176,
+              "physical_end": 198,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 7,
+          "title": "Alternating Current",
+          "printed_page_range": {
+            "start": 177,
+            "end": 200
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 177,
+              "printed_end": 200,
+              "physical_start": 199,
+              "physical_end": 222,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 8,
+          "title": "Electromagnetic Waves",
+          "printed_page_range": {
+            "start": 201,
+            "end": 214
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 201,
+              "printed_end": 214,
+              "physical_start": 223,
+              "physical_end": 236,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        }
+      ]
+    },
+    {
+      "class": 12,
+      "subject": "Physics",
+      "part": "Part II",
+      "source": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Physics-Part-2.pdf",
+        "edition": "reprint_2026-27",
+        "manifest_page_count": 152,
+        "pdf_page_count": 152,
+        "manifest_sha256": "1773fd08fa0d72b92078e06353b2d568725f61396d780ba52dd19d2d9f2d5a4f",
+        "computed_sha256": "1773fd08fa0d72b92078e06353b2d568725f61396d780ba52dd19d2d9f2d5a4f",
+        "pdf_metadata": {
+          "format": "PDF 1.6",
+          "title": "",
+          "author": "",
+          "producer": "Pdftools SDK",
+          "creationDate": "",
+          "modDate": "D:20261105204911Z",
+          "encryption": null
+        },
+        "bookmarks": []
+      },
+      "toc_evidence": {
+        "source_pdf": "data/raw_pdfs/NCERT-Class-12-Physics-Part-2.pdf",
+        "physical_pdf_pages": [
+          26,
+          27,
+          28
+        ],
+        "confidence": "high",
+        "bookmarks_count": 0,
+        "pdf_page_labels_present": false
+      },
+      "pagination": {
+        "main_segment": {
+          "printed_start": 222,
+          "printed_end": 342,
+          "physical_start": 31,
+          "physical_end": 151,
+          "printed_minus_physical": 191,
+          "rule": "physical_pdf_page = printed_page - printed_minus_physical"
+        },
+        "piecewise_segments": [
+          {
+            "printed_start": 344,
+            "printed_end": 354,
+            "printed_minus_physical": 343,
+            "physical_rule": "physical_pdf_page = printed_page - printed_minus_physical",
+            "anchors": 9,
+            "consistent_adjacent_pairs": 8,
+            "role": "appendix/end matter"
+          }
+        ],
+        "eligible_anchor_summary": {
+          "count": 107,
+          "printed_span": [
+            222,
+            342
+          ],
+          "physical_span": [
+            31,
+            151
+          ],
+          "consistent_adjacent_pairs": 106,
+          "ambiguous_margin_pages": 16,
+          "no_marker_pages": 16,
+          "roman_preliminary_marker_count_separate": 14,
+          "toc_pages_excluded": 3,
+          "restricted_pages_skipped": 0
+        },
+        "rule_validation": "multiple independent anchors and consecutive transitions support the stated segment",
+        "confidence": "high"
+      },
+      "chapters": [
+        {
+          "number": 9,
+          "title": "Ray Optics and Optical Instruments",
+          "printed_page_range": {
+            "start": 221,
+            "end": 254
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "partial",
+          "mapped_subranges": [
+            {
+              "printed_start": 222,
+              "printed_end": 254,
+              "physical_start": 31,
+              "physical_end": 63,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 1
+        },
+        {
+          "number": 10,
+          "title": "Wave Optics",
+          "printed_page_range": {
+            "start": 255,
+            "end": 273
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 255,
+              "printed_end": 273,
+              "physical_start": 64,
+              "physical_end": 82,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 11,
+          "title": "Dual Nature of Radiation and Matter",
+          "printed_page_range": {
+            "start": 274,
+            "end": 289
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 274,
+              "printed_end": 289,
+              "physical_start": 83,
+              "physical_end": 98,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 12,
+          "title": "Atoms",
+          "printed_page_range": {
+            "start": 290,
+            "end": 305
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 290,
+              "printed_end": 305,
+              "physical_start": 99,
+              "physical_end": 114,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 13,
+          "title": "Nuclei",
+          "printed_page_range": {
+            "start": 306,
+            "end": 322
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "confirmed",
+          "mapped_subranges": [
+            {
+              "printed_start": 306,
+              "printed_end": 322,
+              "physical_start": 115,
+              "physical_end": 131,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 0
+        },
+        {
+          "number": 14,
+          "title": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+          "printed_page_range": {
+            "start": 323,
+            "end": 343
+          },
+          "discovery_range_basis": "derived_from_next_TOC_start_or_end_matter",
+          "discovery_status": "high_title_start_medium_end",
+          "mapping_status": "partial",
+          "mapped_subranges": [
+            {
+              "printed_start": 323,
+              "printed_end": 342,
+              "physical_start": 132,
+              "physical_end": 151,
+              "segment": "main_arabic_pagination"
+            }
+          ],
+          "unmapped_printed_page_count": 1
+        }
+      ]
+    }
+  ],
+  "validation_assertions": {
+    "11_active_sources_included": true,
+    "manifest_hashes_and_page_counts_match": true,
+    "toc_pages_excluded_from_anchor_evidence": true,
+    "all_15_restricted_pages_skipped": true,
+    "incident_pages_skipped": true,
+    "no_body_text_or_semantic_matching": true,
+    "no_offset_extrapolated_for_unresolved_sources": true,
+    "all_discovery_chapter_ranges_compared": true,
+    "restricted_evidence_count_is_zero": true,
+    "final_status": "CALIBRATION_PARTIALLY_VALIDATED"
+  },
+  "limitations": [
+    "Recorded scan output provides aggregate counts/ranges and consecutive-transition counts, not a full per-page anchor transcript; individual anchor pairs are not reconstructed.",
+    "Class 12 Chemistry Part I has no usable Arabic margin anchors and remains unresolved.",
+    "Chapter endpoints beyond observed anchor spans remain unmapped; do not extrapolate across inserted matter.",
+    "Roman preliminary pagination is separate and unmapped; PDF page labels were absent.",
+    "Class 11 Physics Part I new 143-page edition has no TOC within that PDF; titles/ranges rely on the companion Part II TOC evidence recorded in discovery."
+  ]
+}

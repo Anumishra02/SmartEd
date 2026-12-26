@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "source_manifest": "data\\extracted\\pages_manifest_v1.jsonl",
+  "source_manifest_sha256": "92138f4b8c877746c75cffe2e4fda67cc2514b2f7c20edd79494d7b8d609884f",
+  "output_file": "data\\processed\\pcm_pages_v1.jsonl",
+  "output_sha256": "40e58c3a485e89556cfbb3318d4a83ede4592fc73619da3aefe4d7e2f22c8b17",
+  "total_pages": 2211,
+  "unique_page_ids": 2211,
+  "empty_pages": 0,
+  "subjects": {
+    "Chemistry": 678,
+    "Math": 851,
+    "Physics": 682
+  },
+  "classes": {
+    "11": 1027,
+    "12": 1184
+  },
+  "editions": {
+    "reprint_2026-27": 2068,
+    "new_143p": 143
+  },
+  "source_count": 11,
+  "sources": {
+    "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-1.pdf": {
+      "sha256": "2be61c95e3c4726f9345418f2783415b26c799296c84d79614728e4273bf92e0"
+    },
+    "data/raw_pdfs/NCERT-Class-11-Chemistry-Part-2.pdf": {
+      "sha256": "537e2957f36eba5a198f40d9e656c5b4abb9d636c20eff71bb5e938c084031bb"
+    },
+    "data/raw_pdfs/NCERT-Class-11-Math.pdf": {
+      "sha256": "c4e8d9160bafc4e55029483e2110e1cd3463600298ab748fc0aa434890c01cdc"
+    },
+    "data/raw_pdfs/NCERT-Class-11-Physics-Part-2.pdf": {
+      "sha256": "2bc5f2f38c6755164a14e899358a20d219331cf1587be8b17227f5e944b24f65"
+    },
+    "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-1.pdf": {
+      "sha256": "5834a598500406f45b4087c33e9b7769138885646061a68c3e9a90869ed8e5a7"
+    },
+    "data/raw_pdfs/NCERT-Class-12-Chemistry-Part-2.pdf": {
+      "sha256": "52a83f64c338396574f31f043aa98623faa901651463b1c144f42dd25dc8749b"
+    },
+    "data/raw_pdfs/NCERT-Class-12-Math-Part-1.pdf": {
+      "sha256": "55ada3f6f46e75b89c7f8813ba50ed17607c2b0f9e916e54057ce201da913d50"
+    },
+    "data/raw_pdfs/NCERT-Class-12-Math-Part-2.pdf": {
+      "sha256": "613107f5aadbf86dc906048c4de46c478db2f3461f5c620ddcf060a77a223b17"
+    },
+    "data/raw_pdfs/NCERT-Class-12-Physics-Part-1.pdf": {
+      "sha256": "b526a034493d3babd9d618426bd28533bd883c9ee56af7ff4a2c44cfc6235e64"
+    },
+    "data/raw_pdfs/NCERT-Class-12-Physics-Part-2.pdf": {
+      "sha256": "1773fd08fa0d72b92078e06353b2d568725f61396d780ba52dd19d2d9f2d5a4f"
+    },
+    "data/raw_pdfs_new/NCERT-Class-11-Physics-Part-1_143p.pdf": {
+      "sha256": "224e6b4e21c5701c84fdccab885b0e15d212509b73e3720c7fd64d6716928be8"
+    }
+  }
+}
