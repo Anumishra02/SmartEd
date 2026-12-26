@@ -11,6 +11,7 @@ SCHEMA_VERSION = "1.0"
 LABELS = {"direct": 2, "partial": 1, "irrelevant": 0, "unjudged": None}
 ANSWERABILITY = {"answerable", "unanswerable", "out_of_scope"}
 SPLITS = {"development", "test"}
+ADJUDICATION_STATES = {"silver", "single_review", "double_review", "adjudicated"}
 PAGE_ID_RE = re.compile(r"^[0-9a-f]{64}$")
 
 
@@ -45,7 +46,7 @@ def validate_dataset(rows: list[dict[str, Any]]) -> None:
     for index, row in enumerate(rows):
         prefix = f"dataset row {index + 1}"
         required = ("query_id", "query", "grade", "subject", "chapter_group",
-                    "question_family", "split", "answerability", "judgments")
+                    "question_family", "chapter_group", "corpus_snapshot", "split", "answerability", "adjudication_state", "judgments")
         missing = [key for key in required if key not in row]
         if missing:
             raise ValueError(f"{prefix} missing fields: {', '.join(missing)}")
@@ -63,6 +64,10 @@ def validate_dataset(rows: list[dict[str, Any]]) -> None:
             raise ValueError(f"{prefix} has an unsupported split")
         if row["answerability"] not in ANSWERABILITY:
             raise ValueError(f"{prefix} has an unsupported answerability")
+        if row["adjudication_state"] not in ADJUDICATION_STATES:
+            raise ValueError(f"{prefix} has an unsupported adjudication_state")
+        if not isinstance(row["corpus_snapshot"], str) or not row["corpus_snapshot"].strip():
+            raise ValueError(f"{prefix} corpus_snapshot must be non-empty")
         group = row["chapter_group"]
         if not isinstance(group, str) or not group.strip():
             raise ValueError(f"{prefix} chapter_group must be non-empty")
@@ -86,8 +91,11 @@ def validate_dataset(rows: list[dict[str, Any]]) -> None:
             reviewers = judgment.get("reviewers", [])
             if not isinstance(reviewers, list) or any(not isinstance(x, str) or not x for x in reviewers):
                 raise ValueError(f"{prefix} has invalid reviewer metadata")
-            if label in {"direct", "partial", "irrelevant"} and not reviewers:
+            if (row["adjudication_state"] != "silver"
+                    and label in {"direct", "partial", "irrelevant"} and not reviewers):
                 raise ValueError(f"{prefix} judgment {page_id} requires reviewer provenance")
+            if row["adjudication_state"] == "silver" and reviewers:
+                raise ValueError(f"{prefix} silver judgments must not claim human reviewers")
         if row["answerability"] == "answerable" and not any(
             item["label"] in {"direct", "partial"} for item in row["judgments"]
         ):
