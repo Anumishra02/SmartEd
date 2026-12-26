@@ -73,14 +73,25 @@ class Retrieval:
         self.enabled = enabled
         self.hybrid = None
         self.lock = Lock()
+        self.last_trace = {"mode": "not_run", "fallback_reason": None}
+
+    def _finish(self, rows, mode, fallback_reason=None):
+        self.last_trace = {"mode": mode, "fallback_reason": fallback_reason,
+                           "returned_count": len(rows)}
+        logger.info("retrieval_completed", extra={
+            "retrieval_mode": mode, "fallback_reason": fallback_reason,
+            "returned_count": len(rows),
+        })
+        return rows
 
     def retrieve(self, query, *, subject=None, grade=None):
         if not terms(query):
-            return []
+            return self._finish([], "empty_query")
         if subject and grade:
             notes = self.curriculum.notes_for(query, grade, subject)
             if notes and notes[0]["page_count"] == 0:
-                return []
+                return self._finish([], "out_of_scope", "chapter_has_no_mapped_textbook_pages")
+        initialization_failure = None
         if self.enabled and self.hybrid is None:
             with self.lock:
                 if self.enabled and self.hybrid is None:
@@ -88,14 +99,18 @@ class Retrieval:
                         self.hybrid = HybridRetriever()
                     except (OSError, ValueError, RuntimeError) as exc:
                         logger.warning("Hybrid retrieval unavailable, using BM25 (%s)", type(exc).__name__)
+                        initialization_failure = type(exc).__name__
                         self.enabled = False
         if self.hybrid:
             # Require some lexical evidence for out-of-scope queries before sending context to a provider.
             lexical = self.curriculum.retrieve(query, subject=subject, grade=grade)
             if not lexical:
-                return []
-            return self.hybrid.retrieve(query, subject=subject, grade=grade)
-        return self.curriculum.retrieve(query, subject=subject, grade=grade)
+                return self._finish([], "lexical_gate", "no_lexical_evidence")
+            rows = self.hybrid.retrieve(query, subject=subject, grade=grade)
+            return self._finish(rows, "hybrid")
+        rows = self.curriculum.retrieve(query, subject=subject, grade=grade)
+        reason = initialization_failure or ("hybrid_disabled_by_configuration" if not self.enabled else None)
+        return self._finish(rows, "bm25_fallback" if reason else "bm25", reason)
 
 
 def public_evidence(payload):
