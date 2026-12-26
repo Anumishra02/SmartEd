@@ -20,7 +20,8 @@ The adapters must feed the same metric implementation. This milestone does not s
 Each JSONL query record contains:
 
 - `query_id`, `query`, `grade`, `subject`
-- `chapter_group`, `question_family`, `split`
+- `chapter_group`, `question_family`, `corpus_snapshot`, `split`
+- `adjudication_state`: `silver`, `single_review`, `double_review`, or `adjudicated`
 - `answerability`: `answerable`, `unanswerable`, or `out_of_scope`
 - `judgments`: page IDs with `direct`, `partial`, `irrelevant`, or `unjudged` labels and reviewer provenance
 
@@ -32,9 +33,9 @@ A chapter/topic group may occur in only one split. An answerable query must have
 - Recall@K and MRR treat direct and partial pages as relevant.
 - nDCG uses gains 2 for direct, 1 for partial and 0 for irrelevant.
 - Duplicate retrieved page IDs count once, preserving their first rank.
-- Unjudged retrieved pages are not silently treated as irrelevant; report their count and judged coverage.
+- Unjudged retrieved pages are not silently treated as irrelevant; report their count and judged coverage. Metric values are provisional lower bounds when retrieved results remain unjudged.
 - Queries with no relevant judgments have undefined recall, nDCG and MRR. Aggregate output reports each metric's denominator.
-- Report cutoffs only when the adapter can actually return at least that many results; also publish returned-count distributions.
+- Report cutoffs only when the adapter can actually return at least that many results. The current application default returns at most eight pages, so application runs must use `--cutoffs 5`; the saved full-ranking replay can use `--cutoffs 5,10`.
 
 ## Initial commands
 
@@ -49,7 +50,7 @@ The saved report defaults to `reports/hybrid_rrf_v1.json`. Run artifacts are wri
 
 ## Application adapter
 
-Construct `ApplicationRetrievalAdapter(app.state.retrieval)` inside a controlled local evaluation harness and call `evaluate_dataset` with the same query records. This calls the app's actual retrieval policy, including its lexical gate, scope filters, lazy index initialization and fallback. Do not initialize a public API or send student data to a provider for retrieval-only evaluation.
+Construct `ApplicationRetrievalAdapter(app.state.retrieval, max_results=8)` inside a controlled local evaluation harness and call `evaluate_dataset` with the same query records. This calls the app's actual retrieval policy, including its lexical gate, scope filters, lazy index initialization and fallback. Do not initialize a public API or send student data to a provider for retrieval-only evaluation.
 
 ## Validation and limitations
 
