@@ -33,7 +33,7 @@ A chapter/topic group may occur in only one split. An answerable query must have
 - Recall@K and MRR treat direct and partial pages as relevant.
 - nDCG uses gains 2 for direct, 1 for partial and 0 for irrelevant.
 - Duplicate retrieved page IDs count once, preserving their first rank.
-- Unjudged retrieved pages are not silently treated as irrelevant; report their count and judged coverage. Metric values are provisional lower bounds when retrieved results remain unjudged.
+- Unjudged retrieved pages are not silently treated as irrelevant; report their count and judged coverage. Metric values are provisional lower bounds when retrieved results remain unjudged. Metric values are provisional lower bounds when retrieved results remain unjudged.
 - Queries with no relevant judgments have undefined recall, nDCG and MRR. Aggregate output reports each metric's denominator.
 - Report cutoffs only when the adapter can actually return at least that many results. The current application default returns at most eight pages, so application runs must use `--cutoffs 5`; the saved full-ranking replay can use `--cutoffs 5,10`.
 
@@ -48,6 +48,15 @@ python -m evaluation.runner --dataset data/evaluation/pcm_retrieval_pilot_v1.jso
 
 The saved report defaults to `reports/hybrid_rrf_v1.json`. Run artifacts are written with exclusive creation under `data/evaluation/runs/`, which is ignored by Git.
 
+For the actual application path, run:
+
+```powershell
+$env:PYTHONPATH = 'src'
+python -m evaluation.app_runner --dataset data/evaluation/pcm_retrieval_pilot_v1.jsonl --cutoffs 5
+```
+
+The app runner starts SmartEd locally without making tutor/provider calls. It records the retrieval mode (`hybrid`, `lexical_gate`, `bm25`, `bm25_fallback`, `out_of_scope`, or `empty_query`) and any fallback reason per query. The current app result limit is eight pages, so do not request `@10` from this adapter.
+
 ## Application adapter
 
 Construct `ApplicationRetrievalAdapter(app.state.retrieval, max_results=8)` inside a controlled local evaluation harness and call `evaluate_dataset` with the same query records. This calls the app's actual retrieval policy, including its lexical gate, scope filters, lazy index initialization and fallback. Do not initialize a public API or send student data to a provider for retrieval-only evaluation.
@@ -56,4 +65,4 @@ Construct `ApplicationRetrievalAdapter(app.state.retrieval, max_results=8)` insi
 
 The synthetic tests cover metric denominators, duplicate handling, unjudged results, group leakage, reviewer provenance, saved order replay and the app retrieval contract.
 
-This first milestone is not complete until the saved 24-query baseline is reproduced against the historical labels, app results (including empty rankings and fallback reasons) are captured, and the human-reviewed 60-query pilot is independently adjudicated. The current adapter interface is ready for an application harness; runtime asset-backed replay must be run in the protected local workspace.
+This first milestone is not complete until the saved 24-query baseline is reproduced against the historical labels, app results (including empty rankings and fallback reasons) are captured, and the human-reviewed 60-query pilot is independently adjudicated. The application harness is included, but runtime asset-backed replay must be run in the protected local workspace.
