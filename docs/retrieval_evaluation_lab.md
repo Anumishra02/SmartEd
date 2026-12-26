@@ -33,7 +33,7 @@ A chapter/topic group may occur in only one split. An answerable query must have
 - Recall@K and MRR treat direct and partial pages as relevant.
 - nDCG uses gains 2 for direct, 1 for partial and 0 for irrelevant.
 - Duplicate retrieved page IDs count once, preserving their first rank.
-- Unjudged retrieved pages are not silently treated as irrelevant; report their count and judged coverage. Metric values are provisional lower bounds when retrieved results remain unjudged. Metric values are provisional lower bounds when retrieved results remain unjudged.
+- Unjudged retrieved pages are not silently treated as irrelevant; report their count and judged coverage. Metric values are provisional lower bounds when retrieved results remain unjudged.
 - Queries with no relevant judgments have undefined recall, nDCG and MRR. Aggregate output reports each metric's denominator.
 - Report cutoffs only when the adapter can actually return at least that many results. The current application default returns at most eight pages, so application runs must use `--cutoffs 5`; the saved full-ranking replay can use `--cutoffs 5,10`.
 
