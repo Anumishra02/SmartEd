@@ -46,7 +46,7 @@ def validate_dataset(rows: list[dict[str, Any]]) -> None:
     for index, row in enumerate(rows):
         prefix = f"dataset row {index + 1}"
         required = ("query_id", "query", "grade", "subject", "chapter_group",
-                    "question_family", "chapter_group", "corpus_snapshot", "split", "answerability", "adjudication_state", "judgments")
+                    "question_family", "corpus_snapshot", "split", "answerability", "adjudication_state", "judgments")
         missing = [key for key in required if key not in row]
         if missing:
             raise ValueError(f"{prefix} missing fields: {', '.join(missing)}")
