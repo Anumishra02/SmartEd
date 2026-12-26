@@ -26,7 +26,8 @@ def query(**overrides):
         "query_id": "q-1", "query": "Explain a sample concept", "grade": 11,
         "subject": "Physics", "chapter_group": "physics-kinematics",
         "question_family": "conceptual-explanation", "split": "development",
-        "answerability": "answerable", "judgments": [judgment(P1), judgment(P2, "partial")],
+        "answerability": "answerable", "adjudication_state": "single_review",
+        "corpus_snapshot": "fixture-corpus-v1", "judgments": [judgment(P1), judgment(P2, "partial")],
     }
     row.update(overrides)
     return row
@@ -81,10 +82,31 @@ def test_dataset_rejects_chapter_group_leakage_across_splits():
         validate_dataset([first, second])
 
 
-def test_dataset_requires_reviewer_provenance_for_adjudicated_labels():
+def test_dataset_requires_reviewer_provenance_for_human_adjudicated_labels():
     row = query(judgments=[{"page_id": P1, "label": "direct", "reviewers": []}])
     with pytest.raises(ValueError, match="requires reviewer provenance"):
         validate_dataset([row])
+
+
+def test_silver_labels_can_be_imported_without_fabricating_reviewers():
+    row = query(adjudication_state="silver", judgments=[{"page_id": P1, "label": "direct", "reviewers": []}])
+    validate_dataset([row])
+
+
+def test_silver_labels_cannot_claim_human_reviewers():
+    row = query(adjudication_state="silver")
+    with pytest.raises(ValueError, match="must not claim human reviewers"):
+        validate_dataset([row])
+
+
+def test_application_adapter_rejects_unattainable_metric_cutoff():
+    class FakeService:
+        def retrieve(self, *args, **kwargs):
+            return [{"page_id": P1}]
+    adapter = ApplicationRetrievalAdapter(FakeService(), max_results=8)
+    with pytest.raises(ValueError, match="exceeds adapter result limit"):
+        from evaluation.adapters import evaluate_dataset
+        evaluate_dataset([query()], adapter, cutoffs=(5, 10))
 
 
 def test_saved_ranking_adapter_replays_exact_order():
