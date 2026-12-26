@@ -38,6 +38,7 @@ class ApplicationRetrievalAdapter:
             raise ValueError("max_results must be positive")
         self.retrieval_service = retrieval_service
         self.max_results = max_results
+        self.last_trace: dict[str, Any] = {}
 
     def rank(self, query: dict[str, Any]) -> list[str]:
         rows = self.retrieval_service.retrieve(
@@ -45,6 +46,8 @@ class ApplicationRetrievalAdapter:
         )
         if rows is None:
             raise ValueError("application retrieval returned None instead of a ranking")
+        trace = getattr(self.retrieval_service, "last_trace", None)
+        self.last_trace = dict(trace) if isinstance(trace, dict) else {"mode": "unknown", "fallback_reason": None}
         if len(rows) > self.max_results:
             raise ValueError("application retrieval exceeded its declared result limit")
         page_ids = []
@@ -77,5 +80,6 @@ def evaluate_dataset(queries: list[dict[str, Any]], adapter: Any,
             "split": query["split"],
             "answerability": query["answerability"],
             **result,
+            "retrieval_trace": dict(getattr(adapter, "last_trace", {})),
         })
     return output
