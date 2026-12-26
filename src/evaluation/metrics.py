@@ -1,6 +1,8 @@
 """Single source of truth for page-level retrieval metrics."""
 from __future__ import annotations
 
+import math
+from collections import defaultdict
 from statistics import mean
 from typing import Any, Iterable
 
@@ -21,7 +23,7 @@ def deduplicate_ranking(ranked_ids: Iterable[str]) -> list[str]:
 
 
 def _dcg(gains: list[float]) -> float:
-    return sum(gain / __import__("math").log2(rank + 2)
+    return sum(gain / math.log2(rank + 2)
                for rank, gain in enumerate(gains))
 
 
@@ -99,3 +101,17 @@ def aggregate_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
     summary["queries_with_relevance"] = sum(bool(row["has_relevance_judgments"]) for row in rows)
     summary["queries_without_relevance"] = len(rows) - summary["queries_with_relevance"]
     return summary
+
+
+
+def aggregate_by(rows: list[dict[str, Any]], fields: tuple[str, ...]) -> dict[str, Any]:
+    """Return macro metric summaries grouped by explicit query metadata."""
+    grouped: dict[tuple[Any, ...], list[dict[str, Any]]] = defaultdict(list)
+    for row in rows:
+        key = tuple(row.get(field) for field in fields)
+        grouped[key].append(row)
+    output = {}
+    for key, group_rows in sorted(grouped.items(), key=lambda item: tuple(str(x) for x in item[0])):
+        label = "|".join(f"{field}={value}" for field, value in zip(fields, key))
+        output[label] = aggregate_metrics(group_rows)
+    return output
