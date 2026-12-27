@@ -11,7 +11,7 @@ from threading import Lock
 from typing import Annotated, Literal
 
 from fastapi import Cookie, Depends, FastAPI, File, Form, HTTPException, Query, Request, Response, UploadFile
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, StringConstraints
 
@@ -203,7 +203,7 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
             if origin and host:
                 from urllib.parse import urlsplit
                 if urlsplit(origin).netloc.lower() != host.lower():
-                    raise HTTPException(403, "Cross-origin request rejected.")
+                    return JSONResponse(status_code=403, content={"detail": "Cross-origin request rejected."})
             if fetch_site == "cross-site":
                 raise HTTPException(403, "Cross-origin request rejected.")
         return await call_next(request)
