@@ -114,3 +114,20 @@ def test_registration_without_smtp_or_dev_links_rolls_back_pending_account(tmp_p
         retry = client.post("/api/auth/register", json=payload)
         assert retry.status_code == 503
         assert "Email delivery is not configured" in retry.json()["detail"]
+
+
+def test_pending_registration_can_request_new_local_verification_link(tmp_path, monkeypatch):
+    monkeypatch.delenv("SMARTED_SMTP_HOST", raising=False)
+    monkeypatch.setenv("SMARTED_DEV_AUTH_LINKS", "1")
+    monkeypatch.setenv("SMARTED_ENV", "development")
+    monkeypatch.setenv("SMARTED_PUBLIC_URL", "http://testserver")
+    app = create_app(tmp_path / "pending-auth.sqlite3", curriculum=Curriculum(tmp_path), use_hybrid=False, provider=None)
+    with TestClient(app) as client:
+        payload = {"email": "pending@example.com", "name": "Pending", "grade": 11,
+                   "password": "a very strong password"}
+        first = client.post("/api/auth/register", json=payload)
+        second = client.post("/api/auth/register", json=payload)
+        assert first.status_code == second.status_code == 200
+        assert first.json()["verification_url"] != second.json()["verification_url"]
+        token = parse_qs(urlparse(second.json()["verification_url"]).query)["token"][0]
+        assert client.post("/api/auth/verify", json={"token": token}).status_code == 200
