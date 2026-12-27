@@ -202,7 +202,9 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
             response.headers["Cache-Control"] = "no-store"
         if request.url.path == "/":
             response.headers["Content-Security-Policy"] = (
-                "default-src 'self'; img-src 'self' blob:; style-src 'self'; "
+                "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; "
+                "script-src 'self' https://accounts.google.com/gsi/client; "
+                "frame-src https://accounts.google.com; connect-src 'self' https://accounts.google.com; "
                 "object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
             )
         return response
@@ -299,6 +301,10 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
                                 secure=os.environ.get("SMARTED_SECURE_COOKIE") == "1", path="/")
         return {"profile": app.state.students.profile(student), "features": features(),
                 "auth": {"authenticated": False, "guest": True}}
+
+    @app.get("/api/auth/config")
+    def auth_config():
+        return {"google_client_id": os.environ.get("GOOGLE_CLIENT_ID", "")}
 
     @app.post("/api/auth/register")
     def register(body: Register, guest_token: Annotated[str | None, Cookie(alias=COOKIE)] = None):
