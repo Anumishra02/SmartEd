@@ -1,275 +1,326 @@
-# SmartEd — Multimodal AI Learning Platform
+# SmartEd — Evidence-Grounded AI Learning Platform
 
-SmartEd is a working Class 11–12 Physics, Chemistry and Mathematics learning application and an applied-AI engineering research project. The public checkout runs in **offline demo mode** without NCERT source files, local embeddings or an API key. It includes 74 authored chapter notes and knowledge checks, quiz sessions, feedback, progress tracking and revision.
+> **A portfolio project in applied AI engineering, information retrieval, NLP, scientific-document processing, backend engineering and data-science evaluation.**
 
-**Quick start (Windows PowerShell):**
+SmartEd is a Class 11–12 Physics, Chemistry and Mathematics (PCM) learning platform. It combines a student-facing learning application with a research workspace for textbook retrieval, retrieval evaluation, evidence-grounded tutoring and scientific formula/document understanding.
 
-```powershell
-py -3.13 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements-app.txt
-$env:PYTHONPATH = 'src'
-python -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
-```
+The project is designed around a practical question: **how do we build an AI learning system whose answers, retrieval behavior and limitations can be inspected and evaluated—not merely demonstrated?**
 
-Open [SmartEd](http://127.0.0.1:8765). See [the fresh-clone and Docker demo guide](docs/PUBLIC_DEMO.md), [account authentication setup](docs/AUTH_SETUP.md), [platform and engineering assessment](docs/learning_platform.md), and [portfolio release plan](docs/PORTFOLIO_RELEASE_PLAN.md).
+---
 
-**Capability boundaries:** Original notes, curriculum practice, feedback, revision and progress work offline. Textbook page images and dense retrieval require separately provisioned, hash-verified local NCERT assets. Live text/image generation and AI quiz creation require a configured provider.
+## Product at a glance
 
-## Contents
+- **74 authored chapter experiences** across Class 11 and 12 Physics, Chemistry and Mathematics.
+- Chapter notes, original knowledge checks, answer feedback, progress tracking and spaced revision.
+- A FastAPI backend and responsive browser application.
+- A modular RAG pipeline with lexical and dense retrieval components.
+- A shared retrieval evaluation framework with saved-ranking replay and an adapter for the application's actual retrieval path.
+- A separate scientific-document research track for formula recognition and document extraction.
+- An offline public-demo mode that does not require private NCERT source assets or an AI API key.
 
-- [Problem and goal](#problem-and-goal)
-- [Current capabilities](#current-capabilities)
-- [Architecture](#architecture)
-- [Retrieval approach](#retrieval-approach)
-- [Development retrieval results](#development-retrieval-results)
-- [Quiz engine](#quiz-engine)
-- [Repository structure](#repository-structure)
-- [Setup](#setup)\n- [Public offline demo](docs/PUBLIC_DEMO.md)
-- [RAG answer-quality evaluation](docs/RAG_EVALUATION.md)
-- [Provider configuration](#provider-configuration)
-- [Local data and index requirements](#local-data-and-index-requirements)
-- [Testing and evaluation status](#testing-and-evaluation-status)
-- [Limitations](#limitations)
-- [Roadmap](#roadmap)
+> **Honest capability boundary:** the public repository does not contain NCERT PDFs, extracted textbook content, page images, embeddings, private annotations or held-out evaluation data. Textbook page previews and the full local hybrid index require separately provisioned, hash-verified assets. Live AI generation requires a configured provider.
 
-## Problem and goal
+## Screens and learning workflow
 
-Students often need more than a generic answer. They need explanations grounded in their prescribed textbook, practice questions that match the topic and difficulty, feedback on their answers, and a way to identify topics that need revision.
+1. Select Class 11 or 12 and a PCM subject.
+2. Open a chapter and study the authored notes.
+3. Complete the chapter knowledge check and inspect feedback.
+4. Track activity and revisit missed topics through the revision queue.
+5. Where approved local textbook assets are provisioned, retrieve page-level evidence for tutor workflows.
 
-SmartEd is being developed around this learning loop:
+The public offline demo deliberately abstains when the evidence or generation provider required for an answer is unavailable.
 
-1. A student submits a doubt.
-2. The retrieval layer finds relevant textbook evidence.
-3. The RAG layer builds a context from the retrieved evidence.
-4. A configured generation provider can use that context to produce an answer with references.
-5. The quiz engine can create an assessment from retrieved evidence.
-6. Submitted answers are evaluated and stored in a quiz session.
-7. Missed chapter checks populate a revision queue. Activity and original question-bank results inform the progress dashboard.
+---
 
-The intended input modalities include text and images. Voice input/output is a future extension, not a current working feature.
+## Engineering highlights
 
-## Current capabilities
+### 1. Applied AI and RAG engineering
 
-### Implemented
+- Modular retrieval, context-building and generation-provider boundaries.
+- BM25 lexical retrieval for exact terminology and textbook phrasing.
+- MiniLM dense embeddings for semantic similarity experiments.
+- Reciprocal Rank Fusion (RRF) to combine lexical and dense rankings.
+- Page-level evidence assembly with class, subject, chapter and page provenance.
+- Citation membership validation against the supplied retrieval context.
+- Explicit unavailable/abstain behavior when evidence or a provider is missing.
+- Image-input validation interfaces for multimodal tutoring workflows.
 
-- **PCM corpus preparation:** A local NCERT corpus was prepared with 2,211 page records across Class 11 and Class 12 Physics, Chemistry, and Mathematics. The source material and derived corpus are not included in this repository.
-- **Hybrid retrieval:** BM25 lexical retrieval and MiniLM dense retrieval are combined with page-level Reciprocal Rank Fusion (RRF).
-- **Evidence construction:** Retrieved pages are assembled into context with available class, subject, chapter, page-number, and page-ID metadata.
-- **Retrieval filtering:** Retrieval is restricted to the eligible, mapped page set. Restricted records are excluded.
-- **Citation validation:** The RAG pipeline checks that cited evidence corresponds to the supplied retrieval context.
-- **Generation interface:** A provider interface and environment-based OpenAI-compatible provider configuration are present.
-- **Image input validation:** Image input handling and validation interfaces are present.
-- **Quiz generation interface:** The quiz engine supports MCQ and short-answer question workflows using retrieved evidence.
-- **Answer evaluation:** Deterministic MCQ option matching, normalized exact-match short-answer evaluation, and rubric-based partial credit are supported. A semantic evaluator can be supplied through the evaluator interface; semantic grading is not claimed as active by default.
-- **Quiz sessions:** SQLite-backed session management stores quiz state and separates answer keys from the pre-submission question view. Duplicate submissions are prevented, and feedback is made available after submission.
-- **Unavailable-provider handling:** When a generation provider is not configured, the system reports generation as unavailable instead of inventing a generated answer or quiz.
+### 2. Information retrieval and evaluation
 
-### Public deployment and evaluation
+The Retrieval Evaluation Lab provides:
 
-- A public school deployment still needs managed sign-in, account recovery, privacy controls, and operations support.
-- Live text and photo tutoring require provider configuration and separate model-quality evaluation.
-- Subject practice estimates need longitudinal calibration before they can support mastery claims.
+- Versioned JSONL query/judgment contracts.
+- Split-leakage validation at chapter/topic-group level.
+- Reviewer provenance and adjudication-state tracking.
+- Precision@K, Recall@K, MRR and nDCG with explicit denominators.
+- Duplicate-page handling and judged-coverage reporting.
+- Saved-ranking replay for historical experiments.
+- An application adapter that calls the same retrieval service used by the tutor.
+- Retrieval-mode, fallback, scope-diagnostic and latency reporting.
+- Input and code fingerprints in local experiment manifests.
+
+**Why this matters:** an aggregate Recall@5 score can hide meaningful ranking changes. The evaluation lab compares the actual top-ranked pages produced by the application and retains per-query diagnostics.
+
+### 3. Backend and product engineering
+
+- Python 3.13 and FastAPI application/API structure.
+- Modular monolith architecture with clear API, RAG, quiz, curriculum and evaluation boundaries.
+- SQLite-backed local learner, quiz and revision persistence.
+- Owner-scoped quiz access and separation of answer keys from pre-submission question payloads.
+- Deterministic MCQ and short-answer evaluation, plus rubric-based partial credit.
+- Docker packaging with a non-root runtime and health check.
+- GitHub Actions CI for public-safe tests and offline container smoke testing.
+
+### 4. Authentication implementation (in progress)
+
+The authentication work is isolated in [PR #2](https://github.com/Anumishra02/SmartEd/pull/2), not yet merged into `main`.
+
+The branch includes an initial implementation of:
+- Argon2id password hashing.
+- Email/password registration and login.
+- Google Identity Services ID-token verification.
+- Opaque, hashed server-side session tokens.
+- Email-verification and password-reset token workflows.
+- Guest-mode preservation and linking of existing guest learner progress.
+- Responsive sign-in, registration, verification and recovery screens.
+
+**Deployment status:** this is an implementation under review, not a production security certification. Live Google OAuth requires a configured client ID. Email verification and password recovery require a configured delivery provider. Before public account-based deployment, complete the production database migration, security review and end-to-end tests.
+
+---
 
 ## Architecture
 
-The current code is organized as a modular Python backend:
+SmartEd is a **modular monolith**, not a microservices system.
 
 ```text
-Student request
-      |
-      v
-RAG pipeline
-      |
-      +--> Hybrid retriever
-      |       |
-      |       +--> BM25 lexical retrieval
-      |       |
-      |       +--> MiniLM dense retrieval
-      |       |
-      |       +--> Page-level Reciprocal Rank Fusion
-      |
-      v
-Eligible evidence and context builder
-      |
-      v
-Generation provider interface
-      |
-      v
-Answer / unavailable status with evidence references
+Browser application
+       |
+       v
+FastAPI routes and request validation
+       |
+       +--------------------+----------------------+
+       |                    |                      |
+       v                    v                      v
+Curriculum / student   Quiz engine             RAG pipeline
+activity / revision    and sessions                 |
+       |                    |                       v
+       +--------------------+              Retrieval service
+                            |               /             \
+                            v              v               v
+                      Local SQLite      BM25          MiniLM dense
+                       persistence       lexical       retrieval
+                            |               \             /
+                            |                v           v
+                            |           Reciprocal Rank Fusion
+                            |                     |
+                            |                     v
+                            |             Eligible page evidence
+                            |                     |
+                            |                     v
+                            |             Context construction
+                            |                     |
+                            |                     v
+                            |            Generation provider
+                            |
+                            v
+                   Progress and revision queue
 
-
-Quiz request
-      |
-      v
-Quiz engine
-      |
-      +--> Retrieve eligible evidence
-      +--> Request question generation from provider
-      +--> Validate question structure and evidence references
-      |
-      v
-Quiz session manager (SQLite)
-      |
-      +--> Keep answer key separate before submission
-      +--> Evaluate submitted answers
-      +--> Return feedback after submission
+Research workspace (local/protected)
+       |
+       +--> NCERT source processing and page mapping
+       +--> Retrieval corpus/chunk/index generation
+       +--> Retrieval experiment replay and diagnostics
+       +--> Human adjudication and RAG evaluation
+       +--> Formula/OCR/diagram benchmark experiments
 ```
 
-This is a **modular monolith**. The current repository does not implement a microservices deployment.
-
-## Retrieval approach
-
-SmartEd uses three retrieval components:
-
-1. **BM25:** Sparse lexical retrieval for matching terms and textbook wording.
-2. **MiniLM embeddings:** Dense semantic retrieval using `sentence-transformers/all-MiniLM-L6-v2`.
-3. **Reciprocal Rank Fusion:** Combines the rankings from BM25 and dense retrieval. The selected development configuration uses page-level RRF with `k = 60`.
-
-The selected hybrid configuration is BM25 with 400-token chunks, MiniLM dense retrieval, and page-level RRF (`k=60`). Results are deduplicated at page level and filtered to the eligible mapped page set.
-
-## Development retrieval results
-
-The following are the recorded results on the project's **24 usable development queries**. One uncertain query was excluded. The labels were AI-assisted silver labels; they were not human-verified held-out test labels.
-
-| Retrieval system                          |   Recall@5 |  Recall@10 |     MRR@10 |    nDCG@10 |
-| ----------------------------------------- | ---------: | ---------: | ---------: | ---------: |
-| BM25, 400-token chunks                    |     0.6875 |     0.7917 |     0.5307 |     0.5792 |
-| BM25, 600-token chunks                    |     0.7083 |     0.7708 |     0.4973 |     0.5521 |
-| BM25, 800-token chunks                    |     0.6667 |     0.7708 |     0.5016 |     0.5572 |
-| MiniLM dense baseline                     |     0.6458 |     0.8333 |     0.4546 |     0.5504 |
-| **Hybrid BM25-400 + MiniLM + RRF (k=60)** | **0.7500** | **0.8542** | **0.6076** | **0.6597** |
-
-The selected hybrid configuration improved all four reported metrics over the corresponding BM25-400 baseline and the dense baseline.
-
-**How to interpret these results:**
-
-- These are development results, not a final independent benchmark.
-- The query labels were AI-assisted and have not been fully human-verified.
-- There is no human-verified held-out retrieval test set represented by this table.
-- The results should not be interpreted as a guarantee of answer correctness or learning improvement.
-
-## Quiz engine
-
-The quiz package provides the backend workflow for evidence-grounded assessments.
-
-Current supported behavior includes:
-
-- MCQ and short-answer question types.
-- Configurable question count, class, subject, topic/chapter, and difficulty.
-- Retrieval of eligible evidence before generation.
-- Validation of generated question structure and evidence references.
-- Deterministic MCQ option matching.
-- Normalized exact-match short-answer evaluation.
-- Rubric-based partial credit.
-- Handling of missing or invalid answers.
-- SQLite-backed quiz sessions.
-- Separation of answer keys from the question view before submission.
-- Prevention of duplicate submissions.
-- Feedback returned after submission.
-
-The default practice route draws from the original question bank. The optional generation route uses the evidence-grounded quiz engine and requires a configured provider.
-
-## Repository structure
+### Repository layout
 
 ```text
 SmartEd/
-├── .gitignore
-├── README.md
-├── requirements.txt
-└── src/
-    ├── api/              # Student API, browser UI, curriculum and progress
-    ├── rag/
-    │   ├── __init__.py
-    │   ├── context_builder.py
-    │   ├── generator.py
-    │   ├── image_input.py
-    │   ├── pipeline.py
-    │   └── retriever.py
-    └── quiz/
-        ├── __init__.py
-        ├── engine.py
-        ├── evaluator.py
-        └── session.py
+├── src/
+│   ├── api/                 # FastAPI app, curriculum, browser assets, student store
+│   ├── rag/                 # Retrieval, context building, generation and image validation
+│   ├── quiz/                # Quiz engine, evaluation and session persistence
+│   ├── evaluation/          # Dataset contracts, metrics, adapters and experiment runners
+│   └── extraction/          # Scientific-document extraction and evaluation tools
+├── tests/                   # Unit, integration and public-demo tests
+├── docs/                    # Architecture, evaluation, setup and engineering decisions
+├── reports/                 # Public-safe research reports and aggregate results
+├── Dockerfile
+├── requirements-app.txt     # Lightweight application environment
+├── requirements-ci.txt     # Public-safe CI environment
+└── README.md
 ```
 
-## Setup
+---
 
-Use the lightweight application profile for the offline student product:
+## Retrieval experiments
+
+The following results are from **24 usable development queries** with AI-assisted silver labels. One uncertain query was excluded. These are not human-adjudicated held-out test results.
+
+| Retrieval system | Recall@5 | Recall@10 | MRR@10 | nDCG@10 |
+|---|---:|---:|---:|---:|
+| BM25, 400-token chunks | 0.6875 | 0.7917 | 0.5307 | 0.5792 |
+| BM25, 600-token chunks | 0.7083 | 0.7708 | 0.4973 | 0.5521 |
+| BM25, 800-token chunks | 0.6667 | 0.7708 | 0.5016 | 0.5572 |
+| MiniLM dense baseline | 0.6458 | 0.8333 | 0.4546 | 0.5504 |
+| **Hybrid BM25-400 + MiniLM + RRF (k=60)** | **0.7500** | **0.8542** | **0.6076** | **0.6597** |
+
+A later application-path replay on the same 24-query silver development sample reported:
+
+| Actual application mode | Recall@5 | MRR@5 | nDCG@5 |
+|---|---:|---:|---:|
+| Hybrid | 0.7500 | 0.5965 | 0.6229 |
+| Page-level BM25 fallback | 0.8542 | 0.5542 | 0.6131 |
+
+The application replay also showed that top-five ranking order changed for 14 of 24 queries compared with the saved report, even though Recall@5 did not change. Scope diagnostics explained the changed rankings. This is why SmartEd records per-query ranking traces rather than reporting only one aggregate metric.
+
+**Interpretation:** the sample is small and silver-labelled. It is useful for debugging and experiment design, not for selecting a final model or claiming tutoring accuracy. The human-reviewed retrieval pilot and frozen independent test split remain future validation work.
+
+---
+
+## Skills demonstrated
+
+This project provides concrete evidence of work across several engineering disciplines.
+
+| Area | Skills and techniques |
+|---|---|
+| **AI engineering** | RAG architecture, retrieval-augmented generation, evidence/context construction, provider abstraction, abstention behavior, multimodal input validation |
+| **NLP and information retrieval** | BM25, sentence embeddings, semantic search, chunking experiments, RRF, ranking diagnostics |
+| **Data science** | Dataset contracts, annotation provenance, train/dev/test separation, metric design, aggregation, experiment comparison, error analysis |
+| **Evaluation engineering** | Precision@K, Recall@K, MRR, nDCG, judged coverage, replayable benchmarks, human-adjudication workflows |
+| **Scientific document AI** | PDF processing, page mapping, formula extraction experiments, OCR benchmarking, bounding-box/crop evaluation, failure analysis |
+| **Backend engineering** | Python, FastAPI, REST APIs, SQLite, data ownership, session handling, validation, modular architecture |
+| **Security engineering** | Password hashing, opaque sessions, token hashing/expiry, account isolation, origin checks, rate limiting (initial implementation; further production review required) |
+| **Frontend engineering** | Responsive HTML/CSS/JavaScript application, accessible forms, loading/error states, authentication UX and reduced-motion support |
+| **DevOps and tooling** | Docker, non-root containers, health checks, GitHub Actions, dependency profiles, repository privacy checks |
+| **Product engineering** | Student journeys, quiz lifecycle, feedback, progress tracking, spaced revision, offline-first demo behavior |
+
+---
+
+## Technology stack
+
+**Backend:** Python 3.13, FastAPI, Pydantic, Uvicorn
+
+**AI / NLP:** BM25, Sentence Transformers (MiniLM), embeddings, RAG, Reciprocal Rank Fusion, OpenAI-compatible provider interface
+
+**Data / persistence:** SQLite for the current local application and quiz stores; JSONL evaluation datasets; JSON experiment manifests
+
+**Scientific document processing:** PDF extraction, page provenance, formula/OCR experiments and benchmark tooling
+
+**Frontend:** HTML, CSS, JavaScript, responsive UI, Google Identity Services integration on the authentication branch
+
+**Infrastructure:** Docker, GitHub Actions, Git
+
+---
+
+## Run locally
+
+### Windows PowerShell
 
 ```powershell
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r requirements-app.txt
-$env:PYTHONPATH = 'src'
+$env:PYTHONPATH = "src"
+$env:SMARTED_DB = "data/smarted-demo.sqlite3"
 python -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
 ```
 
-The larger `requirements.txt` profile includes PyTorch and Sentence Transformers for local dense-retrieval experiments. OCR tooling has a separate `requirements-mineru.lock.txt` environment. These research stacks are not required for the public offline demo. `requirements-ci.txt` is the lightweight test profile used by GitHub Actions.
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765).
 
-For Docker, see [Public offline demo](docs/PUBLIC_DEMO.md). To enable live text or image generation, configure the provider variables below. [Provider and server setup](docs/learning_platform.md#run-and-use).
+### Docker
 
-## Provider configuration
+```bash
+docker build -t smarted:local .
+docker run --rm -p 8000:8000 -v smarted-data:/app/data smarted:local
+```
 
-The provider reads the following environment variables.
+Open [http://localhost:8000](http://localhost:8000).
 
-| Variable                 | Purpose                                                                |
-| ------------------------ | ---------------------------------------------------------------------- |
-| `OPENAI_API_KEY`         | API key for the configured OpenAI-compatible provider                  |
-| `OPENAI_TEXT_MODEL`      | Text-generation model identifier                                       |
-| `OPENAI_VISION_MODEL`    | Vision model identifier, if a compatible vision workflow is configured |
-| `OPENAI_BASE_URL`        | Optional provider-compatible API base URL                              |
-| `OPENAI_TIMEOUT_SECONDS` | Optional request timeout                                               |
+### Useful endpoints
 
-A valid provider account, model access, and configuration are required for live generation. No API key is included in this repository.
+- `/api/health` — runtime capability summary.
+- `/docs` — interactive API documentation.
+- `/auth` — account authentication interface on the authentication branch.
 
-The presence of a provider interface does not by itself demonstrate that live text or vision generation works. Verify provider configuration and run an end-to-end check before describing those features as operational.
+---
 
-## Local data and index requirements
+## Evaluation and tests
 
-The NCERT source PDFs, extracted page text, page images, retrieval chunks, embeddings, and local indexes are intentionally excluded from this public repository.
+Install the lightweight CI profile:
 
-The development corpus contains 2,211 page records:
+```bash
+python -m pip install -r requirements-ci.txt
+```
 
-| Dimension   |     Count |
-| ----------- | --------: |
-| Class 11    |     1,027 |
-| Class 12    |     1,184 |
-| Physics     |       682 |
-| Chemistry   |       678 |
-| Mathematics |       851 |
-| **Total**   | **2,211** |
+Run the public-safe test suite:
 
-The local runtime uses the approved corpus and retrieval assets at the paths expected by the retriever. The build scripts under `src/` operate on local source material. The original chapter notes, offline practice, and progress tracking are available without these assets.
+```bash
+PYTHONPATH=src python -m pytest -q \
+  tests/test_auth_store.py \
+  tests/test_auth_api.py \
+  tests/test_public_demo.py \
+  tests/test_retrieval_evaluation.py \
+  tests/test_rag_evaluation.py \
+  tests/test_learning_platform.py \
+  tests/test_quiz_phase2.py \
+  tests/test_rag_pipeline.py
+```
 
-## Testing and evaluation status
+The repository's GitHub Actions workflow also builds and smoke-tests the offline Docker image.
 
-Before the platform release, the repository recorded the following backend test results.
+See:
+- [Public offline demo guide](docs/PUBLIC_DEMO.md)
+- [Retrieval Evaluation Lab](docs/retrieval_evaluation_lab.md)
+- [RAG answer-quality evaluation](docs/RAG_EVALUATION.md)
+- [Scientific formula diagnosis](docs/research/scientific_formula_diagnosis.md)
+- [Authentication setup](docs/AUTH_SETUP.md)
+- [Platform and engineering assessment](docs/learning_platform.md)
 
-| Test scope                      |    Result |
-| ------------------------------- | --------: |
-| RAG and image-input phase suite | 12 passed |
-| Quiz phase suite                | 14 passed |
-| Full project test suite         | 75 passed |
+---
 
-The full-suite run used a project-local pytest temporary directory. These results demonstrate software behavior covered by the tests; they are **not model accuracy scores**, and they do not prove that a live provider is configured.
+## Data privacy and reproducibility
 
-The platform integration suite covers a browser-scoped profile, private quiz ownership, feedback, revision, and concurrent submission protection. The local browser verification exercised navigation, practice, and original page rendering on desktop and mobile.
+The following assets must remain outside the public repository:
 
-## Limitations
+- NCERT source PDFs and licensed textbook content.
+- Extracted page text, page images, chunks and embeddings.
+- Private query datasets, reviewer annotations and answer adjudications.
+- Student accounts, credentials, session tokens and real student records.
+- API keys, OAuth client secrets, SMTP/email API credentials and deployment secrets.
 
-- Textbook coverage depends on the approved local edition and page map. Nine Class 12 Chemistry chapters currently have original study material and no mapped textbook pages.
-- The question bank provides one introductory check per chapter. Difficulty is configurable for provider-generated practice.
-- Browser profiles are local to the SmartEd server and browser session.
-- Development retrieval metrics come from a small AI-assisted query set. A public release needs independent content and model evaluation.
+Only code, synthetic fixtures, documentation and sanitized aggregate metrics belong in the public repository. Evaluation datasets used for tuning must remain separate from independently frozen test data.
 
-## Roadmap
+---
 
-1. Expand the original practice bank by topic and difficulty and review the NCERT coverage gaps.
-2. Evaluate generated text and image answers with human-verified evidence and notation checks.
-3. Calibrate practice estimates and measure revision effectiveness with delayed recall.
-4. Add managed identity and deployment controls for a school release.
-- **Student workspace:** FastAPI and a browser interface for 74 chapters, saved lessons, offline practice, evidence search, progress, and scheduled revision.
-- **Student sessions:** Browser-scoped profiles and persistent SQLite history, including owner-scoped assessment access.
+## Known limitations and next milestones
+
+- The current application database layer is SQLite-oriented. **Do not deploy account-based use on an ephemeral filesystem.** A production-style hosted deployment needs a managed persistent database and a tested migration from SQLite.
+- Free web hosts may sleep and may discard local filesystem changes. A free-tier deployment is suitable for a portfolio/demo, not a school production service.
+- Google OAuth remains in testing until its authorized origins and test-user/publishing configuration are completed.
+- Email verification and password recovery need a production email delivery provider.
+- Authentication has not yet had a full independent security review.
+- The retrieval pilot needs human-reviewed labels and an independently frozen test set.
+- RAG answer quality needs human claim-to-evidence adjudication.
+- Formula, chemical-structure and ray-diagram evaluation needs final benchmark results.
+- Mastery and learning-gain claims require longitudinal, consented student data and calibration.
+
+### Roadmap
+
+1. Complete authentication security review and end-to-end OAuth/email tests.
+2. Migrate learner, quiz and auth persistence to a managed PostgreSQL database with tested migrations.
+3. Deploy a free public portfolio demo with persistent storage and honest capability boundaries.
+4. Complete the human-reviewed retrieval pilot and independent test evaluation.
+5. Publish human-adjudicated RAG and scientific-document evaluation reports.
+6. Complete performance, accessibility, security and browser-level release checks.
+
+---
+
+## Project status
+
+SmartEd is a working offline learning MVP with a substantial applied-AI evaluation/research foundation. Account authentication and premium auth UX are under review in [PR #2](https://github.com/Anumishra02/SmartEd/pull/2). A public demo deployment and production account service are not yet complete.
+
+**Built to demonstrate engineering judgment: measurable behavior, traceable evidence, reproducible experiments and explicit limitations.**
