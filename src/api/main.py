@@ -344,11 +344,34 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         enforce_rate_limit(request, 'register', limit=5)
         try:
             result = app.state.auth.register(body.email, body.name, body.grade, body.password, guest_token)
-            url = auth_link("verify", result["verification_token"])
-            send_auth_email(result["email"], "Verify your SmartEd account",
-                            f"Welcome to SmartEd. Verify your email using this link (valid for one hour):\\n\\n{url}")
         except ValueError as exc:
             raise HTTPException(400, str(exc)) from exc
+
+        url = auth_link("verify", result["verification_token"])
+        if not os.environ.get("SMARTED_SMTP_HOST"):
+            if os.environ.get("SMARTED_DEV_AUTH_LINKS") == "1" and os.environ.get("SMARTED_ENV", "development") != "production":
+                return {
+                    "status": "verification_required",
+                    "message": "Local development mode: open the verification link below to activate your account.",
+                    "verification_url": url,
+                }
+            app.state.auth.cancel_pending_registration(result["user_id"], guest_token)
+            raise HTTPException(
+                503,
+                "Email delivery is not configured. Configure SMTP, or enable SMARTED_DEV_AUTH_LINKS=1 for local-only testing."
+            )
+
+        try:
+            send_auth_email(
+                result["email"],
+                "Verify your SmartEd account",
+                f"Welcome to SmartEd. Verify your email using this link (valid for one hour):\\n\\n{url}"
+            )
+        except Exception:
+            app.state.auth.cancel_pending_registration(result["user_id"], guest_token)
+            logger.exception("SmartEd verification email delivery failed")
+            raise HTTPException(503, "SmartEd could not send the verification email. Please try again later.") from None
+
         return {"status": "verification_sent", "message": "Check your email for a verification link."}
 
     @app.post("/api/auth/verify")
