@@ -3,6 +3,8 @@ from contextlib import asynccontextmanager
 from contextvars import ContextVar
 import logging
 import os
+import smtplib
+from email.message import EmailMessage
 from pathlib import Path
 from threading import Lock
 from typing import Annotated, Literal
@@ -22,9 +24,13 @@ from rag.retriever import HybridRetriever
 
 from .curriculum import ROOT, Curriculum, terms
 from .student import StudentStore
+from .auth import AuthStore
+from google.oauth2 import id_token as google_id_token
+from google.auth.transport.requests import Request as GoogleRequest
 
 STATIC = Path(__file__).with_name("static")
 COOKIE = "smarted_student"
+AUTH_COOKIE = "smarted_auth"
 Grade = Literal[11, 12]
 QueryGrade = Annotated[int, Query(ge=11, le=12)]
 Subject = Literal["Physics", "Chemistry", "Mathematics"]
@@ -43,6 +49,35 @@ def hybrid_artifacts_available(root: Path = ROOT) -> bool:
         root / "data/processed/pcm_pages_v1.jsonl",
     )
     return all(path.is_file() for path in required)
+
+
+class Register(BaseModel):
+    email: str = Field(min_length=5, max_length=254, pattern=r"^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+    name: str = Field(min_length=1, max_length=60)
+    grade: Grade
+    password: str = Field(min_length=12, max_length=128)
+
+
+class Login(BaseModel):
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=1, max_length=128)
+
+
+class GoogleLogin(BaseModel):
+    credential: str = Field(min_length=20, max_length=10000)
+
+
+class EmailRequest(BaseModel):
+    email: str = Field(min_length=5, max_length=254)
+
+
+class ResetPassword(BaseModel):
+    token: str = Field(min_length=20, max_length=200)
+    password: str = Field(min_length=12, max_length=128)
+
+
+class VerifyEmail(BaseModel):
+    token: str = Field(min_length=20, max_length=200)
 
 
 class Profile(BaseModel):
@@ -144,6 +179,7 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         app.state.catalog = curriculum if curriculum is not None else Curriculum()
         app.state.sessions = QuizSessionManager(db_path)
         app.state.students = StudentStore(db_path)
+        app.state.auth = AuthStore(db_path)
         active_provider = provider if provider is not None else provider_from_environment()
         app.state.provider = active_provider
         hybrid_enabled = bool(
@@ -171,12 +207,21 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
             )
         return response
 
-    def owner(request: Request, token: Annotated[str | None, Cookie(alias=COOKIE)] = None):
+    def owner(
+        request: Request,
+        token: Annotated[str | None, Cookie(alias=COOKIE)] = None,
+        auth_token: Annotated[str | None, Cookie(alias=AUTH_COOKIE)] = None,
+    ):
+        account = request.app.state.auth.authenticate(auth_token)
+        if account and account["email_verified"]:
+            learner_id = request.app.state.auth.learner_id(account["id"])
+            if learner_id:
+                return learner_id
         if token and len(token) == 43:
             with request.app.state.students.connection() as db:
-                if db.execute("SELECT 1 FROM learners WHERE id=?", (token,)).fetchone():
+                if db.execute("SELECT 1 FROM learners WHERE id=? AND user_id IS NULL", (token,)).fetchone():
                     return token
-        raise HTTPException(401, "Open a SmartEd student session first.")
+        raise HTTPException(401, "Open a SmartEd student or account session first.")
 
     Learner = Annotated[str, Depends(owner)]
 
@@ -213,13 +258,137 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
             "hybrid_retrieval": capability["hybrid_retrieval_enabled"],
         }
 
+    def set_auth_cookie(response: Response, raw: str):
+        response.set_cookie(AUTH_COOKIE, raw, max_age=14 * 24 * 60 * 60, httponly=True,
+                            secure=os.environ.get("SMARTED_SECURE_COOKIE") == "1",
+                            samesite="lax", path="/")
+
+    def send_auth_email(to: str, subject: str, body: str):
+        host = os.environ.get("SMARTED_SMTP_HOST")
+        if not host:
+            raise HTTPException(503, "Email delivery is not configured on this SmartEd server.")
+        message = EmailMessage()
+        message["Subject"] = subject
+        message["From"] = os.environ.get("SMARTED_EMAIL_FROM", "SmartEd <no-reply@localhost>")
+        message["To"] = to
+        message.set_content(body)
+        port = int(os.environ.get("SMARTED_SMTP_PORT", "587"))
+        with smtplib.SMTP(host, port, timeout=10) as server:
+            server.starttls()
+            username = os.environ.get("SMARTED_SMTP_USERNAME")
+            password = os.environ.get("SMARTED_SMTP_PASSWORD")
+            if username and password:
+                server.login(username, password)
+            server.send_message(message)
+
+    def auth_link(path: str, token: str):
+        base = os.environ.get("SMARTED_PUBLIC_URL", "http://127.0.0.1:8765").rstrip("/")
+        return f"{base}/#{path}/{token}"
+
     @app.get("/api/session")
-    def session(response: Response, token: Annotated[str | None, Cookie(alias=COOKIE)] = None):
+    def session(response: Response, token: Annotated[str | None, Cookie(alias=COOKIE)] = None,
+                auth_token: Annotated[str | None, Cookie(alias=AUTH_COOKIE)] = None):
+        account = app.state.auth.authenticate(auth_token)
+        if account and account["email_verified"]:
+            learner = app.state.auth.learner_id(account["id"])
+            return {"profile": app.state.students.profile(learner), "features": features(),
+                    "auth": {"authenticated": True, "email": account["email"], "name": account["name"], "provider": "account"}}
         student, fresh = app.state.students.identify(token)
         if fresh:
             response.set_cookie(COOKIE, student, max_age=365 * 24 * 60 * 60, httponly=True, samesite="lax",
-                                secure=os.environ.get("SMARTED_SECURE_COOKIE") == "1")
-        return {"profile": app.state.students.profile(student), "features": features()}
+                                secure=os.environ.get("SMARTED_SECURE_COOKIE") == "1", path="/")
+        return {"profile": app.state.students.profile(student), "features": features(),
+                "auth": {"authenticated": False, "guest": True}}
+
+    @app.post("/api/auth/register")
+    def register(body: Register, guest_token: Annotated[str | None, Cookie(alias=COOKIE)] = None):
+        try:
+            result = app.state.auth.register(body.email, body.name, body.grade, body.password, guest_token)
+            url = auth_link("verify", result["verification_token"])
+            send_auth_email(result["email"], "Verify your SmartEd account",
+                            f"Welcome to SmartEd. Verify your email using this link (valid for one hour):\\n\\n{url}")
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+        return {"status": "verification_sent", "message": "Check your email for a verification link."}
+
+    @app.post("/api/auth/verify")
+    def verify_email(body: VerifyEmail):
+        if not app.state.auth.verify_email(body.token):
+            raise HTTPException(400, "This verification link is invalid or expired.")
+        return {"status": "verified"}
+
+    @app.post("/api/auth/login")
+    def login(body: Login, response: Response):
+        user = app.state.auth.user_by_email(body.email)
+        if not app.state.auth.verify_password(user, body.password):
+            raise HTTPException(401, "Email or password is incorrect.")
+        if not user["email_verified"]:
+            raise HTTPException(403, "Verify your email before signing in.")
+        raw, account = app.state.auth.create_session(user["id"])
+        set_auth_cookie(response, raw)
+        response.delete_cookie(COOKIE, path="/")
+        return {"status": "ok", "profile": {"name": account["name"], "grade": account["grade"]},
+                "auth": {"authenticated": True, "email": account["email"], "provider": "password"}}
+
+    @app.post("/api/auth/google")
+    def google_login(body: GoogleLogin, response: Response,
+                     guest_token: Annotated[str | None, Cookie(alias=COOKIE)] = None):
+        client_id = os.environ.get("GOOGLE_CLIENT_ID")
+        if not client_id:
+            raise HTTPException(503, "Google sign-in is not configured on this SmartEd server.")
+        try:
+            claims = google_id_token.verify_oauth2_token(body.credential, GoogleRequest(), client_id)
+            if not claims.get("email_verified") or not claims.get("sub") or not claims.get("email"):
+                raise ValueError("Google account email is not verified.")
+            user = app.state.auth.find_or_create_google_user(
+                claims["email"], claims.get("name") or claims["email"],
+                claims["sub"], guest_id=guest_token,
+            )
+        except Exception as exc:
+            logger.warning("Google sign-in rejected: %s", type(exc).__name__)
+            raise HTTPException(401, "Google sign-in could not be verified.") from None
+        raw, account = app.state.auth.create_session(user["id"])
+        set_auth_cookie(response, raw)
+        response.delete_cookie(COOKIE, path="/")
+        return {"status": "ok", "profile": {"name": account["name"], "grade": account["grade"]},
+                "auth": {"authenticated": True, "email": account["email"], "provider": "google"}}
+
+    @app.post("/api/auth/logout")
+    def logout(response: Response, auth_token: Annotated[str | None, Cookie(alias=AUTH_COOKIE)] = None):
+        app.state.auth.logout(auth_token)
+        response.delete_cookie(AUTH_COOKIE, path="/")
+        return {"status": "ok"}
+
+    @app.post("/api/auth/logout-all")
+    def logout_all(response: Response, auth_token: Annotated[str | None, Cookie(alias=AUTH_COOKIE)] = None):
+        account = app.state.auth.authenticate(auth_token)
+        if not account:
+            raise HTTPException(401, "Sign in to manage account sessions.")
+        app.state.auth.logout_all(account["id"])
+        response.delete_cookie(AUTH_COOKIE, path="/")
+        return {"status": "ok"}
+
+    @app.post("/api/auth/forgot-password")
+    def forgot_password(body: EmailRequest):
+        token = app.state.auth.issue_reset(body.email)
+        if token:
+            url = auth_link("reset", token)
+            try:
+                send_auth_email(body.email, "Reset your SmartEd password",
+                                f"Use this one-time link (valid for one hour):\\n\\n{url}")
+            except HTTPException:
+                logger.warning("Password reset email delivery is not configured.")
+        return {"status": "ok", "message": "If an account exists, password reset instructions will be sent."}
+
+    @app.post("/api/auth/reset-password")
+    def reset_password(body: ResetPassword):
+        try:
+            success = app.state.auth.reset_password(body.token, body.password)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        if not success:
+            raise HTTPException(400, "This password reset link is invalid or expired.")
+        return {"status": "ok"}
 
     @app.put("/api/profile")
     def profile(body: Profile, student: Learner):
