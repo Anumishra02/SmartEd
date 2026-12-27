@@ -13,7 +13,7 @@ $env:PYTHONPATH = 'src'
 python -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
 ```
 
-Open [SmartEd](http://127.0.0.1:8765). See [the fresh-clone and Docker demo guide](docs/PUBLIC_DEMO.md), [platform and engineering assessment](docs/learning_platform.md), and [portfolio release plan](docs/PORTFOLIO_RELEASE_PLAN.md).
+Open [SmartEd](http://127.0.0.1:8765). See [the fresh-clone and Docker demo guide](docs/PUBLIC_DEMO.md), [account authentication setup](docs/AUTH_SETUP.md), [platform and engineering assessment](docs/learning_platform.md), and [portfolio release plan](docs/PORTFOLIO_RELEASE_PLAN.md).
 
 **Capability boundaries:** Original notes, curriculum practice, feedback, revision and progress work offline. Textbook page images and dense retrieval require separately provisioned, hash-verified local NCERT assets. Live text/image generation and AI quiz creation require a configured provider.
 
