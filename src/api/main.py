@@ -1,5 +1,6 @@
 """SmartEd local student application and JSON API."""
 from contextlib import asynccontextmanager
+from contextvars import ContextVar
 import logging
 import os
 from pathlib import Path
@@ -30,6 +31,18 @@ Subject = Literal["Physics", "Chemistry", "Mathematics"]
 Chapter = Annotated[str, StringConstraints(pattern=r"^(11|12)-(physics|chemistry|mathematics)-[0-9]{1,2}$")]
 Answer = Annotated[str, StringConstraints(max_length=3000)]
 logger = logging.getLogger(__name__)
+
+
+def hybrid_artifacts_available(root: Path = ROOT) -> bool:
+    """Return true only when all local artifacts required by HybridRetriever exist."""
+    required = (
+        root / "reports/pcm_chapter_page_map_v2.json",
+        root / "data/processed/retrieval_chunks_v1/chunks_400.jsonl",
+        root / "data/processed/retrieval_chunks_dense_v1/chunks_200.jsonl",
+        root / "data/processed/dense_index_v1/index_manifest.json",
+        root / "data/processed/pcm_pages_v1.jsonl",
+    )
+    return all(path.is_file() for path in required)
 
 
 class Profile(BaseModel):
@@ -73,14 +86,28 @@ class Retrieval:
         self.enabled = enabled
         self.hybrid = None
         self.lock = Lock()
+        self._trace = ContextVar("retrieval_trace", default=None)
+        self._initialization_failure = None
+
+    @property
+    def last_trace(self):
+        return self._trace.get() or {"mode": "not_run", "fallback_reason": None}
+
+    def _finish(self, rows, mode, fallback_reason=None):
+        self._trace.set({"mode": mode, "fallback_reason": fallback_reason, "returned_count": len(rows)})
+        logger.info("retrieval_completed", extra={
+            "retrieval_mode": mode, "fallback_reason": fallback_reason,
+            "returned_count": len(rows),
+        })
+        return rows
 
     def retrieve(self, query, *, subject=None, grade=None):
         if not terms(query):
-            return []
+            return self._finish([], "empty_query")
         if subject and grade:
             notes = self.curriculum.notes_for(query, grade, subject)
             if notes and notes[0]["page_count"] == 0:
-                return []
+                return self._finish([], "out_of_scope", "chapter_has_no_mapped_textbook_pages")
         if self.enabled and self.hybrid is None:
             with self.lock:
                 if self.enabled and self.hybrid is None:
@@ -88,14 +115,18 @@ class Retrieval:
                         self.hybrid = HybridRetriever()
                     except (OSError, ValueError, RuntimeError) as exc:
                         logger.warning("Hybrid retrieval unavailable, using BM25 (%s)", type(exc).__name__)
+                        self._initialization_failure = type(exc).__name__
                         self.enabled = False
         if self.hybrid:
             # Require some lexical evidence for out-of-scope queries before sending context to a provider.
             lexical = self.curriculum.retrieve(query, subject=subject, grade=grade)
             if not lexical:
-                return []
-            return self.hybrid.retrieve(query, subject=subject, grade=grade)
-        return self.curriculum.retrieve(query, subject=subject, grade=grade)
+                return self._finish([], "lexical_gate", "no_lexical_evidence")
+            rows = self.hybrid.retrieve(query, subject=subject, grade=grade)
+            return self._finish(rows, "hybrid")
+        rows = self.curriculum.retrieve(query, subject=subject, grade=grade)
+        mode = "bm25_fallback" if self._initialization_failure else "bm25"
+        return self._finish(rows, mode, self._initialization_failure)
 
 
 def public_evidence(payload):
@@ -115,7 +146,10 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         app.state.students = StudentStore(db_path)
         active_provider = provider if provider is not None else provider_from_environment()
         app.state.provider = active_provider
-        app.state.retrieval = Retrieval(app.state.catalog, use_hybrid and app.state.catalog.root == ROOT)
+        hybrid_enabled = bool(
+            use_hybrid and app.state.catalog.root == ROOT and hybrid_artifacts_available(ROOT)
+        )
+        app.state.retrieval = Retrieval(app.state.catalog, hybrid_enabled)
         app.state.tutor = RAGPipeline(retriever=app.state.retrieval, generator=active_provider)
         app.state.quiz = QuizEngine(retriever=app.state.retrieval, provider=active_provider)
         yield
@@ -154,12 +188,30 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
 
     def features():
         active = app.state.provider
-        return {"ai": active is not None, "vision": bool(getattr(active, "vision_enabled", False)),
-                "textbook_pages": len(app.state.catalog.text), "chapter_count": len(app.state.catalog.chapters)}
+        retrieval = app.state.retrieval
+        return {
+            "ai": active is not None,
+            "vision": bool(getattr(active, "vision_enabled", False)),
+            "textbook_pages": len(app.state.catalog.text),
+            "textbook_assets_available": bool(app.state.catalog.text),
+            "hybrid_retrieval_enabled": bool(retrieval.enabled or retrieval.hybrid),
+            "chapter_count": len(app.state.catalog.chapters),
+        }
 
     @app.get("/", include_in_schema=False)
     def index():
         return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
+
+    @app.get("/api/health")
+    def health():
+        capability = features()
+        return {
+            "status": "ok",
+            "mode": "ai" if capability["ai"] else "offline",
+            "chapters": capability["chapter_count"],
+            "textbook_assets": capability["textbook_assets_available"],
+            "hybrid_retrieval": capability["hybrid_retrieval_enabled"],
+        }
 
     @app.get("/api/session")
     def session(response: Response, token: Annotated[str | None, Cookie(alias=COOKIE)] = None):

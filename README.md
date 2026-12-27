@@ -1,14 +1,21 @@
-# Personalized SmartEd — Multimodal AI Learning Assistant
+# SmartEd — Multimodal AI Learning Platform
 
-Personalized SmartEd is a local learning platform for **NCERT Class 11–12 Physics, Chemistry, and Mathematics (PCM)**. It includes a study library, original chapter knowledge checks, textbook evidence, revision, and a student progress dashboard.
+SmartEd is a working Class 11–12 Physics, Chemistry and Mathematics learning application and an applied-AI engineering research project. The public checkout runs in **offline demo mode** without NCERT source files, local embeddings or an API key. It includes 74 authored chapter notes and knowledge checks, quiz sessions, feedback, progress tracking and revision.
 
-The project combines hybrid retrieval, evidence-grounded tutoring, and persistent assessment sessions. Start the app from the repository root with the existing virtual environment.
+**Quick start (Windows PowerShell):**
 
 ```powershell
-& .\venv\Scripts\python.exe -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements-app.txt
+$env:PYTHONPATH = 'src'
+python -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
 ```
 
-Open [SmartEd](http://127.0.0.1:8765). The chapter notes, question bank, and progress tracking work offline. The approved local NCERT assets power source-page reading and evidence search where available. Live generated answers and photo tutoring require a configured provider. [Platform guide and engineering assessment](docs/learning_platform.md)
+Open [SmartEd](http://127.0.0.1:8765). See [the fresh-clone and Docker demo guide](docs/PUBLIC_DEMO.md), [platform and engineering assessment](docs/learning_platform.md), and [portfolio release plan](docs/PORTFOLIO_RELEASE_PLAN.md).
+
+**Capability boundaries:** Original notes, curriculum practice, feedback, revision and progress work offline. Textbook page images and dense retrieval require separately provisioned, hash-verified local NCERT assets. Live text/image generation and AI quiz creation require a configured provider.
 
 ## Contents
 
@@ -19,7 +26,8 @@ Open [SmartEd](http://127.0.0.1:8765). The chapter notes, question bank, and pro
 - [Development retrieval results](#development-retrieval-results)
 - [Quiz engine](#quiz-engine)
 - [Repository structure](#repository-structure)
-- [Setup](#setup)
+- [Setup](#setup)\n- [Public offline demo](docs/PUBLIC_DEMO.md)
+- [RAG answer-quality evaluation](docs/RAG_EVALUATION.md)
 - [Provider configuration](#provider-configuration)
 - [Local data and index requirements](#local-data-and-index-requirements)
 - [Testing and evaluation status](#testing-and-evaluation-status)
@@ -188,27 +196,20 @@ SmartEd/
 
 ## Setup
 
-The commands below use Windows PowerShell. Run them from the repository root.
-
-### 1. Create and activate a virtual environment
+Use the lightweight application profile for the offline student product:
 
 ```powershell
-py -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-### 2. Install dependencies
-
-```powershell
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements-app.txt
+$env:PYTHONPATH = 'src'
+python -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
 ```
 
-The dependency versions are pinned to the versions used in the development environment. PyTorch and Sentence Transformers are large dependencies; installation time and disk usage can be significant.
+The larger `requirements.txt` profile includes PyTorch and Sentence Transformers for local dense-retrieval experiments. OCR tooling has a separate `requirements-mineru.lock.txt` environment. These research stacks are not required for the public offline demo. `requirements-ci.txt` is the lightweight test profile used by GitHub Actions.
 
-### 3. Configure optional generation
-
-Set the provider variables in the server process or use a local secrets manager. The platform guide describes the optional text and vision settings and the data sent for provider requests. [Provider and server setup](docs/learning_platform.md#run-and-use)
+For Docker, see [Public offline demo](docs/PUBLIC_DEMO.md). To enable live text or image generation, configure the provider variables below. [Provider and server setup](docs/learning_platform.md#run-and-use).
 
 ## Provider configuration
 

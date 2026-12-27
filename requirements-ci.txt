@@ -1,0 +1,11 @@
+# Lightweight dependencies for public-safe application and evaluation CI.
+# Heavy OCR and local embedding-model stacks are intentionally excluded.
+fastapi==0.162.5
+httpx==0.28.1
+numpy==2.5.4
+openai==2.54.0
+Pillow==12.3.0
+PyMuPDF==2.1
+pytest==9.2.0
+python-multipart==0.0.33
+rank-bm25==0.2.2
