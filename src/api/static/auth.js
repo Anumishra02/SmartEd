@@ -27,6 +27,18 @@ async function api(path, body) {
   if (!response.ok) throw new Error(data.detail || 'SmartEd could not complete this request.');
   return data;
 }
+document.addEventListener('click', event => {
+  const toggle = event.target.closest('[data-toggle-password]');
+  if (!toggle) return;
+  const input = form.querySelector('[name="' + toggle.dataset.togglePassword + '"]');
+  if (!input) return;
+  const reveal = input.type === 'password';
+  input.type = reveal ? 'text' : 'password';
+  toggle.textContent = reveal ? 'Hide' : 'Show';
+  toggle.setAttribute('aria-label', (reveal ? 'Hide ' : 'Show ') + (toggle.dataset.togglePassword === 'confirm' ? 'confirmation password' : 'password'));
+  toggle.setAttribute('aria-pressed', String(reveal));
+});
+
 function configure() {
   const settings = {
     login:['WELCOME BACK','Sign in to SmartEd','Continue where your learning left off.','Sign in'],
@@ -41,7 +53,7 @@ function configure() {
   nameWrap.hidden=mode!=='register'; nameWrap.querySelector('input').required=mode==='register';
   emailWrap.hidden=['verify','reset'].includes(mode); emailWrap.querySelector('input').required=!emailWrap.hidden;
   gradeWrap.hidden=mode!=='register';
-  passwordWrap.hidden=!['login','register','reset'].includes(mode);
+  passwordWrap.hidden=!['login','register','reset'].includes(mode); passwordWrap.querySelector('input').required=['login','register','reset'].includes(mode);
   confirmWrap.hidden=mode!=='register'; confirmWrap.querySelector('input').required=mode==='register';
   forgot.hidden=mode!=='login'; googleArea.hidden=!['login','register'].includes(mode);
   switchText.hidden=!['login','register'].includes(mode);
@@ -92,11 +104,23 @@ form.addEventListener('submit',async event=>{
         email:data.get('email'),name:data.get('name'),grade:Number(data.get('grade')),password:data.get('password')
       });
       notice.textContent=result.message;
+      if (result.verification_url) {
+        const link = document.createElement('a');
+        link.href = result.verification_url;
+        link.textContent = 'Verify email on this development server';
+        link.rel = 'noopener';
+        notice.append(document.createElement('br'), link);
+      }
       form.hidden=true; googleArea.hidden=true; switchText.hidden=false;
       switchText.innerHTML='<a href="/auth?mode=login">Return to sign in</a>';
     } else if(mode==='login') {
       await api('/auth/login',{email:data.get('email'),password:data.get('password')});
-      location.href='/';
+      const sessionResponse = await fetch('/api/session', {credentials:'same-origin'});
+      if (!sessionResponse.ok) throw new Error('Sign-in succeeded but the student session could not be loaded. Please refresh and try again.');
+      const session = await sessionResponse.json();
+      if (!session.auth?.authenticated) throw new Error('Your account session was not established. Please try signing in again.');
+      submit.textContent='Opening your learning space…';
+      location.replace('/');
     } else if(mode==='verify') {
       await api('/auth/verify',{token:data.get('token')});
       notice.textContent='Email verified. You can now sign in.';
