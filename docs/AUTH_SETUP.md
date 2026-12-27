@@ -32,7 +32,7 @@ Email registration and verification require working SMTP. Without it, account cr
 
 ## Local development
 
-Use a dedicated local SMTP capture service or a test SMTP account. Set `SMARTED_PUBLIC_URL=http://127.0.0.1:8765`. Do not use real student data in local auth tests.
+For local-only development without SMTP, set `SMARTED_DEV_AUTH_LINKS=1` and `SMARTED_ENV=development`, then use `SMARTED_PUBLIC_URL=http://127.0.0.1:8765`. Registration will display a one-time verification link in the local browser instead of sending email. This option must never be enabled in production. Without SMTP or this explicit local-only flag, registration is rolled back and returns a clear configuration error. Do not use real student data in local auth tests.
 
 ## Security and deployment status
 
