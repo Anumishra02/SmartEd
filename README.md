@@ -27,6 +27,7 @@ Open [SmartEd](http://127.0.0.1:8765). See [the fresh-clone and Docker demo guid
 - [Quiz engine](#quiz-engine)
 - [Repository structure](#repository-structure)
 - [Setup](#setup)\n- [Public offline demo](docs/PUBLIC_DEMO.md)
+- [RAG answer-quality evaluation](docs/RAG_EVALUATION.md)
 - [Provider configuration](#provider-configuration)
 - [Local data and index requirements](#local-data-and-index-requirements)
 - [Testing and evaluation status](#testing-and-evaluation-status)
