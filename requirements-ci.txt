@@ -9,3 +9,6 @@ PyMuPDF==2.1
 pytest==9.2.0
 python-multipart==0.0.33
 rank-bm25==0.2.2
+
+argon2-cffi==25.1.0
+google-auth==2.48.0
