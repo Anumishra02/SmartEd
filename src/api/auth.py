@@ -102,6 +102,20 @@ class AuthStore:
                        (digest(raw_token), user_id, expiry(hours=TOKEN_HOURS)))
         return {"user_id": user_id, "email": email, "verification_token": raw_token}
 
+
+    def cancel_pending_registration(self, user_id: str, guest_id: str | None = None):
+        """Remove an unverified account if email delivery failed; retain guest learning data."""
+        with self.connection() as db:
+            user = db.execute("SELECT email_verified FROM users WHERE id=?", (user_id,)).fetchone()
+            if not user or user["email_verified"]:
+                return
+            db.execute("DELETE FROM email_verification_tokens WHERE user_id=?", (user_id,))
+            db.execute("DELETE FROM auth_sessions WHERE user_id=?", (user_id,))
+            if guest_id:
+                db.execute("UPDATE learners SET user_id=NULL WHERE id=? AND user_id=?", (guest_id, user_id))
+            db.execute("DELETE FROM learners WHERE user_id=?", (user_id,))
+            db.execute("DELETE FROM users WHERE id=?", (user_id,))
+
     def verify_email(self, token: str) -> bool:
         with self.connection() as db:
             row = db.execute(
