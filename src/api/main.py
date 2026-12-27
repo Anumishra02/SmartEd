@@ -200,7 +200,7 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         response.headers["Referrer-Policy"] = "same-origin"
         if request.url.path.startswith("/api/"):
             response.headers["Cache-Control"] = "no-store"
-        if request.url.path == "/":
+        if request.url.path in {"/", "/auth", "/auth/verify", "/auth/reset"}:
             response.headers["Content-Security-Policy"] = (
                 "default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; "
                 "script-src 'self' https://accounts.google.com/gsi/client; "
@@ -249,6 +249,12 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
     def index():
         return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
 
+    @app.get("/auth", include_in_schema=False)
+    @app.get("/auth/verify", include_in_schema=False)
+    @app.get("/auth/reset", include_in_schema=False)
+    def auth_page():
+        return FileResponse(STATIC / "auth.html", headers={"Cache-Control": "no-cache"})
+
     @app.get("/api/health")
     def health():
         capability = features()
@@ -285,7 +291,7 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
 
     def auth_link(path: str, token: str):
         base = os.environ.get("SMARTED_PUBLIC_URL", "http://127.0.0.1:8765").rstrip("/")
-        return f"{base}/#{path}/{token}"
+        return f"{base}/auth/{path}?token={token}"
 
     @app.get("/api/session")
     def session(response: Response, token: Annotated[str | None, Cookie(alias=COOKIE)] = None,
