@@ -33,6 +33,18 @@ Answer = Annotated[str, StringConstraints(max_length=3000)]
 logger = logging.getLogger(__name__)
 
 
+def hybrid_artifacts_available(root: Path = ROOT) -> bool:
+    """Return true only when all local artifacts required by HybridRetriever exist."""
+    required = (
+        root / "reports/pcm_chapter_page_map_v2.json",
+        root / "data/processed/retrieval_chunks_v1/chunks_400.jsonl",
+        root / "data/processed/retrieval_chunks_dense_v1/chunks_200.jsonl",
+        root / "data/processed/dense_index_v1/index_manifest.json",
+        root / "data/processed/pcm_pages_v1.jsonl",
+    )
+    return all(path.is_file() for path in required)
+
+
 class Profile(BaseModel):
     name: str = Field(max_length=60)
     grade: Grade
@@ -134,7 +146,10 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         app.state.students = StudentStore(db_path)
         active_provider = provider if provider is not None else provider_from_environment()
         app.state.provider = active_provider
-        app.state.retrieval = Retrieval(app.state.catalog, use_hybrid and app.state.catalog.root == ROOT)
+        hybrid_enabled = bool(
+            use_hybrid and app.state.catalog.root == ROOT and hybrid_artifacts_available(ROOT)
+        )
+        app.state.retrieval = Retrieval(app.state.catalog, hybrid_enabled)
         app.state.tutor = RAGPipeline(retriever=app.state.retrieval, generator=active_provider)
         app.state.quiz = QuizEngine(retriever=app.state.retrieval, provider=active_provider)
         yield
@@ -173,12 +188,30 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
 
     def features():
         active = app.state.provider
-        return {"ai": active is not None, "vision": bool(getattr(active, "vision_enabled", False)),
-                "textbook_pages": len(app.state.catalog.text), "chapter_count": len(app.state.catalog.chapters)}
+        retrieval = app.state.retrieval
+        return {
+            "ai": active is not None,
+            "vision": bool(getattr(active, "vision_enabled", False)),
+            "textbook_pages": len(app.state.catalog.text),
+            "textbook_assets_available": bool(app.state.catalog.text),
+            "hybrid_retrieval_enabled": bool(retrieval.enabled or retrieval.hybrid),
+            "chapter_count": len(app.state.catalog.chapters),
+        }
 
     @app.get("/", include_in_schema=False)
     def index():
         return FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-cache"})
+
+    @app.get("/api/health")
+    def health():
+        capability = features()
+        return {
+            "status": "ok",
+            "mode": "ai" if capability["ai"] else "offline",
+            "chapters": capability["chapter_count"],
+            "textbook_assets": capability["textbook_assets_available"],
+            "hybrid_retrieval": capability["hybrid_retrieval_enabled"],
+        }
 
     @app.get("/api/session")
     def session(response: Response, token: Annotated[str | None, Cookie(alias=COOKIE)] = None):
