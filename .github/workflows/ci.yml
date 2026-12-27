@@ -50,6 +50,7 @@ jobs:
           OPENAI_API_KEY: ""
         run: >
           python -m pytest -q
+          tests/test_auth_store.py
           tests/test_public_demo.py
           tests/test_retrieval_evaluation.py
           tests/test_rag_evaluation.py
