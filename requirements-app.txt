@@ -8,3 +8,6 @@ Pillow==12.3.0
 PyMuPDF==2.1
 numpy==2.5.4
 rank-bm25==0.2.2
+
+argon2-cffi==25.1.0
+google-auth==2.48.0
