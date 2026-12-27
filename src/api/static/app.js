@@ -258,7 +258,7 @@ function search() {
 function updateProfileUI() {
   document.querySelector('#grade').value = state.grade;
   document.querySelector('#profile-button').textContent = ([...state.profile.name.trim()][0] || 'S').toUpperCase();
-  document.querySelector('#mode-label').textContent = state.features.ai ? 'AI tutor connected' : 'Local study mode';
+  document.querySelector('#mode-label').textContent = state.features.ai ? 'AI tutor connected' : (state.features.textbook_assets_available ? 'Local study mode' : 'Offline demo mode');
 }
 
 async function setGrade(grade, name = state.profile.name) {
