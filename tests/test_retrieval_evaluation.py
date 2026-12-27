@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from evaluation.adapters import ApplicationRetrievalAdapter, SavedRankingAdapter
 from evaluation.contracts import validate_dataset
 from evaluation.metrics import aggregate_metrics, deduplicate_ranking, evaluate_ranking
+from evaluation.legacy import convert_silver
 
 
 P1 = "1" * 64
@@ -133,3 +134,53 @@ def test_application_adapter_rejects_malformed_results():
             return [{"text": "missing page ID"}]
     with pytest.raises(ValueError, match="without page_id"):
         ApplicationRetrievalAdapter(FakeService()).rank(query())
+
+
+def test_legacy_import_preserves_binary_silver_labels_and_excludes_uncertain_rows():
+    chapter_map = {"chapters": [{"class": 11, "subject": "Physics", "chapter_number": 2,
+                                 "mapped_physical_pages": [{"page_id": P1}]}]}
+    relevant = {"query_id": "PCM11-PHY-001", "query": "Why does the fixture move?", "decision": "relevant",
+                "review_method": "inherited_ai_proposal", "review_status": "silver_not_human_verified",
+                "relevant_page_ids": [P1]}
+    uncertain = {**relevant, "query_id": "PCM11-PHY-002", "decision": "uncertain"}
+    rows, excluded = convert_silver([relevant, uncertain], chapter_map, P2)
+    assert excluded == ["PCM11-PHY-002"]
+    assert rows[0]["chapter_group"] == "11-physics-2"
+    assert rows[0]["corpus_snapshot"] == "sha256:" + P2
+    assert rows[0]["adjudication_state"] == "silver"
+    assert rows[0]["judgments"] == [{"page_id": P1, "label": "direct", "reviewers": []}]
+    with pytest.raises(ValueError, match="out-of-scope"):
+        convert_silver([{**relevant, "query_id": "PCM12-PHY-001"}], chapter_map, P2)
+    with pytest.raises(ValueError, match="development silver provenance"):
+        convert_silver([{**relevant, "split": "test"}], chapter_map, P2)
+
+
+def test_reciprocal_rank_is_reported_only_at_requested_cutoffs():
+    metrics = evaluate_ranking([P2, P1], [judgment(P1)], (1, 5))["metrics"]
+    assert metrics["mrr_at_1"] == 0
+    assert metrics["mrr_at_5"] == 0.5
+    assert "mrr_at_10" not in metrics
+
+
+def test_application_trace_retains_initialization_failure_across_queries(monkeypatch):
+    from api import main
+
+    class Catalog:
+        def notes_for(self, query, grade, subject):
+            return []
+
+        def retrieve(self, query, *, subject, grade):
+            return [{"page_id": P1}]
+
+    def missing_index():
+        raise FileNotFoundError("fixture index is unavailable")
+
+    monkeypatch.setattr(main, "HybridRetriever", missing_index)
+    adapter = ApplicationRetrievalAdapter(main.Retrieval(Catalog(), True))
+    for _ in range(2):
+        assert adapter.rank(query()) == [P1]
+        assert adapter.last_trace["mode"] == "bm25_fallback"
+        assert adapter.last_trace["fallback_reason"] == "FileNotFoundError"
+    configured = ApplicationRetrievalAdapter(main.Retrieval(Catalog(), False))
+    assert configured.rank(query()) == [P1]
+    assert configured.last_trace["mode"] == "bm25"

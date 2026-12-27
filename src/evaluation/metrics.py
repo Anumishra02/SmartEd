@@ -77,12 +77,10 @@ def evaluate_ranking(ranked_ids: Iterable[str], judgments: list[dict[str, Any]],
             sum(pid in relevant for pid in prefix) / len(relevant) if relevant else None
         )
         result["metrics"][f"ndcg_at_{k}"] = dcg / idcg if idcg else None
+        first = next((rank for rank in retrieved_relevant_ranks if rank <= k), None)
+        result["metrics"][f"mrr_at_{k}"] = 1.0 / first if first else 0.0 if relevant else None
     result["metrics"]["mrr"] = 1.0 / retrieved_relevant_ranks[0] if retrieved_relevant_ranks else (
         0.0 if relevant else None
-    )
-    result["metrics"]["mrr_at_10"] = (
-        1.0 / next((rank for rank in retrieved_relevant_ranks if rank <= 10), 10**9)
-        if any(rank <= 10 for rank in retrieved_relevant_ranks) else 0.0 if relevant else None
     )
     return result
 

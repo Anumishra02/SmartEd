@@ -1,5 +1,6 @@
 """SmartEd local student application and JSON API."""
 from contextlib import asynccontextmanager
+from contextvars import ContextVar
 import logging
 import os
 from pathlib import Path
@@ -73,11 +74,15 @@ class Retrieval:
         self.enabled = enabled
         self.hybrid = None
         self.lock = Lock()
-        self.last_trace = {"mode": "not_run", "fallback_reason": None}
+        self._trace = ContextVar("retrieval_trace", default=None)
+        self._initialization_failure = None
+
+    @property
+    def last_trace(self):
+        return self._trace.get() or {"mode": "not_run", "fallback_reason": None}
 
     def _finish(self, rows, mode, fallback_reason=None):
-        self.last_trace = {"mode": mode, "fallback_reason": fallback_reason,
-                           "returned_count": len(rows)}
+        self._trace.set({"mode": mode, "fallback_reason": fallback_reason, "returned_count": len(rows)})
         logger.info("retrieval_completed", extra={
             "retrieval_mode": mode, "fallback_reason": fallback_reason,
             "returned_count": len(rows),
@@ -91,7 +96,6 @@ class Retrieval:
             notes = self.curriculum.notes_for(query, grade, subject)
             if notes and notes[0]["page_count"] == 0:
                 return self._finish([], "out_of_scope", "chapter_has_no_mapped_textbook_pages")
-        initialization_failure = None
         if self.enabled and self.hybrid is None:
             with self.lock:
                 if self.enabled and self.hybrid is None:
@@ -99,7 +103,7 @@ class Retrieval:
                         self.hybrid = HybridRetriever()
                     except (OSError, ValueError, RuntimeError) as exc:
                         logger.warning("Hybrid retrieval unavailable, using BM25 (%s)", type(exc).__name__)
-                        initialization_failure = type(exc).__name__
+                        self._initialization_failure = type(exc).__name__
                         self.enabled = False
         if self.hybrid:
             # Require some lexical evidence for out-of-scope queries before sending context to a provider.
@@ -109,8 +113,8 @@ class Retrieval:
             rows = self.hybrid.retrieve(query, subject=subject, grade=grade)
             return self._finish(rows, "hybrid")
         rows = self.curriculum.retrieve(query, subject=subject, grade=grade)
-        reason = initialization_failure or ("hybrid_disabled_by_configuration" if not self.enabled else None)
-        return self._finish(rows, "bm25_fallback" if reason else "bm25", reason)
+        mode = "bm25_fallback" if self._initialization_failure else "bm25"
+        return self._finish(rows, mode, self._initialization_failure)
 
 
 def public_evidence(payload):

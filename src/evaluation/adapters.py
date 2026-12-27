@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from typing import Any
+from time import perf_counter
 
 
 class SavedRankingAdapter:
@@ -70,7 +71,9 @@ def evaluate_dataset(queries: list[dict[str, Any]], adapter: Any,
         )
     output = []
     for query in queries:
+        start = perf_counter()
         ranked = adapter.rank(query)
+        latency_ms = (perf_counter() - start) * 1000
         result = evaluate_ranking(ranked, query["judgments"], cutoffs=cutoffs)
         output.append({
             "query_id": query["query_id"],
@@ -84,5 +87,6 @@ def evaluate_dataset(queries: list[dict[str, Any]], adapter: Any,
             "answerability": query["answerability"],
             **result,
             "retrieval_trace": dict(getattr(adapter, "last_trace", {})),
+            "adapter_latency_ms": latency_ms,
         })
     return output

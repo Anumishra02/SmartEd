@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -33,6 +34,22 @@ def run_saved_replay(dataset_path: Path, report_path: Path, configuration: str,
     selected = [row for row in queries if row["split"] == "development"
                 and row["answerability"] == "answerable"]
     results = evaluate_dataset(selected, adapter, cutoffs)
+    recorded = {row["query_id"]: row for row in report["configurations"][configuration]["per_query_results"]
+                if row["status"] == "evaluated"}
+    selected_by_id = {row["query_id"]: row for row in selected}
+    if set(recorded) != set(selected_by_id):
+        raise ValueError("Selected queries do not match the evaluated historical report rows")
+    compared = set()
+    for result in results:
+        qid = result["query_id"]
+        row = recorded[qid]
+        query = selected_by_id[qid]
+        if {j["page_id"] for j in query["judgments"] if j["label"] in {"direct", "partial"}} != set(row["relevant_page_ids"]):
+            raise ValueError(f"Relevant page judgments differ from the saved report for {qid}")
+        for metric in result["metrics"].keys() & row["metrics"].keys():
+            if not math.isclose(result["metrics"][metric], row["metrics"][metric], abs_tol=1e-12):
+                raise ValueError(f"{metric} differs from the saved report for {qid}")
+            compared.add(metric)
     summary = aggregate_metrics(results)
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     output = output_dir / f"saved-replay-{configuration}-{stamp}.json"
@@ -44,6 +61,7 @@ def run_saved_replay(dataset_path: Path, report_path: Path, configuration: str,
         "dataset_sha256": sha256_file(dataset_path),
         "source_report_sha256": sha256_file(report_path),
         "cutoffs": list(cutoffs),
+        "verified_historical_metrics": sorted(compared),
         "summary": summary,
         "per_query": results,
     }
