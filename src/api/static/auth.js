@@ -80,8 +80,13 @@ async function setupGoogle() {
         google.accounts.id.initialize({
           client_id:config.google_client_id,
           callback:async response=>{
-            try { await api('/auth/google',{credential:response.credential}); location.href='/'; }
-            catch(e) { error.textContent=e.message; }
+            try {
+              await api('/auth/google',{credential:response.credential});
+              const sessionResponse = await fetch('/api/session', {credentials:'same-origin'});
+              const session = await sessionResponse.json();
+              if (!sessionResponse.ok || !session.auth?.authenticated) throw new Error('Google sign-in succeeded but the student session could not be loaded.');
+              location.replace('/');
+            } catch(e) { error.textContent=e.message; }
           }
         });
         google.accounts.id.renderButton(document.querySelector('#google-button'),
