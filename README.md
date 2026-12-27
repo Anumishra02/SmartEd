@@ -274,6 +274,7 @@ The repository's GitHub Actions workflow also builds and smoke-tests the offline
 
 See:
 - [Public offline demo guide](docs/PUBLIC_DEMO.md)
+- [Free deployment plan and prerequisites](docs/FREE_DEPLOYMENT.md)
 - [Retrieval Evaluation Lab](docs/retrieval_evaluation_lab.md)
 - [RAG answer-quality evaluation](docs/RAG_EVALUATION.md)
 - [Scientific formula diagnosis](docs/research/scientific_formula_diagnosis.md)
