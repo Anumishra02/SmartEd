@@ -186,7 +186,7 @@ class AuthStore:
             db.execute("DELETE FROM auth_sessions WHERE user_id=?", (row["user_id"],))
             return True
 
-    def find_or_create_google_user(self, email: str, name: str, google_sub: str, grade: int = 11):
+    def find_or_create_google_user(self, email: str, name: str, google_sub: str, grade: int = 11, guest_id: str | None = None):
         email = email.strip().lower()
         with self.connection() as db:
             row = db.execute("SELECT * FROM users WHERE google_sub=?", (google_sub,)).fetchone()
@@ -201,7 +201,12 @@ class AuthStore:
                     now = datetime.now(timezone.utc).isoformat()
                     db.execute("INSERT INTO users(id,email,name,grade,google_sub,email_verified,created_at) VALUES(?,?,?,?,?,1,?)",
                                (user_id, email, name[:60], grade, google_sub, now))
-                    db.execute("INSERT INTO learners(id,name,grade,user_id) VALUES(?,?,?,?)",
-                               (secrets.token_urlsafe(32), name[:60], grade, user_id))
+                    if guest_id:
+                        guest = db.execute("SELECT user_id FROM learners WHERE id=?", (guest_id,)).fetchone()
+                        if guest and guest["user_id"] is None:
+                            db.execute("UPDATE learners SET user_id=? WHERE id=?", (user_id, guest_id))
+                    if not db.execute("SELECT 1 FROM learners WHERE user_id=?", (user_id,)).fetchone():
+                        db.execute("INSERT INTO learners(id,name,grade,user_id) VALUES(?,?,?,?)",
+                                   (secrets.token_urlsafe(32), name[:60], grade, user_id))
                     row = db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
             return dict(row)
