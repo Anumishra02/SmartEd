@@ -53,7 +53,7 @@ def hybrid_artifacts_available(root: Path = ROOT) -> bool:
 
 
 class Register(BaseModel):
-    email: str = Field(min_length=5, max_length=254, pattern=r"^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")
+    email: str = Field(min_length=5, max_length=254, pattern=r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
     name: str = Field(min_length=1, max_length=60)
     grade: Grade
     password: str = Field(min_length=12, max_length=128)
