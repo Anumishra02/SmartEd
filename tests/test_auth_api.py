@@ -75,3 +75,42 @@ def test_register_verify_login_logout_preserves_guest_progress(tmp_path, monkeyp
 
         assert client.post("/api/auth/logout").status_code == 200
         assert client.get("/api/dashboard?grade=12").status_code == 401
+
+
+def test_local_registration_returns_verification_link_without_smtp(tmp_path, monkeypatch):
+    monkeypatch.delenv("SMARTED_SMTP_HOST", raising=False)
+    monkeypatch.setenv("SMARTED_DEV_AUTH_LINKS", "1")
+    monkeypatch.setenv("SMARTED_ENV", "development")
+    monkeypatch.setenv("SMARTED_PUBLIC_URL", "http://testserver")
+    app = create_app(tmp_path / "local-auth.sqlite3", curriculum=Curriculum(tmp_path), use_hybrid=False, provider=None)
+    with TestClient(app) as client:
+        response = client.post("/api/auth/register", json={
+            "email": "local@example.com",
+            "name": "Local Student",
+            "grade": 11,
+            "password": "a very strong password",
+        })
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload["status"] == "verification_required"
+        assert payload["verification_url"].startswith("http://testserver/auth/verify?token=")
+        token = parse_qs(urlparse(payload["verification_url"]).query)["token"][0]
+        assert client.post("/api/auth/verify", json={"token": token}).status_code == 200
+
+
+def test_registration_without_smtp_or_dev_links_rolls_back_pending_account(tmp_path, monkeypatch):
+    monkeypatch.delenv("SMARTED_SMTP_HOST", raising=False)
+    monkeypatch.delenv("SMARTED_DEV_AUTH_LINKS", raising=False)
+    app = create_app(tmp_path / "rollback-auth.sqlite3", curriculum=Curriculum(tmp_path), use_hybrid=False, provider=None)
+    with TestClient(app) as client:
+        payload = {
+            "email": "retry@example.com",
+            "name": "Retry Student",
+            "grade": 11,
+            "password": "a very strong password",
+        }
+        response = client.post("/api/auth/register", json=payload)
+        assert response.status_code == 503
+        retry = client.post("/api/auth/register", json=payload)
+        assert retry.status_code == 503
+        assert "Email delivery is not configured" in retry.json()["detail"]
