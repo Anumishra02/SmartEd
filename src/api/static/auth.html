@@ -33,8 +33,8 @@
           <label id="name-wrap" class="field" hidden>Full name<input name="name" autocomplete="name" maxlength="60"></label>
           <label class="field">Email address<input name="email" type="email" autocomplete="email" required></label>
           <label id="grade-wrap" class="field" hidden>Class<select name="grade"><option value="11">Class 11</option><option value="12">Class 12</option></select></label>
-          <label id="password-wrap" class="field">Password<input name="password" type="password" autocomplete="current-password" minlength="12" required></label>
-          <label id="confirm-wrap" class="field" hidden>Confirm password<input name="confirm" type="password" autocomplete="new-password"></label>
+          <label id="password-wrap" class="field">Password<span class="password-control"><input name="password" type="password" autocomplete="current-password" minlength="12" required><button class="password-toggle" type="button" data-toggle-password="password" aria-label="Show password" aria-pressed="false">Show</button></span></label>
+          <label id="confirm-wrap" class="field" hidden>Confirm password<span class="password-control"><input name="confirm" type="password" autocomplete="new-password"><button class="password-toggle" type="button" data-toggle-password="confirm" aria-label="Show confirmation password" aria-pressed="false">Show</button></span></label>
           <a id="forgot-link" class="forgot" href="/auth?mode=forgot">Forgot password?</a>
           <p id="error" class="error" role="alert"></p>
           <button id="submit" class="primary" type="submit">Sign in</button>
