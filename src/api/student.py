@@ -53,7 +53,7 @@ class StudentStore:
 
     def identify(self, token):
         with self.connection() as db:
-            if token and len(token) == 43 and db.execute("SELECT 1 FROM learners WHERE id=?", (token,)).fetchone():
+            if token and len(token) == 43 and db.execute("SELECT 1 FROM learners WHERE id=? AND user_id IS NULL", (token,)).fetchone():
                 return token, False
             token = secrets.token_urlsafe(32)
             db.execute("INSERT INTO learners (id) VALUES (?)", (token,))
