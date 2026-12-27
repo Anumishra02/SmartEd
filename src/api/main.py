@@ -4,6 +4,7 @@ from contextvars import ContextVar
 import logging
 import os
 import smtplib
+import time
 from email.message import EmailMessage
 from pathlib import Path
 from threading import Lock
@@ -209,6 +210,18 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
             )
         return response
 
+    rate_events: dict[tuple[str, str], list[float]] = {}
+
+    def enforce_rate_limit(request: Request, action: str, limit: int = 8, window: int = 900):
+        client = request.client.host if request.client else "unknown"
+        key = (action, client)
+        now = time.monotonic()
+        recent = [stamp for stamp in rate_events.get(key, []) if now - stamp < window]
+        if len(recent) >= limit:
+            raise HTTPException(429, "Too many attempts. Please wait and try again.")
+        recent.append(now)
+        rate_events[key] = recent
+
     def owner(
         request: Request,
         token: Annotated[str | None, Cookie(alias=COOKIE)] = None,
@@ -313,7 +326,8 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         return {"google_client_id": os.environ.get("GOOGLE_CLIENT_ID", "")}
 
     @app.post("/api/auth/register")
-    def register(body: Register, guest_token: Annotated[str | None, Cookie(alias=COOKIE)] = None):
+    def register(body: Register, request: Request, guest_token: Annotated[str | None, Cookie(alias=COOKIE)] = None):
+        enforce_rate_limit(request, 'register', limit=5)
         try:
             result = app.state.auth.register(body.email, body.name, body.grade, body.password, guest_token)
             url = auth_link("verify", result["verification_token"])
@@ -330,7 +344,8 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         return {"status": "verified"}
 
     @app.post("/api/auth/login")
-    def login(body: Login, response: Response):
+    def login(body: Login, response: Response, request: Request):
+        enforce_rate_limit(request, 'login')
         user = app.state.auth.user_by_email(body.email)
         if not app.state.auth.verify_password(user, body.password):
             raise HTTPException(401, "Email or password is incorrect.")
@@ -343,8 +358,9 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
                 "auth": {"authenticated": True, "email": account["email"], "provider": "password"}}
 
     @app.post("/api/auth/google")
-    def google_login(body: GoogleLogin, response: Response,
+    def google_login(body: GoogleLogin, response: Response, request: Request,
                      guest_token: Annotated[str | None, Cookie(alias=COOKIE)] = None):
+        enforce_rate_limit(request, 'google-login')
         client_id = os.environ.get("GOOGLE_CLIENT_ID")
         if not client_id:
             raise HTTPException(503, "Google sign-in is not configured on this SmartEd server.")
@@ -381,7 +397,8 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         return {"status": "ok"}
 
     @app.post("/api/auth/forgot-password")
-    def forgot_password(body: EmailRequest):
+    def forgot_password(body: EmailRequest, request: Request):
+        enforce_rate_limit(request, 'forgot-password', limit=5)
         token = app.state.auth.issue_reset(body.email)
         if token:
             url = auth_link("reset", token)
