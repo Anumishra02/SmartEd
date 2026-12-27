@@ -344,8 +344,10 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         enforce_rate_limit(request, 'register', limit=5)
         try:
             result = app.state.auth.register(body.email, body.name, body.grade, body.password, guest_token)
-        except ValueError as exc:
-            raise HTTPException(400, str(exc)) from exc
+        except ValueError:
+            result = app.state.auth.issue_verification(body.email)
+            if not result:
+                raise HTTPException(400, "Unable to create account with these details.")
 
         url = auth_link("verify", result["verification_token"])
         if not os.environ.get("SMARTED_SMTP_HOST"):
