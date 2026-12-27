@@ -195,6 +195,20 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
     app.mount("/assets", StaticFiles(directory=STATIC), name="assets")
 
     @app.middleware("http")
+    async def same_origin_mutations(request, call_next):
+        if request.method in {"POST", "PUT", "PATCH", "DELETE"} and request.url.path.startswith("/api/"):
+            origin = request.headers.get("origin")
+            host = request.headers.get("host")
+            fetch_site = request.headers.get("sec-fetch-site")
+            if origin and host:
+                from urllib.parse import urlsplit
+                if urlsplit(origin).netloc.lower() != host.lower():
+                    raise HTTPException(403, "Cross-origin request rejected.")
+            if fetch_site == "cross-site":
+                raise HTTPException(403, "Cross-origin request rejected.")
+        return await call_next(request)
+
+    @app.middleware("http")
     async def headers(request, call_next):
         response = await call_next(request)
         response.headers["X-Content-Type-Options"] = "nosniff"
