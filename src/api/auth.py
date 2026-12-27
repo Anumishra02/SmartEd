@@ -116,6 +116,24 @@ class AuthStore:
             db.execute("DELETE FROM learners WHERE user_id=?", (user_id,))
             db.execute("DELETE FROM users WHERE id=?", (user_id,))
 
+
+    def issue_verification(self, email: str):
+        """Issue a fresh verification token only for an existing unverified account."""
+        raw = secrets.token_urlsafe(32)
+        with self.connection() as db:
+            row = db.execute(
+                "SELECT id,email_verified FROM users WHERE email=?",
+                (email.strip().lower(),)
+            ).fetchone()
+            if not row or row["email_verified"]:
+                return None
+            db.execute("DELETE FROM email_verification_tokens WHERE user_id=?", (row["id"],))
+            db.execute(
+                "INSERT INTO email_verification_tokens VALUES(?,?,?)",
+                (digest(raw), row["id"], expiry(hours=TOKEN_HOURS))
+            )
+            return {"user_id": row["id"], "email": email.strip().lower(), "verification_token": raw}
+
     def verify_email(self, token: str) -> bool:
         with self.connection() as db:
             row = db.execute(
