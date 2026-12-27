@@ -132,13 +132,6 @@ class AuthStore:
                 FROM auth_sessions s JOIN users u ON u.id=s.user_id
                 WHERE s.token_hash=? AND s.expires_at>?
             """, (digest(raw), datetime.now(timezone.utc).isoformat())).fetchone()
-            if guest_id:
-                guest = db.execute("SELECT user_id FROM learners WHERE id=?", (guest_id,)).fetchone()
-                if guest and guest["user_id"] is None:
-                    db.execute("UPDATE learners SET user_id=? WHERE id=?", (row["id"], guest_id))
-            if not db.execute("SELECT 1 FROM learners WHERE user_id=?", (row["id"],)).fetchone():
-                db.execute("INSERT INTO learners(id,name,grade,user_id) VALUES(?,?,?,?)",
-                           (secrets.token_urlsafe(32), row["name"], row["grade"], row["id"]))
             return dict(row) if row else None
 
     def logout(self, raw: str | None):
@@ -208,12 +201,14 @@ class AuthStore:
                     now = datetime.now(timezone.utc).isoformat()
                     db.execute("INSERT INTO users(id,email,name,grade,google_sub,email_verified,created_at) VALUES(?,?,?,?,?,1,?)",
                                (user_id, email, name[:60], grade, google_sub, now))
-                    if guest_id:
-                        guest = db.execute("SELECT user_id FROM learners WHERE id=?", (guest_id,)).fetchone()
-                        if guest and guest["user_id"] is None:
-                            db.execute("UPDATE learners SET user_id=? WHERE id=?", (user_id, guest_id))
-                    if not db.execute("SELECT 1 FROM learners WHERE user_id=?", (user_id,)).fetchone():
-                        db.execute("INSERT INTO learners(id,name,grade,user_id) VALUES(?,?,?,?)",
-                                   (secrets.token_urlsafe(32), name[:60], grade, user_id))
                     row = db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
+            if guest_id:
+                guest = db.execute("SELECT user_id FROM learners WHERE id=?", (guest_id,)).fetchone()
+                if guest and guest["user_id"] is None and not db.execute(
+                    "SELECT 1 FROM learners WHERE user_id=?", (row["id"],)
+                ).fetchone():
+                    db.execute("UPDATE learners SET user_id=? WHERE id=?", (row["id"], guest_id))
+            if not db.execute("SELECT 1 FROM learners WHERE user_id=?", (row["id"],)).fetchone():
+                db.execute("INSERT INTO learners(id,name,grade,user_id) VALUES(?,?,?,?)",
+                           (secrets.token_urlsafe(32), row["name"], row["grade"], row["id"]))
             return dict(row)
