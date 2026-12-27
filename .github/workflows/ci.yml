@@ -19,6 +19,7 @@ jobs:
     name: Core application and Evaluation Lab tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -60,6 +61,7 @@ jobs:
     name: Build and smoke-test offline Docker image
     runs-on: ubuntu-latest
     timeout-minutes: 15
+
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -70,7 +72,9 @@ jobs:
       - name: Start container
         run: |
           docker run --detach --name smarted-ci --publish 8000:8000 \
-            --env OPENAI_API_KEY= --env OPENAI_TEXT_MODEL= smarted:ci
+            --env OPENAI_API_KEY= \
+            --env OPENAI_TEXT_MODEL= \
+            smarted:ci
 
       - name: Wait for health endpoint
         shell: bash
@@ -81,6 +85,7 @@ jobs:
             fi
             sleep 2
           done
+
           docker logs smarted-ci
           exit 1
 
