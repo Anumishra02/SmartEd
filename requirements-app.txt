@@ -1,0 +1,10 @@
+# Minimal offline-capable SmartEd web application.
+# The dense retrieval/OCR research stacks are optional and installed separately.
+fastapi==0.162.5
+uvicorn==0.54.0
+python-multipart==0.0.33
+openai==2.54.0
+Pillow==12.3.0
+PyMuPDF==2.1
+numpy==2.5.4
+rank-bm25==0.2.2
