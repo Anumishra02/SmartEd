@@ -196,27 +196,20 @@ SmartEd/
 
 ## Setup
 
-The commands below use Windows PowerShell. Run them from the repository root.
-
-### 1. Create and activate a virtual environment
+Use the lightweight application profile for the offline student product:
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-### 2. Install dependencies
-
-```powershell
+py -3.13 -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
 python -m pip install --upgrade pip
-pip install -r requirements.txt
+python -m pip install -r requirements-app.txt
+$env:PYTHONPATH = 'src'
+python -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
 ```
 
-The dependency versions are pinned to the versions used in the development environment. PyTorch and Sentence Transformers are large dependencies; installation time and disk usage can be significant.
+The larger `requirements.txt` profile includes PyTorch and Sentence Transformers for local dense-retrieval experiments. OCR tooling has a separate `requirements-mineru.lock.txt` environment. These research stacks are not required for the public offline demo. `requirements-ci.txt` is the lightweight test profile used by GitHub Actions.
 
-### 3. Configure optional generation
-
-Set the provider variables in the server process or use a local secrets manager. The platform guide describes the optional text and vision settings and the data sent for provider requests. [Provider and server setup](docs/learning_platform.md#run-and-use)
+For Docker, see [Public offline demo](docs/PUBLIC_DEMO.md). To enable live text or image generation, configure the provider variables below. [Provider and server setup](docs/learning_platform.md#run-and-use).
 
 ## Provider configuration
 
