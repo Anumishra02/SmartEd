@@ -1,14 +1,21 @@
-# Personalized SmartEd — Multimodal AI Learning Assistant
+# SmartEd — Multimodal AI Learning Platform
 
-Personalized SmartEd is a local learning platform for **NCERT Class 11–12 Physics, Chemistry, and Mathematics (PCM)**. It includes a study library, original chapter knowledge checks, textbook evidence, revision, and a student progress dashboard.
+SmartEd is a working Class 11–12 Physics, Chemistry and Mathematics learning application and an applied-AI engineering research project. The public checkout runs in **offline demo mode** without NCERT source files, local embeddings or an API key. It includes 74 authored chapter notes and knowledge checks, quiz sessions, feedback, progress tracking and revision.
 
-The project combines hybrid retrieval, evidence-grounded tutoring, and persistent assessment sessions. Start the app from the repository root with the existing virtual environment.
+**Quick start (Windows PowerShell):**
 
 ```powershell
-& .\venv\Scripts\python.exe -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
+py -3.13 -m venv .venv
+.\\.venv\\Scripts\\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements-app.txt
+$env:PYTHONPATH = 'src'
+python -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
 ```
 
-Open [SmartEd](http://127.0.0.1:8765). The chapter notes, question bank, and progress tracking work offline. The approved local NCERT assets power source-page reading and evidence search where available. Live generated answers and photo tutoring require a configured provider. [Platform guide and engineering assessment](docs/learning_platform.md)
+Open [SmartEd](http://127.0.0.1:8765). See [the fresh-clone and Docker demo guide](docs/PUBLIC_DEMO.md), [platform and engineering assessment](docs/learning_platform.md), and [portfolio release plan](docs/PORTFOLIO_RELEASE_PLAN.md).
+
+**Capability boundaries:** Original notes, curriculum practice, feedback, revision and progress work offline. Textbook page images and dense retrieval require separately provisioned, hash-verified local NCERT assets. Live text/image generation and AI quiz creation require a configured provider.
 
 ## Contents
 
