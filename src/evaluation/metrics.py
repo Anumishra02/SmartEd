@@ -5,6 +5,7 @@ import math
 from collections import defaultdict
 from statistics import mean
 from typing import Any, Iterable
+from .contracts import LABELS
 
 LABEL_GAIN = {"direct": 2.0, "partial": 1.0, "irrelevant": 0.0}
 
@@ -46,11 +47,12 @@ def evaluate_ranking(ranked_ids: Iterable[str], judgments: list[dict[str, Any]],
             raise ValueError("judgments require non-empty page IDs")
         if page_id in labels:
             raise ValueError(f"duplicate judgment for page {page_id}")
-        if label not in {"direct", "partial", "irrelevant", "unjudged"}:
+        if label not in LABELS:
             raise ValueError(f"unsupported judgment label: {label}")
         labels[page_id] = label
 
     relevant = {pid for pid, label in labels.items() if label in {"direct", "partial"}}
+    abstention = {pid for pid, label in labels.items() if label == "abstention_support"}
     retrieved_relevant_ranks = [i + 1 for i, pid in enumerate(ranking) if pid in relevant]
     judged_retrieved = sum(pid in labels and labels[pid] != "unjudged" for pid in ranking)
     unjudged_retrieved = sum(pid not in labels or labels[pid] == "unjudged" for pid in ranking)
@@ -64,6 +66,7 @@ def evaluate_ranking(ranked_ids: Iterable[str], judgments: list[dict[str, Any]],
         "metrics": {},
         "ranked_page_ids": ranking,
         "relevant_ranks": retrieved_relevant_ranks,
+        "abstention_support_count": len(abstention),
     }
     for k in cutoffs:
         prefix = ranking[:k]
@@ -73,6 +76,9 @@ def evaluate_ranking(ranked_ids: Iterable[str], judgments: list[dict[str, Any]],
         dcg = _dcg(gains)
         idcg = _dcg(ideal)
         result["metrics"][f"precision_at_{k}"] = sum(pid in relevant for pid in prefix) / k
+        result["metrics"][f"abstention_support_recall_at_{k}"] = (
+            sum(pid in abstention for pid in prefix) / len(abstention) if abstention else None
+        )
         result["metrics"][f"recall_at_{k}"] = (
             sum(pid in relevant for pid in prefix) / len(relevant) if relevant else None
         )

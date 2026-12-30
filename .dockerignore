@@ -16,3 +16,12 @@ data
 *.jpeg
 *.webp
 export
+reports
+src/evaluation
+src/corpus
+tests
+*.sqlite3
+*.mp4
+*.onnx
+*.safetensors
+*.jsonl

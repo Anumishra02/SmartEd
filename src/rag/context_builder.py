@@ -21,38 +21,59 @@ class ContextBuilder:
     def _excerpt(text: str, query: str, limit: int) -> str:
         if len(text) <= limit:
             return text.strip()
-        qterms = set(WORD.findall(query.lower()))
-        sentences = [s.strip() for s in SENTENCES.split(text) if s.strip()]
-        if not sentences:
+        qterms = {word.casefold() for word in WORD.findall(query)}
+        bounds = []
+        start = 0
+        for match in SENTENCES.finditer(text):
+            if text[start:match.start()].strip():
+                bounds.append((start, match.start()))
+            start = match.end()
+        if text[start:].strip():
+            bounds.append((start, len(text)))
+        if not bounds:
             return text[:limit].strip()
-        best = max(range(len(sentences)), key=lambda i: (len(qterms & set(WORD.findall(sentences[i].lower()))), -i))
-        left = best
-        right = best + 1
-        selected = sentences[best]
-        while left > 0 or right < len(sentences):
-            choice_left = " ".join(sentences[left - 1:right]) if left > 0 else None
-            choice_right = " ".join(sentences[left:right + 1]) if right < len(sentences) else None
-            if choice_left is not None and len(choice_left) <= limit and (choice_right is None or len(choice_left) <= len(choice_right)):
-                left -= 1; selected = choice_left
-            elif choice_right is not None and len(choice_right) <= limit:
-                right += 1; selected = choice_right
-            else:
+        best = max(range(len(bounds)), key=lambda i: len(qterms & {
+            word.casefold() for word in WORD.findall(text[slice(*bounds[i])])}))
+        left = right = best
+        start, end = bounds[best]
+        while left > 0 or right + 1 < len(bounds):
+            left_size = end - bounds[left - 1][0] if left > 0 else float("inf")
+            right_size = bounds[right + 1][1] - start if right + 1 < len(bounds) else float("inf")
+            if min(left_size, right_size) > limit:
                 break
-        if len(selected) <= limit:
-            return selected
-        start = max(0, min(len(selected) - limit, selected.find(max(qterms, key=len)) if qterms else 0))
-        return selected[start:start + limit].strip()
+            if left_size <= right_size:
+                left -= 1
+                start = bounds[left][0]
+            else:
+                right += 1
+                end = bounds[right][1]
+        if end - start > limit:
+            hits = (match for match in WORD.finditer(text, start, end) if match.group().casefold() in qterms)
+            anchor = max(hits, key=lambda match: len(match.group()), default=None)
+            if anchor:
+                start = max(start, min(end - limit, anchor.start() - limit // 4))
+            end = start + limit
+        return text[start:end].strip()
 
     def build(self, query: str, pages: list[dict[str, Any]]) -> dict[str, Any]:
         evidence = []
         used = 0
-        for page in pages[:self.max_pages]:
+        seen = set()
+        for page in pages:
+            if len(evidence) == self.max_pages:
+                break
             pid = page.get("page_id")
             physical = page.get("physical_pdf_page")
+            source_kind = page.get("source_kind", "textbook")
             if not isinstance(pid, str) or not PAGE_ID_FORMAT.fullmatch(pid):
                 raise ValueError("Evidence page has no valid SHA-256 page_id")
-            if not isinstance(physical, int) or physical < 1:
+            if source_kind == "study_note":
+                if physical is not None or not isinstance(page.get("chapter_id"), str):
+                    raise ValueError("Study note requires a chapter locator")
+            elif source_kind != "textbook" or not isinstance(physical, int) or physical < 1:
                 raise ValueError(f"Evidence page {pid} has invalid physical PDF page")
+            if pid in seen:
+                continue
             if not isinstance(page.get("text"), str):
                 raise ValueError(f"Evidence page {pid} has no text")
             remaining = self.max_total_chars - used
@@ -68,15 +89,18 @@ class ContextBuilder:
                 "chapter_title": page.get("chapter_title"),
                 "physical_pdf_page": physical,
                 "printed_page": page.get("printed_page"),
-                "page_number_label": f"physical PDF page {physical}",
-                "source_pdf": page["source_pdf"],
+                "page_number_label": "Original study note" if source_kind == "study_note" else f"physical PDF page {physical}",
+                "source_pdf": page.get("source_pdf"),
+                "source_kind": source_kind,
+                "chapter_id": page.get("chapter_id"),
                 "rrf_rank": page["rrf_rank"],
                 "excerpt": excerpt,
             }
             evidence.append(item)
+            seen.add(pid)
             used += len(excerpt)
         citations = [{k: item[k] for k in (
             "page_id", "class", "subject", "chapter_title", "physical_pdf_page",
-            "printed_page", "page_number_label", "source_pdf")}
+            "printed_page", "page_number_label", "source_pdf", "source_kind", "chapter_id")}
             for item in evidence]
         return {"evidence": evidence, "citations": citations, "context_chars": used}

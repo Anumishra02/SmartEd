@@ -3,6 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+ feature/smarted-milestone-8
+  <meta name="theme-color" content="#f5f5fb">
+  <title>SmartEd · Your learning account</title>
+  <link rel="stylesheet" href="/assets/auth.css?v=4">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script type="module" src="/assets/auth.js?v=4"></script>
+</head>
+<body>
+  <main class="auth-layout">
+    <aside class="auth-story" aria-label="About SmartEd">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">✦</span>SmartEd</a>
+      <div class="story-copy">
+        <p class="story-kicker">Class 11 &amp; 12 · Physics, Chemistry, Mathematics</p>
+        <p class="story-title">Find your<br><em>focus.</em></p>
+        <p class="story-summary">Study your chapters, practise at your pace, and pick up right where you left off.</p>
+      </div>
+      <div class="diagram" aria-hidden="true">
+        <div class="diagram-grid"></div>
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="diagram-core"></div>
+        <span class="diagram-symbol symbol-integral">∫</span>
+        <span class="diagram-symbol symbol-pi">π</span>
+        <span class="diagram-symbol symbol-lambda">λ</span>
+        <span class="diagram-star">✦</span>
+      </div>
+    </aside>
+    <section class="auth-panel" aria-labelledby="title">
+      <a class="brand mobile-brand" href="/"><span class="brand-mark" aria-hidden="true">✦</span>SmartEd</a>
+      <div class="auth-card">
+        <ol id="account-steps" class="account-steps" aria-label="Account setup" hidden>
+          <li><span aria-hidden="true"></span>Account</li>
+          <li><span aria-hidden="true"></span>Verify email</li>
+          <li><span aria-hidden="true"></span>Ready</li>
+        </ol>
+        <header class="auth-heading">
+          <div id="status-icon" class="status-icon" aria-hidden="true" hidden><span></span></div>
+          <h1 id="title" tabindex="-1">Sign in to SmartEd</h1>
+          <p id="subtitle">Continue where you left off.</p>
+        </header>
+        <p id="error" class="error" role="alert"></p>
+        <section id="linked-account" class="auth-guidance" aria-labelledby="linked-account-title" hidden>
+          <span class="guidance-icon" aria-hidden="true">i</span>
+          <div>
+            <h2 id="linked-account-title" tabindex="-1">Email already linked</h2>
+            <p id="linked-account-detail">This email is already linked to a SmartEd account.</p>
+            <div class="guidance-actions">
+              <a class="guidance-sign-in" href="/auth?mode=login">Sign in <span aria-hidden="true">→</span></a>
+              <a href="/auth?mode=forgot">Reset password</a>
+            </div>
+          </div>
+        </section>
+        <form id="auth-form" class="form-stack" method="post">
+          <div class="account-fields">
+            <label id="name-wrap" class="field" hidden>Full name<input name="name" autocomplete="name" maxlength="60" disabled></label>
+            <label id="grade-wrap" class="field" hidden>Class<select name="grade" disabled><option value="11">Class 11</option><option value="12">Class 12</option></select></label>
+          </div>
+          <label id="email-wrap" class="field">Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+          <div id="password-wrap" class="field">
+            <label for="password">Password</label>
+            <div class="password-control">
+              <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+              <button class="password-toggle" type="button" data-password-toggle aria-controls="password" aria-label="Show password"><span class="password-eye" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <div id="confirm-wrap" class="field" hidden>
+            <label for="confirm-password">Confirm password</label>
+            <div class="password-control">
+              <input id="confirm-password" name="confirm" type="password" autocomplete="new-password" maxlength="128" disabled>
+              <button class="password-toggle" type="button" data-password-toggle aria-controls="confirm-password" aria-label="Show confirmation password" disabled><span class="password-eye" aria-hidden="true"></span></button>
+            </div>
+          </div>
+          <a id="forgot-link" class="forgot" href="/auth?mode=forgot">Forgot password?</a>
+          <button id="submit" class="primary" type="submit">Sign in</button>
+        </form>
+        <div id="notice" class="result-actions" hidden>
+          <div id="result-email" class="result-email" hidden><span>Verification address</span><strong></strong></div>
+          <a id="result-link" class="primary" href="/auth?mode=login">Continue to sign in</a>
+          <p id="result-note" class="result-note" hidden></p>
+        </div>
+        <div id="google-area" class="google-area" hidden><div class="separator">or continue with Google</div><div id="google-button"></div></div>
+        <footer class="auth-footer">
+          <p id="switch" class="switch">New to SmartEd? <a href="/auth?mode=register">Create an account</a></p>
+          <a id="guest-link" class="guest-link" href="/">Continue as guest <span aria-hidden="true">↗</span></a>
+        </footer>
+      </div>
+
   <meta name="theme-color" content="#f8f7fb">
   <title>SmartEd · Your learning account</title>
   <link rel="stylesheet" href="/assets/auth.css">
@@ -44,6 +130,7 @@
         <a class="guest-link" href="/">Continue as guest</a>
       </div>
       <p class="legal">By continuing, you agree to use SmartEd responsibly. Your learning data stays associated with your account.</p>
+ main
     </section>
   </main>
 </body>

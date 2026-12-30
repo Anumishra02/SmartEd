@@ -111,13 +111,13 @@ def merge(task):
                 f"{original[column]!r} vs {filled[column]!r}"
             )
 
-        for column in task["editable"]:
-            value = filled[column].strip()
-            if value not in task["allowed"]:
-                raise ValueError(
-                    f"{task['name']}: invalid/missing {column} "
-                    f"at {key}: {value!r}"
-                )
+        status_column = task["editable"][0]
+        value = filled[status_column].strip()
+        if value not in task["allowed"]:
+            raise ValueError(
+                f"{task['name']}: invalid/missing {status_column} "
+                f"at {key}: {value!r}"
+            )
 
         if task["name"] == "human":
             if (

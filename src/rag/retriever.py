@@ -150,15 +150,16 @@ class HybridRetriever:
             raise ValueError("An eligible indexed page is missing from the canonical corpus")
 
     def retrieve(self, query: str, *, subject: str | None = None,
-                 grade: int | None = None) -> list[dict[str, Any]]:
+                 grade: int | None = None, dense_only: bool = False) -> list[dict[str, Any]]:
         query_tokens = tokenize(query)
         if not query_tokens:
             return []
-        bm25_scores = self.bm25.get_scores(query_tokens)
         bm25_page_scores: dict[str, float] = {}
-        for chunk, score in zip(self.chunks, bm25_scores):
-            pid = chunk["page_id"]
-            bm25_page_scores[pid] = max(bm25_page_scores.get(pid, -math.inf), float(score))
+        if not dense_only:
+            bm25_scores = self.bm25.get_scores(query_tokens)
+            for chunk, score in zip(self.chunks, bm25_scores):
+                pid = chunk["page_id"]
+                bm25_page_scores[pid] = max(bm25_page_scores.get(pid, -math.inf), float(score))
         bm25_pages = [pid for pid, _ in sorted(bm25_page_scores.items(), key=lambda x: (-x[1], x[0]))]
 
         query_vector = self.model.encode([query], batch_size=64, show_progress_bar=False,
@@ -187,11 +188,11 @@ class HybridRetriever:
         dense_pages = [pid for pid in dense_pages if in_scope(pid)]
 
         fused: dict[str, float] = {}
-        for rank, pid in enumerate(bm25_pages, 1):
-            fused[pid] = fused.get(pid, 0.0) + 1.0 / (60 + rank)
-        for rank, pid in enumerate(dense_pages, 1):
-            fused[pid] = fused.get(pid, 0.0) + 1.0 / (60 + rank)
-        ranked = sorted(fused, key=lambda pid: (-fused[pid], pid))
+        if not dense_only:
+            for pages in (bm25_pages, dense_pages):
+                for rank, pid in enumerate(pages, 1):
+                    fused[pid] = fused.get(pid, 0.0) + 1.0 / (60 + rank)
+        ranked = dense_pages if dense_only else sorted(fused, key=lambda pid: (-fused[pid], pid))
         results = []
         for rank, pid in enumerate(ranked[:self.top_pages], 1):
             page = self.page_records[pid]
@@ -203,8 +204,8 @@ class HybridRetriever:
                 "physical_pdf_page": page["pdf_page"],
                 "chapter_title": self.map_metadata.get(pid, {}).get("chapter_title"),
                 "printed_page": self.map_metadata.get(pid, {}).get("printed_page"),
-                "rrf_rank": rank,
-                "rrf_score": fused[pid],
+                **({"dense_rank": rank, "dense_score": dense_page_scores[pid]} if dense_only
+                   else {"rrf_rank": rank, "rrf_score": fused[pid]}),
                 "text": page["text"],
             })
         return results

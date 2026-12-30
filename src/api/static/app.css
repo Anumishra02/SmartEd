@@ -164,3 +164,11 @@ dialog::backdrop { background: #18112891; }
   .library-list, .field-grid { grid-template-columns: 1fr; }
   .stats { gap: 6px; } .stats .card { padding: 8px; }
 }
+
+.account-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--accent);font-size:.8rem;font-weight:700;transition:background .18s,border-color .18s,transform .18s}
+.account-link:hover{background:var(--accent-soft);border-color:#d8c9f5;transform:translateY(-1px)}
+main{animation:smarted-enter .28s cubic-bezier(.2,.7,.2,1) both}
+.card,.subject-card,.library-row,.button{transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+@keyframes smarted-enter{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media(max-width:600px){.account-link{min-height:32px;padding:0 10px;font-size:.75rem}}

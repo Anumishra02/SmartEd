@@ -1,0 +1,60 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCM-Bench Review Lab · SmartEd</title>
+  <link rel="stylesheet" href="/ui/review.css">
+  <script src="/ui/review.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span aria-hidden="true">✦</span><div><strong>SmartEd</strong><small>PCM-Bench Review Lab</small></div></div>
+    <form id="session"><label>Reviewer ID <input id="reviewer" value="" maxlength="48" placeholder="reviewer-name" required></label><button id="open-session" disabled>Open session</button></form>
+  </header>
+  <p id="alert" role="alert" hidden></p>
+  <main id="lab" hidden>
+    <aside class="rail">
+      <h2>Review queue</h2>
+      <p id="progress" role="status"></p><progress id="meter" value="0" max="1" aria-label="Decided reviews"></progress>
+      <div id="coverage"></div>
+      <label>Search<input id="search" type="search" placeholder="Question or ID"></label>
+      <div id="filters"></div>
+      <nav id="queue" aria-label="Questions"></nav>
+    </aside>
+    <section class="workbench">
+      <div class="workbar">
+        <div><button id="previous" type="button" aria-label="Previous question">←</button><button id="next" type="button" aria-label="Next question">→</button></div>
+        <span id="position"></span><span id="status" role="status"></span>
+      </div>
+      <div class="panes">
+        <section class="editor">
+          <p id="context" class="meta"></p>
+          <h1 id="question" tabindex="-1"></h1>
+          <img id="diagram" alt="Diagram supplied with this question" hidden>
+          <label>Expected answer<textarea id="answer" rows="5"></textarea></label>
+          <details id="notation"><summary>Equation and answer preview</summary><pre id="equation"></pre></details>
+          <label>Answerability<select id="answerability"><option value="answerable">Answerable</option><option value="unanswerable">Unanswerable</option><option value="out_of_scope">Out of scope</option></select></label>
+          <label>Reviewer notes<textarea id="notes" rows="3" placeholder="Record corrections or explain ambiguity"></textarea></label>
+          <div class="decisions"><button data-decision="approve" class="primary">Approve</button><button data-decision="correct">Correct</button><button data-decision="ambiguous">Ambiguous</button><button data-decision="reject">Reject</button></div>
+          <small class="shortcuts">Alt + ← / → moves between questions. Ctrl + S saves the draft.</small>
+        </section>
+        <section class="evidence">
+          <h2>Textbook evidence</h2>
+          <label>Evidence page<select id="candidate"></select></label>
+          <details><summary>Browse another chapter</summary><select id="chapter" aria-label="Evidence chapter"></select><select id="chapter-page" aria-label="Page in evidence chapter"></select></details>
+          <p id="page-meta" class="meta"></p>
+          <div class="page-preview"><img id="page" alt="Original textbook page" hidden><p id="empty-page">Select a page to inspect its original layout.</p></div>
+          <div id="annotation" hidden>
+            <label>Judgment<select id="label"><option value="unjudged">Unjudged</option><option value="direct">Direct answer evidence</option><option value="partial">Partial answer evidence</option><option value="abstention_support">Supports abstention</option><option value="irrelevant">Irrelevant</option></select></label>
+            <label>Evidence locator<input id="locator" maxlength="1000" placeholder="Heading, paragraph or figure"></label>
+            <label class="check"><input type="checkbox" id="negative"> Confirmed hard negative</label>
+          </div>
+          <div id="judged" aria-label="Judged pages"></div>
+        </section>
+      </div>
+      <footer><form id="export"><label>Export version <input id="version" placeholder="review-1" required></label><label>Second reviewer <input id="second" placeholder="Optional for comparison"></label><button>Export review bundle</button></form><p id="export-status" role="status"></p></footer>
+    </section>
+  </main>
+</body>
+</html>
