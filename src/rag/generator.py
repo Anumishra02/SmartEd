@@ -34,6 +34,14 @@ def _result(status: str, **kwargs: Any) -> dict[str, Any]:
             "visual_observations": None, "abstention_reason": None, "error": None, **kwargs}
 
 
+def token_usage(response: Any) -> dict[str, int]:
+    usage = getattr(response, "usage", None)
+    pairs = {"input_tokens": getattr(usage, "prompt_tokens", None),
+             "output_tokens": getattr(usage, "completion_tokens", None),
+             "total_tokens": getattr(usage, "total_tokens", None)}
+    return {name: value for name, value in pairs.items() if type(value) is int and value >= 0}
+
+
 class OpenAICompatibleProvider:
     """Optional configured provider. Credentials and model names are env-only."""
 
@@ -108,13 +116,14 @@ class OpenAICompatibleProvider:
             data = self._parse_json(response)
             if data.get("status") == "provider_error":
                 return {"status": "provider_error", "question": None, "visual_observations": None,
-                        "error": data["error"]}
+                        "error": data["error"], "usage": token_usage(response)}
             question = data.get("question")
             readable = data.get("readable") is True and isinstance(question, str) and bool(question.strip())
             return {"status": "ok" if readable else "image_unreadable",
                     "question": question.strip() if readable else None,
                     "visual_observations": str(data.get("visual_observations") or "")[:2000],
-                    "error": None if readable else "The image question could not be read confidently."}
+                    "error": None if readable else "The image question could not be read confidently.",
+                    "usage": token_usage(response)}
         except Exception as exc:
             return {"status": "provider_error", "question": None, "visual_observations": None,
                     "error": _safe_provider_error(exc)}
@@ -130,12 +139,13 @@ class OpenAICompatibleProvider:
             "visual_observations": visual_observations,
             "evidence": [{"page_id": x["page_id"], "class": x["class"], "subject": x["subject"],
                           "chapter_title": x.get("chapter_title"),
+                          "source_kind": x.get("source_kind", "textbook"),
                           "physical_pdf_page": x["physical_pdf_page"], "excerpt": x["excerpt"]}
                          for x in evidence],
         }
         prompt = (
             "You are a patient NCERT PCM tutor for Classes 11-12. Use only the supplied evidence "
-            "for textbook facts, formulas, and citations. If the evidence cannot support an answer, "
+            "for scientific facts, formulas, and citations. If the evidence cannot support an answer, "
             "abstain. Explain steps clearly when useful. Cite only supplied page_id values. Return "
             "JSON with keys answer (string or null), explanation (string or null), citations "
             "(array of page_id strings), and insufficient_evidence (boolean). Conversation history "
@@ -157,22 +167,25 @@ class OpenAICompatibleProvider:
             data = self._parse_json(response)
         except Exception as exc:
             return _result("provider_error", error=_safe_provider_error(exc))
+        usage = token_usage(response)
         if data.get("status") == "provider_error":
-            return data
+            return data | {"usage": usage}
         valid_ids = {item["page_id"] for item in citations}
         generated_ids = data.get("citations", [])
         if (not isinstance(generated_ids, list)
                 or any(not isinstance(pid, str) or pid not in valid_ids for pid in generated_ids)):
             return _result("invalid_provider_citations",
-                           abstention_reason="Provider cited a page that was not supplied as evidence.")
+                           abstention_reason="Provider cited a page that was not supplied as evidence.", usage=usage)
         if data.get("insufficient_evidence") is True or not data.get("answer"):
-            return _result("insufficient_evidence", abstention_reason="Provider reported insufficient evidence.")
+            return _result("insufficient_evidence", abstention_reason="Provider reported insufficient evidence.", usage=usage)
+        answer, explanation = data["answer"], data.get("explanation")
+        if not isinstance(answer, str) or not answer.strip() or (explanation is not None and not isinstance(explanation, str)):
+            return _result("provider_error", error="Provider returned invalid answer fields.", usage=usage)
         return {
-            "status": "ok", "answer": str(data["answer"]),
-            "explanation": str(data.get("explanation") or ""),
+            "status": "ok", "answer": answer.strip(), "explanation": explanation or "",
             "citations": list(dict.fromkeys(generated_ids)),
             "visual_observations": visual_observations,
-            "abstention_reason": None, "error": None,
+            "abstention_reason": None, "error": None, "usage": usage,
         }
 
 
@@ -192,7 +205,7 @@ def provider_from_environment() -> GenerationProvider | None:
         return None
     vision_model = os.getenv("OPENAI_VISION_MODEL", "").strip() or None
     try:
-        timeout_seconds = float(os.getenv("OPENAI_TIMEOUT_SECONDS", "30"))
+        timeout_seconds = float(os.getenv("OPENAI_TIMEOUT_SECONDS", "").strip() or "30")
         if not 1 <= timeout_seconds <= 120:
             return None
         return OpenAICompatibleProvider(

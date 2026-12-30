@@ -61,6 +61,19 @@ def test_register_verify_login_logout_preserves_guest_progress(tmp_path, monkeyp
         verified = client.post("/api/auth/verify", json={"token": token})
         assert verified.status_code == 200
 
+        duplicate = client.post("/api/auth/register", json={
+            "email": "STUDENT@example.com",
+            "name": "Different Name",
+            "grade": 11,
+            "password": "a different strong password",
+        })
+        assert duplicate.status_code == 409
+        assert duplicate.json()["detail"] == {
+            "code": "email_already_linked",
+            "message": "This email is already linked to a SmartEd account.",
+        }
+        assert len(FakeSMTP.sent) == 1
+
         login = client.post("/api/auth/login", json={
             "email": "student@example.com",
             "password": "a very strong password",
@@ -128,6 +141,8 @@ def test_pending_registration_can_request_new_local_verification_link(tmp_path, 
         first = client.post("/api/auth/register", json=payload)
         second = client.post("/api/auth/register", json=payload)
         assert first.status_code == second.status_code == 200
+        assert first.json()["registration_resumed"] is False
+        assert second.json()["registration_resumed"] is True
         assert first.json()["verification_url"] != second.json()["verification_url"]
         token = parse_qs(urlparse(second.json()["verification_url"]).query)["token"][0]
         assert client.post("/api/auth/verify", json={"token": token}).status_code == 200

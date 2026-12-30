@@ -184,3 +184,26 @@ def test_application_trace_retains_initialization_failure_across_queries(monkeyp
     configured = ApplicationRetrievalAdapter(main.Retrieval(Catalog(), False))
     assert configured.rank(query()) == [P1]
     assert configured.last_trace["mode"] == "bm25"
+
+
+def test_minilm_ablation_passes_scope_and_preserves_the_lexical_gate(monkeypatch):
+    from api import main
+
+    class Catalog:
+        def notes_for(self, query, grade, subject):
+            return []
+
+        def retrieve(self, query, *, subject, grade):
+            return [{"page_id": P1}] if query == "linear motion" else []
+
+    class Index:
+        def retrieve(self, query, *, subject, grade, dense_only):
+            assert (query, subject, grade, dense_only) == ("linear motion", "Physics", 11, True)
+            return [{"page_id": P2}]
+
+    monkeypatch.setattr(main, "HybridRetriever", Index)
+    retrieval = main.Retrieval(Catalog(), True, dense_only=True)
+    assert retrieval.retrieve("linear motion", subject="Physics", grade=11) == [{"page_id": P2}]
+    assert retrieval.last_trace["mode"] == "minilm_dense"
+    assert retrieval.retrieve("unrelated query", subject="Physics", grade=11) == []
+    assert retrieval.last_trace["mode"] == "lexical_gate"

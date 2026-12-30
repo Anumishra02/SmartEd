@@ -21,6 +21,10 @@ TOKEN_HOURS = 1
 _hasher = PasswordHasher()
 
 
+class DuplicateEmailError(ValueError):
+    """Registration was attempted with an email that is already in use."""
+
+
 def digest(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
 
@@ -85,12 +89,13 @@ class AuthStore:
         raw_token = secrets.token_urlsafe(32)
         now = datetime.now(timezone.utc).isoformat()
         with self.connection() as db:
-            if db.execute("SELECT 1 FROM users WHERE email=?", (email,)).fetchone():
-                raise ValueError("Unable to create account with these details.")
-            db.execute(
-                "INSERT INTO users(id,email,name,grade,password_hash,email_verified,created_at) VALUES(?,?,?,?,?,0,?)",
+            inserted = db.execute(
+                """INSERT INTO users(id,email,name,grade,password_hash,email_verified,created_at)
+                   VALUES(?,?,?,?,?,0,?) ON CONFLICT(email) DO NOTHING""",
                 (user_id, email, name.strip(), grade, _hasher.hash(password), now),
             )
+            if not inserted.rowcount:
+                raise DuplicateEmailError("Unable to create account with these details.")
             if guest_id:
                 row = db.execute("SELECT user_id FROM learners WHERE id=?", (guest_id,)).fetchone()
                 if row and row["user_id"] is None:

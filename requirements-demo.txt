@@ -1,0 +1,10 @@
+# CPU-only web runtime used by the public container.
+fastapi==0.162.5
+uvicorn==0.54.0
+python-multipart==0.0.33
+openai==2.54.0
+Pillow==12.3.0
+numpy==2.5.4
+rank-bm25==0.2.2
+argon2-cffi==25.1.0
+google-auth[requests]==2.48.0

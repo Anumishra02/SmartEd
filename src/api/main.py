@@ -1,6 +1,7 @@
 """SmartEd local student application and JSON API."""
 from contextlib import asynccontextmanager
 from contextvars import ContextVar
+from hashlib import sha256
 import logging
 import os
 import smtplib
@@ -25,7 +26,8 @@ from rag.retriever import HybridRetriever
 
 from .curriculum import ROOT, Curriculum, terms
 from .student import StudentStore
-from .auth import AuthStore
+from .auth import AuthStore, DuplicateEmailError
+from .limits import RequestBodyLimit
 from google.oauth2 import id_token as google_id_token
 from google.auth.transport.requests import Request as GoogleRequest
 
@@ -117,9 +119,11 @@ class Review(BaseModel):
 
 class Retrieval:
     """Load the validated hybrid index once, with offline lexical fallback."""
-    def __init__(self, curriculum, enabled):
+    def __init__(self, curriculum, enabled, *, dense_only=False, note_evidence=False):
         self.curriculum = curriculum
         self.enabled = enabled
+        self.dense_only = dense_only
+        self.note_evidence = note_evidence
         self.hybrid = None
         self.lock = Lock()
         self._trace = ContextVar("retrieval_trace", default=None)
@@ -143,6 +147,13 @@ class Retrieval:
         if subject and grade:
             notes = self.curriculum.notes_for(query, grade, subject)
             if notes and notes[0]["page_count"] == 0:
+                if self.note_evidence and not self.curriculum.text:
+                    return self._finish([{
+                        "page_id": sha256(f'{note["id"]}\n{note["study_note"]}'.encode()).hexdigest(),
+                        "source_kind": "study_note", "chapter_id": note["id"], "chapter_title": note["title"],
+                        "class": note["grade"], "subject": note["subject"], "text": note["study_note"],
+                        "rrf_rank": rank,
+                    } for rank, note in enumerate(notes, 1)], "study_notes")
                 return self._finish([], "out_of_scope", "chapter_has_no_mapped_textbook_pages")
         if self.enabled and self.hybrid is None:
             with self.lock:
@@ -158,6 +169,9 @@ class Retrieval:
             lexical = self.curriculum.retrieve(query, subject=subject, grade=grade)
             if not lexical:
                 return self._finish([], "lexical_gate", "no_lexical_evidence")
+            if self.dense_only:
+                rows = self.hybrid.retrieve(query, subject=subject, grade=grade, dense_only=True)
+                return self._finish(rows, "minilm_dense")
             rows = self.hybrid.retrieve(query, subject=subject, grade=grade)
             return self._finish(rows, "hybrid")
         rows = self.curriculum.retrieve(query, subject=subject, grade=grade)
@@ -172,7 +186,7 @@ def public_evidence(payload):
     return payload
 
 
-def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None):
+def create_app(db_path=None, *, curriculum=None, use_hybrid=None, provider=None):
     db_path = Path(db_path or os.environ.get("SMARTED_DB", ROOT / "data/smarted/students.sqlite3"))
 
     @asynccontextmanager
@@ -183,15 +197,18 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         app.state.auth = AuthStore(db_path)
         active_provider = provider if provider is not None else provider_from_environment()
         app.state.provider = active_provider
+        prefer_hybrid = os.getenv("SMARTED_RETRIEVAL", "bm25") == "hybrid" if use_hybrid is None else use_hybrid
         hybrid_enabled = bool(
-            use_hybrid and app.state.catalog.root == ROOT and hybrid_artifacts_available(ROOT)
+            prefer_hybrid and app.state.catalog.root == ROOT and hybrid_artifacts_available(ROOT)
         )
-        app.state.retrieval = Retrieval(app.state.catalog, hybrid_enabled)
+        app.state.retrieval = Retrieval(app.state.catalog, hybrid_enabled,
+                                        note_evidence=active_provider is not None)
         app.state.tutor = RAGPipeline(retriever=app.state.retrieval, generator=active_provider)
         app.state.quiz = QuizEngine(retriever=app.state.retrieval, provider=active_provider)
         yield
 
     app = FastAPI(title="SmartEd", version="1.0", lifespan=lifespan)
+    app.add_middleware(RequestBodyLimit, image_limit=MAX_IMAGE_BYTES)
     app.mount("/assets", StaticFiles(directory=STATIC), name="assets")
 
     @app.middleware("http")
@@ -205,7 +222,7 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
                 if urlsplit(origin).netloc.lower() != host.lower():
                     return JSONResponse(status_code=403, content={"detail": "Cross-origin request rejected."})
             if fetch_site == "cross-site":
-                raise HTTPException(403, "Cross-origin request rejected.")
+                return JSONResponse(status_code=403, content={"detail": "Cross-origin request rejected."})
         return await call_next(request)
 
     @app.middleware("http")
@@ -225,16 +242,25 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         return response
 
     rate_events: dict[tuple[str, str], list[float]] = {}
+    rate_lock = Lock()
+    last_sweep = time.monotonic()
 
     def enforce_rate_limit(request: Request, action: str, limit: int = 8, window: int = 900):
+        nonlocal last_sweep
         client = request.client.host if request.client else "unknown"
         key = (action, client)
         now = time.monotonic()
-        recent = [stamp for stamp in rate_events.get(key, []) if now - stamp < window]
-        if len(recent) >= limit:
-            raise HTTPException(429, "Too many attempts. Please wait and try again.")
-        recent.append(now)
-        rate_events[key] = recent
+        with rate_lock:
+            if now - last_sweep >= 60:
+                for expired in [key for key, stamps in rate_events.items() if now - stamps[-1] >= 900]:
+                    del rate_events[expired]
+                last_sweep = now
+            recent = [stamp for stamp in rate_events.get(key, []) if now - stamp < window]
+            if len(recent) >= limit or (key not in rate_events and len(rate_events) >= 8192):
+                raise HTTPException(429, "Too many attempts. Please wait and try again.",
+                                    headers={"Retry-After": str(window)})
+            recent.append(now)
+            rate_events[key] = recent
 
     def owner(
         request: Request,
@@ -321,8 +347,9 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         return f"{base}/auth/{path}?token={token}"
 
     @app.get("/api/session")
-    def session(response: Response, token: Annotated[str | None, Cookie(alias=COOKIE)] = None,
+    def session(request: Request, response: Response, token: Annotated[str | None, Cookie(alias=COOKIE)] = None,
                 auth_token: Annotated[str | None, Cookie(alias=AUTH_COOKIE)] = None):
+        enforce_rate_limit(request, "session", limit=40, window=60)
         account = app.state.auth.authenticate(auth_token)
         if account and account["email_verified"]:
             learner = app.state.auth.learner_id(account["id"])
@@ -342,12 +369,17 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
     @app.post("/api/auth/register")
     def register(body: Register, request: Request, guest_token: Annotated[str | None, Cookie(alias=COOKIE)] = None):
         enforce_rate_limit(request, 'register', limit=5)
+        resumed = False
         try:
             result = app.state.auth.register(body.email, body.name, body.grade, body.password, guest_token)
-        except ValueError:
+        except DuplicateEmailError:
             result = app.state.auth.issue_verification(body.email)
             if not result:
-                raise HTTPException(400, "Unable to create account with these details.")
+                raise HTTPException(409, {
+                    "code": "email_already_linked",
+                    "message": "This email is already linked to a SmartEd account.",
+                }) from None
+            resumed = True
 
         url = auth_link("verify", result["verification_token"])
         if not os.environ.get("SMARTED_SMTP_HOST"):
@@ -356,6 +388,7 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
                     "status": "verification_required",
                     "message": "Local development mode: open the verification link below to activate your account.",
                     "verification_url": url,
+                    "registration_resumed": resumed,
                 }
             app.state.auth.cancel_pending_registration(result["user_id"], guest_token)
             raise HTTPException(
@@ -374,7 +407,8 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
             logger.exception("SmartEd verification email delivery failed")
             raise HTTPException(503, "SmartEd could not send the verification email. Please try again later.") from None
 
-        return {"status": "verification_sent", "message": "Check your email for a verification link."}
+        return {"status": "verification_sent", "message": "Check your email for a verification link.",
+                "registration_resumed": resumed}
 
     @app.post("/api/auth/verify")
     def verify_email(body: VerifyEmail):
@@ -483,22 +517,23 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
 
     @app.get("/api/pages/{page_id}")
     def page_preview(page_id: str, student: Learner):
-        import pymupdf
-
         page = app.state.catalog.pages.get(page_id)
         if not page:
             raise HTTPException(404, "Textbook page not found.")
         path = app.state.catalog.root / page["source_pdf"]
         try:
+            import pymupdf
+
             verify_source_pdf(path, page["source_sha256"], ("active",))
             with pymupdf.open(path) as source:
                 data = source[page["physical_pdf_page"] - 1].get_pixmap(dpi=145, alpha=False).tobytes("png")
-        except (SourcePDFError, OSError, RuntimeError, IndexError):
+        except (SourcePDFError, OSError, RuntimeError, IndexError, ImportError):
             raise HTTPException(404, "The verified source PDF is unavailable on this device.") from None
         return Response(data, media_type="image/png")
 
     @app.post("/api/tutor")
-    def tutor(body: Ask, student: Learner):
+    def tutor(body: Ask, student: Learner, request: Request):
+        enforce_rate_limit(request, "tutor", limit=12, window=60)
         question = body.question.strip()
         if len(question) < 2:
             raise HTTPException(422, "Enter a question.")
@@ -508,11 +543,12 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
         return response
 
     @app.post("/api/tutor/image")
-    def tutor_image(student: Learner, grade: Annotated[str, Form()], subject: Annotated[Subject, Form()],
+    def tutor_image(request: Request, student: Learner, grade: Annotated[str, Form()], subject: Annotated[Subject, Form()],
                     image: Annotated[UploadFile, File()], question: Annotated[str, Form(max_length=1200)] = ""):
         if grade not in {"11", "12"}:
             raise HTTPException(422, "Choose Class 11 or Class 12.")
         try:
+            enforce_rate_limit(request, "tutor_image", limit=6, window=60)
             data = image.file.read(MAX_IMAGE_BYTES + 1)
             if not features()["vision"]:
                 validate_image(data, image.content_type or "")
@@ -524,11 +560,12 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=True, provider=None)
             image.file.close()
 
     @app.post("/api/practice")
-    def practice(body: Practice, student: Learner):
+    def practice(body: Practice, student: Learner, request: Request):
         chapter = catalog_entry(body.chapter_id) if body.chapter_id else None
         if chapter and (chapter["grade"], chapter["subject"]) != (body.grade, body.subject):
             raise HTTPException(422, "Choose a chapter in the selected class and subject.")
         if body.mode == "ai":
+            enforce_rate_limit(request, "ai_practice", limit=4, window=60)
             if not features()["ai"]:
                 raise HTTPException(503, "AI practice requires a configured text model.")
             result = app.state.quiz.generate_quiz_with_keys(subject=body.subject, grade=body.grade,

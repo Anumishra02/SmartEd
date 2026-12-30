@@ -54,6 +54,15 @@ jobs:
           tests/test_auth_api.py
           tests/test_public_demo.py
           tests/test_retrieval_evaluation.py
+          tests/test_pcm_bench.py
+          tests/test_corpus_intelligence.py
+          tests/test_milestone3.py
+          tests/test_milestone4.py
+          tests/test_silver_development.py
+          tests/test_milestone5.py
+          tests/test_milestone6.py
+          tests/test_milestone7.py
+          tests/test_milestone8.py
           tests/test_rag_evaluation.py
           tests/test_learning_platform.py
           tests/test_quiz_phase2.py
@@ -73,7 +82,7 @@ jobs:
 
       - name: Start container
         run: |
-          docker run --detach --name smarted-ci --publish 8000:8000 \
+          docker run --detach --name smarted-ci --publish 127.0.0.1:8000:8000 \
             --env OPENAI_API_KEY= \
             --env OPENAI_TEXT_MODEL= \
             smarted:ci
@@ -94,6 +103,10 @@ jobs:
       - name: Verify offline mode and 74 chapter curriculum
         run: |
           python -c "import json, urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:8000/api/health')); assert d['status']=='ok' and d['mode']=='offline' and d['chapters']==74 and d['textbook_assets'] is False; print(d)"
+
+      - name: Verify container source isolation
+        run: |
+          docker exec smarted-ci python -c "from pathlib import Path; root=Path('/app'); assert not any((root / p).exists() for p in ['reports','src/evaluation','data/processed','data/evaluation','.env'])"
 
       - name: Show container logs on failure
         if: failure()

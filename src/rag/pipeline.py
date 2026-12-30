@@ -46,14 +46,14 @@ class RAGPipeline:
                   explanation: str | None = None, provider: str | None = None,
                   model: str | None = None, error: str | None = None,
                   abstention_reason: str | None = None,
-                  visual_observations: str | None = None) -> dict[str, Any]:
+                  visual_observations: str | None = None, usage: dict | None = None) -> dict[str, Any]:
         return {
             "status": status, "question": question, "subject": subject, "class": grade,
             "answer": answer, "explanation": explanation, "citations": citations or [],
             "retrieved_evidence_count": len(evidence or []), "evidence": evidence or [],
             "input_modality": modality, "provider": provider, "model": model,
             "error": error, "abstention_reason": abstention_reason,
-            "visual_observations": visual_observations,
+            "visual_observations": visual_observations, "usage": usage or {},
         }
 
     def _answer(self, question: str, subject: str, grade: int,
@@ -85,6 +85,7 @@ class RAGPipeline:
                                   provider=type(self.generator).__name__,
                                   visual_observations=visual_observations)
         status = generated.get("status", "provider_error")
+        usage = {"generation": generated["usage"]} if generated.get("usage") else {}
         cited_ids = generated.get("citations", [])
         supplied = {c["page_id"]: c for c in context["citations"]}
         if status == "ok":
@@ -95,21 +96,21 @@ class RAGPipeline:
                                       evidence=context["evidence"], citations=context["citations"],
                                       abstention_reason="Provider citations did not match supplied evidence.",
                                       provider=type(self.generator).__name__,
-                                      visual_observations=visual_observations)
+                                      visual_observations=visual_observations, usage=usage)
             citations = [supplied[pid] for pid in dict.fromkeys(cited_ids)]
             return self._response(status="ok", question=question, subject=subject, grade=grade,
                                   modality=modality, evidence=context["evidence"], citations=citations,
                                   answer=generated.get("answer"), explanation=generated.get("explanation"),
                                   provider=type(self.generator).__name__,
                                   model=getattr(self.generator, "vision_model" if modality == "image" else "text_model", None),
-                                  visual_observations=generated.get("visual_observations", visual_observations))
+                                  visual_observations=generated.get("visual_observations", visual_observations), usage=usage)
         return self._response(status=status, question=question, subject=subject, grade=grade,
                               modality=modality, evidence=context["evidence"], citations=context["citations"],
                               error=generated.get("error"),
                               abstention_reason=generated.get("abstention_reason"),
                               provider=type(self.generator).__name__,
                               model=getattr(self.generator, "vision_model" if modality == "image" else "text_model", None),
-                              visual_observations=visual_observations)
+                              visual_observations=visual_observations, usage=usage)
 
     def ask_text(self, question: str, subject: str, grade: int,
                  history: list[dict[str, str]] | None = None) -> dict[str, Any]:
@@ -144,11 +145,15 @@ class RAGPipeline:
             return self._response(status=extraction.get("status", "provider_error"), question=None,
                                   subject=subject, grade=grade, modality="image",
                                   error=extraction.get("error"),
-                                  abstention_reason="The image question could not be extracted.")
+                                  abstention_reason="The image question could not be extracted.",
+                                  usage={"image_extraction": extraction["usage"]} if extraction.get("usage") else None)
         extracted_question = question.strip() if isinstance(question, str) and question.strip() else extraction["question"]
-        return self._answer(extracted_question, subject, grade, history, "image",
-                            image_data_uri=image_uri,
-                            visual_observations=extraction.get("visual_observations"))
+        result = self._answer(extracted_question, subject, grade, history, "image",
+                              image_data_uri=image_uri,
+                              visual_observations=extraction.get("visual_observations"))
+        if extraction.get("usage"):
+            result["usage"]["image_extraction"] = extraction["usage"]
+        return result
 
     # Compatibility method for the first retrieval-only pipeline interface.
     def ask(self, question: str) -> dict[str, Any]:

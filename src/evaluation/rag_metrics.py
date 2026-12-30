@@ -83,6 +83,7 @@ def evaluate_rag_answer(record: dict[str, Any]) -> dict[str, Any]:
         "answerability": record["answerability"],
         "answer_status": record["answer_status"],
         "factual_claim_count": len(factual),
+        "unsupported_claim_count": unsupported,
         "not_checkable_claim_count": not_checkable,
         "essential_claim_count": essential_count,
         "gold_evidence_link_count": len(all_gold_links),

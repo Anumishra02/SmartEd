@@ -1,5 +1,7 @@
 # SmartEd Retrieval Evaluation Lab — milestone 1
 
+For the new human-review dataset, see [SmartEd-PCM-Bench](pcm_bench.md).
+
 ## Scope
 
 This milestone creates shared dataset contracts and ranking metrics, plus two adapters:

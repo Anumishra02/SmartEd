@@ -20,6 +20,16 @@ The project is designed around a practical question: **how do we build an AI lea
 
 > **Honest capability boundary:** the public repository does not contain NCERT PDFs, extracted textbook content, page images, embeddings, private annotations or held-out evaluation data. Textbook page previews and the full local hybrid index require separately provisioned, hash-verified assets. Live AI generation requires a configured provider.
 
+## Measured milestones
+
+**Research status.** PCM-Bench now has 110 private AI-assisted development questions across Class 11 and 12 Physics, Chemistry and Mathematics. The CPU comparison used 61 chapter-disjoint development queries, including 53 answerable queries for ranking metrics. BM25 scored 0.515 nDCG@5 at 3.6 ms median query latency, and BM25 + BGE-small RRF scored 0.551 at 48.2 ms. The chapter-bootstrap interval for that difference includes zero. A CPU weak-supervision pilot sampled from 49 verified triplets and scored 0.437 nDCG@5 versus a matched pretrained MiniLM score of 0.461. See the [Milestone 5 report](docs/milestone5.md) for the comparison, tutor checks and reproduction commands, and the [gold evaluation protocol](docs/milestone4.md) for independent review.
+
+**Evaluation reliability.** Milestone 6 re-ran BM25 and both pretrained hybrids and reproduced all 61 top-ten rankings for each. A blinded, AI-assisted textbook review raised per-system top-five judgment coverage from 25% to 98% on 12 selected questions. The BGE-small hybrid scored .802 nDCG@5 versus BM25's .723 on the 11 answerable cases in that subset. The training audit found mislabeled negatives and broad passage truncation. Live tutor answer quality remains unmeasured. See the [Milestone 6 report](docs/milestone6.md).
+
+**Evidence-aware retrieval.** Milestone 7 audited all 49 weak-training triplets and replaced 14 unsuitable negatives. The 128-token head retained 17 of 49 checked training spans. Evidence-centered training retained all 49. On the same 61-query development release, frozen BGE-small sentence windows scored .622 nDCG@5 versus .405 with head truncation. MiniLM equation windows scored .529 versus .376. Corrected MiniLM fine-tuning gave mixed results across two CPU seeds, so the evaluation retains the frozen encoder. See the [Milestone 7 report](docs/milestone7.md) for the controlled runs and provider instructions.
+
+**Deployment and retrieval selection.** BM25 is the lightweight application default. On the 11 answerable questions in Milestone 8’s reviewed development subset, the BGE-small hybrid scored .823 nDCG@5 at 60.9 ms median query latency. BM25 scored .741 at 4.9 ms. The public demo serves 74 original chapter notes and practice checks, with SQLite progress. A configured tutor can cite those notes. Live answer quality remains unmeasured. See the [Milestone 8 report](docs/milestone8.md) and the [public demo guide](docs/PUBLIC_DEMO.md).
+
 ## Screens and learning workflow
 
 1. Select Class 11 or 12 and a PCM subject.
@@ -37,7 +47,7 @@ The public offline demo deliberately abstains when the evidence or generation pr
 ### 1. Applied AI and RAG engineering
 
 - Modular retrieval, context-building and generation-provider boundaries.
-- BM25 lexical retrieval for exact terminology and textbook phrasing.
+- BM25 is the application default. Set `SMARTED_RETRIEVAL=hybrid` with verified local assets and dense dependencies to use the existing MiniLM hybrid.
 - MiniLM dense embeddings for semantic similarity experiments.
 - Reciprocal Rank Fusion (RRF) to combine lexical and dense rankings.
 - Page-level evidence assembly with class, subject, chapter and page provenance.
@@ -234,8 +244,8 @@ Open [http://127.0.0.1:8765](http://127.0.0.1:8765).
 ### Docker
 
 ```bash
-docker build -t smarted:local .
-docker run --rm -p 8000:8000 -v smarted-data:/app/data smarted:local
+docker compose up --build -d
+docker compose ps
 ```
 
 Open [http://localhost:8000](http://localhost:8000).

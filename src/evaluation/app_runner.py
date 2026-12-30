@@ -4,7 +4,9 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
+from math import ceil
 from pathlib import Path
+from statistics import median
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -83,7 +85,10 @@ def run_application_replay(
     *,
     use_hybrid: bool = True,
     diagnose_scope: bool = False,
+    dense_only: bool = False,
 ) -> Path:
+    if dense_only and (not use_hybrid or diagnose_scope):
+        raise ValueError("MiniLM-only mode cannot use BM25-only mode or hybrid scope diagnosis")
 
     queries = load_jsonl(dataset_path)
     validate_dataset(queries)
@@ -137,7 +142,8 @@ def run_application_replay(
             (5,),
         )
 
-    retrieval = Retrieval(Curriculum(), use_hybrid)
+    curriculum = Curriculum()
+    retrieval = Retrieval(curriculum, use_hybrid, dense_only=True) if dense_only else Retrieval(curriculum, use_hybrid)
 
     adapter = ApplicationRetrievalAdapter(
         retrieval,
@@ -151,6 +157,8 @@ def run_application_replay(
     )
 
     summary = aggregate_metrics(results)
+    cold_first_ms = results[0]["adapter_latency_ms"]
+    subsequent_ms = sorted(row["adapter_latency_ms"] for row in results[1:])
 
     by_grade_subject = aggregate_by(
         results,
@@ -233,7 +241,7 @@ def run_application_replay(
         "%Y%m%dT%H%M%SZ"
     )
 
-    mode = "hybrid" if use_hybrid else "bm25"
+    mode = "minilm_dense" if dense_only else "hybrid" if use_hybrid else "bm25"
 
     output = (
         output_dir
@@ -276,6 +284,12 @@ def run_application_replay(
         "max_results": adapter.max_results,
         "cutoffs": list(cutoffs),
         "summary": summary,
+        "adapter_latency_ms": {
+            "first_query": cold_first_ms,
+            "subsequent_count": len(subsequent_ms),
+            "subsequent_p50": median(subsequent_ms) if subsequent_ms else None,
+            "subsequent_p95_nearest_rank": subsequent_ms[ceil(.95 * len(subsequent_ms)) - 1] if subsequent_ms else None,
+        },
         "by_grade_subject": by_grade_subject,
         "ranking_comparison": ranking_comparison,
         "retrieval_modes": modes,
@@ -321,10 +335,16 @@ def main() -> None:
         help="Optional historical report for top-five comparison",
     )
 
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
         "--bm25-only",
         action="store_true",
         help="Run the app with hybrid retrieval disabled",
+    )
+    modes.add_argument(
+        "--minilm-only",
+        action="store_true",
+        help="Rank by MiniLM alone after the application scope and lexical gates",
     )
 
     parser.add_argument(
@@ -359,6 +379,7 @@ def main() -> None:
             args.configuration,
             use_hybrid=not args.bm25_only,
             diagnose_scope=args.diagnose_scope,
+            dense_only=args.minilm_only,
         )
 
     except ValueError as exc:

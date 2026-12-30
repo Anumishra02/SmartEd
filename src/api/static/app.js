@@ -179,7 +179,14 @@ function tutorResult(result) {
   const citations = new Set((result.citations || []).map(citation => citation.page_id));
   const evidence = (result.evidence || []).filter(item => result.status !== 'ok' || citations.has(item.page_id));
   if (!notes.length && !evidence.length && !result.answer) return errorBox(result.error || result.abstention_reason || 'Try a more specific textbook question.');
-  return `<section class="card tutor-result"><h2>${result.status === 'ok' ? 'Tutor answer' : 'Study references'}</h2>${result.error ? errorBox(result.error) : ''}${result.answer ? `<p>${esc(result.answer)}</p>` : ''}${result.explanation ? `<h3>Explanation</h3><p>${esc(result.explanation)}</p>` : ''}${notes.length ? `<h3>Chapter notes</h3><div class="stack">${notes.map(note => `<div class="source-card"><a href="#lesson/${note.id}"><strong>${esc(note.title)} →</strong></a><p>${esc(note.study_note)}</p></div>`).join('')}</div>` : ''}${evidence.length ? `<h3>Textbook evidence</h3><div class="stack">${evidence.map(item => `<details class="source-card"><summary>${esc(item.chapter_title || item.subject)} · ${item.printed_page == null ? 'PDF p.' : 'p.'} ${esc(item.printed_page ?? item.physical_pdf_page)}</summary><p>${esc(item.excerpt)}</p><button type="button" class="button secondary" data-action="page" data-id="${esc(item.page_id)}" data-label="${esc(item.printed_page ?? item.physical_pdf_page)}">Open original page</button></details>`).join('')}</div>` : ''}</section>`;
+  const sources = evidence.map(item => {
+    const note = item.source_kind === 'study_note';
+    const label = note ? 'Study note' : `${item.printed_page == null ? 'PDF p.' : 'p.'} ${esc(item.printed_page ?? item.physical_pdf_page)}`;
+    const action = note ? `<a href="#lesson/${esc(item.chapter_id)}">Open study note</a>`
+      : `<button type="button" class="button secondary" data-action="page" data-id="${esc(item.page_id)}" data-label="${esc(item.printed_page ?? item.physical_pdf_page)}">Open original page</button>`;
+    return `<details class="source-card"><summary>${esc(item.chapter_title || item.subject)} · ${label}</summary><p>${esc(item.excerpt)}</p>${action}</details>`;
+  });
+  return `<section class="card tutor-result"><h2>${result.status === 'ok' ? 'Tutor answer' : 'Study references'}</h2>${result.error ? errorBox(result.error) : ''}${result.answer ? `<p>${esc(result.answer)}</p>` : ''}${result.explanation ? `<h3>Explanation</h3><p>${esc(result.explanation)}</p>` : ''}${notes.length ? `<h3>Chapter notes</h3><div class="stack">${notes.map(note => `<div class="source-card"><a href="#lesson/${note.id}"><strong>${esc(note.title)} →</strong></a><p>${esc(note.study_note)}</p></div>`).join('')}</div>` : ''}${sources.length ? `<h3>Evidence</h3><div class="stack">${sources.join('')}</div>` : ''}</section>`;
 }
 
 function progress() {

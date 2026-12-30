@@ -22,7 +22,7 @@ def terms(query):
 
 
 class Curriculum:
-    def __init__(self, root=ROOT):
+    def __init__(self, root=ROOT, *, page_map=None):
         self.root = root
         with Path(__file__).with_name("curriculum.tsv").open(encoding="utf-8", newline="") as source:
             rows = list(csv.DictReader(source, delimiter="|"))
@@ -35,7 +35,7 @@ class Curriculum:
             row.update(grade=int(grade), subject=subject.title(), number=int(number), pages=[])
             self.chapters[row["id"]] = row
 
-        mapping_path = root / "reports/pcm_chapter_page_map_v2.json"
+        mapping_path = page_map or root / "reports/pcm_chapter_page_map_v2.json"
         corpus_path = root / "data/processed/pcm_pages_v1.jsonl"
         self.pages = {}
         if mapping_path.is_file():

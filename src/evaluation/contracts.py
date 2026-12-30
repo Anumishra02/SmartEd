@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any
 
 SCHEMA_VERSION = "1.0"
-LABELS = {"direct": 2, "partial": 1, "irrelevant": 0, "unjudged": None}
+LABELS = {"direct": 2, "partial": 1, "abstention_support": 0, "irrelevant": 0, "unjudged": None}
 ANSWERABILITY = {"answerable", "unanswerable", "out_of_scope"}
 SPLITS = {"development", "test"}
 ADJUDICATION_STATES = {"silver", "single_review", "double_review", "adjudicated"}
@@ -92,10 +92,12 @@ def validate_dataset(rows: list[dict[str, Any]]) -> None:
             if not isinstance(reviewers, list) or any(not isinstance(x, str) or not x for x in reviewers):
                 raise ValueError(f"{prefix} has invalid reviewer metadata")
             if (row["adjudication_state"] != "silver"
-                    and label in {"direct", "partial", "irrelevant"} and not reviewers):
+                    and label != "unjudged" and not reviewers):
                 raise ValueError(f"{prefix} judgment {page_id} requires reviewer provenance")
             if row["adjudication_state"] == "silver" and reviewers:
                 raise ValueError(f"{prefix} silver judgments must not claim human reviewers")
+            if label == "abstention_support" and row["answerability"] == "answerable":
+                raise ValueError(f"{prefix} abstention evidence requires an abstention question")
         if row["answerability"] == "answerable" and not any(
             item["label"] in {"direct", "partial"} for item in row["judgments"]
         ):
