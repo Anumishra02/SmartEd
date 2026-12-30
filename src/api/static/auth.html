@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+ feature/smarted-milestone-8
   <meta name="theme-color" content="#f5f5fb">
   <title>SmartEd · Your learning account</title>
   <link rel="stylesheet" href="/assets/auth.css?v=4">
@@ -87,6 +88,49 @@
           <a id="guest-link" class="guest-link" href="/">Continue as guest <span aria-hidden="true">↗</span></a>
         </footer>
       </div>
+
+  <meta name="theme-color" content="#f8f7fb">
+  <title>SmartEd · Your learning account</title>
+  <link rel="stylesheet" href="/assets/auth.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script type="module" src="/assets/auth.js"></script>
+</head>
+<body>
+  <main class="auth-layout">
+    <section class="auth-story">
+      <a class="brand" href="/"><span class="brand-mark">✦</span><span>SmartEd<small>LEARN WITH CLARITY</small></span></a>
+      <div class="story-copy">
+        <span class="eyebrow">YOUR PERSONAL LEARNING SPACE</span>
+        <h1>Make every<br>study session<br><em>count.</em></h1>
+        <p>Your chapters, practice, progress and revision — together in one calm, focused workspace.</p>
+        <div class="story-points"><span>01&nbsp; Learn at your pace</span><span>02&nbsp; Build consistent habits</span><span>03&nbsp; See your progress</span></div>
+      </div>
+      <div class="story-orbit" aria-hidden="true"><span>∫</span><span>π</span><span>λ</span><b>✦</b></div>
+      <small class="story-foot">SMARTED · CLASS 11 &amp; 12 PCM</small>
+    </section>
+    <section class="auth-panel">
+      <a class="mobile-brand" href="/">✦ SmartEd</a>
+      <div class="auth-card">
+        <div id="eyebrow" class="eyebrow">WELCOME BACK</div>
+        <h2 id="title">Sign in to SmartEd</h2>
+        <p id="subtitle" class="muted">Continue where your learning left off.</p>
+        <div id="notice" role="status" aria-live="polite"></div>
+        <form id="auth-form" class="form-stack">
+          <label id="name-wrap" class="field" hidden>Full name<input name="name" autocomplete="name" maxlength="60"></label>
+          <label id="email-wrap" class="field">Email address<input name="email" type="email" autocomplete="email" required></label>
+          <label id="grade-wrap" class="field" hidden>Class<select name="grade"><option value="11">Class 11</option><option value="12">Class 12</option></select></label>
+          <label id="password-wrap" class="field">Password<input name="password" type="password" autocomplete="current-password" minlength="12" required></label>
+          <label id="confirm-wrap" class="field" hidden>Confirm password<input name="confirm" type="password" autocomplete="new-password"></label>
+          <a id="forgot-link" class="forgot" href="/auth?mode=forgot">Forgot password?</a>
+          <p id="error" class="error" role="alert"></p>
+          <button id="submit" class="primary" type="submit">Sign in</button>
+        </form>
+        <div id="google-area" class="google-area"><div class="separator"><span>or continue with</span></div><div id="google-button"></div></div>
+        <p id="switch" class="switch">New to SmartEd? <a href="/auth?mode=register">Create an account</a></p>
+        <a class="guest-link" href="/">Continue as guest</a>
+      </div>
+      <p class="legal">By continuing, you agree to use SmartEd responsibly. Your learning data stays associated with your account.</p>
+ main
     </section>
   </main>
 </body>
