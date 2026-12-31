@@ -28,6 +28,7 @@ from .curriculum import ROOT, Curriculum, terms
 from .student import StudentStore
 from .auth import AuthStore, DuplicateEmailError
 from .limits import RequestBodyLimit
+from .reader import BookUnavailable, TextbookLibrary, page_words, pdf_inventory, render_texture
 from google.oauth2 import id_token as google_id_token
 from google.auth.transport.requests import Request as GoogleRequest
 
@@ -38,6 +39,7 @@ Grade = Literal[11, 12]
 QueryGrade = Annotated[int, Query(ge=11, le=12)]
 Subject = Literal["Physics", "Chemistry", "Mathematics"]
 Chapter = Annotated[str, StringConstraints(pattern=r"^(11|12)-(physics|chemistry|mathematics)-[0-9]{1,2}$")]
+BookID = Annotated[str, StringConstraints(pattern=r"^[a-f0-9]{64}$")]
 Answer = Annotated[str, StringConstraints(max_length=3000)]
 logger = logging.getLogger(__name__)
 
@@ -91,6 +93,14 @@ class Profile(BaseModel):
 class LessonUpdate(BaseModel):
     completed: bool | None = None
     saved: bool | None = None
+
+
+class ReadingPosition(BaseModel):
+    page: int = Field(ge=1)
+
+
+class ReadingBookmark(BaseModel):
+    note: str = Field(default="", max_length=300)
 
 
 class Scope(BaseModel):
@@ -192,6 +202,7 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=None, provider=None)
     @asynccontextmanager
     async def lifespan(app):
         app.state.catalog = curriculum if curriculum is not None else Curriculum()
+        app.state.reader = TextbookLibrary(app.state.catalog)
         app.state.sessions = QuizSessionManager(db_path)
         app.state.students = StudentStore(db_path)
         app.state.auth = AuthStore(db_path)
@@ -530,6 +541,64 @@ def create_app(db_path=None, *, curriculum=None, use_hybrid=None, provider=None)
         except (SourcePDFError, OSError, RuntimeError, IndexError, ImportError):
             raise HTTPException(404, "The verified source PDF is unavailable on this device.") from None
         return Response(data, media_type="image/png")
+
+    def reader_page(book, page):
+        try:
+            source = app.state.reader.source(book)
+            count, _, _ = pdf_inventory(source)
+        except BookUnavailable as error:
+            raise HTTPException(404, str(error)) from None
+        except (OSError, RuntimeError, ValueError, ImportError):
+            raise HTTPException(404, "The registered textbook PDF could not be opened.") from None
+        if not 1 <= page <= count:
+            raise HTTPException(404, "This page is outside the textbook.")
+        return source
+
+    @app.get("/api/reader/chapters/{chapter_id}")
+    def reader_book(chapter_id: Chapter, student: Learner):
+        catalog_entry(chapter_id)
+        try:
+            book = app.state.reader.for_chapter(chapter_id)
+        except BookUnavailable as error:
+            raise HTTPException(404, str(error)) from None
+        except (OSError, RuntimeError, ValueError, ImportError):
+            raise HTTPException(404, "The registered textbook PDF could not be opened.") from None
+        return book | {"reading": app.state.students.reading_state(student, book["id"], book["page_count"])}
+
+    @app.get("/api/reader/books/{book}/pages/{page}")
+    def reader_texture(book: BookID, page: int, student: Learner, dpi: Literal["110", "170", "240"] = "110"):
+        source = reader_page(book, page)
+        try:
+            data = render_texture(source, page, int(dpi))
+        except (BookUnavailable, OSError, RuntimeError, ValueError, IndexError, ImportError):
+            raise HTTPException(404, "This textbook page could not be rendered.") from None
+        return Response(data, media_type="image/png")
+
+    @app.get("/api/reader/books/{book}/pages/{page}/words")
+    def reader_text(book: BookID, page: int, student: Learner):
+        source = reader_page(book, page)
+        try:
+            return page_words(source, page)
+        except (BookUnavailable, OSError, RuntimeError, ValueError, IndexError, ImportError):
+            raise HTTPException(404, "Selectable text is unavailable for this page.") from None
+
+    @app.put("/api/reader/books/{book}/position")
+    def reader_position(book: BookID, body: ReadingPosition, student: Learner):
+        reader_page(book, body.page)
+        app.state.students.reading_position(student, book, body.page)
+        return {"status": "ok"}
+
+    @app.put("/api/reader/books/{book}/bookmarks/{page}")
+    def reader_save_bookmark(book: BookID, page: int, body: ReadingBookmark, student: Learner):
+        reader_page(book, page)
+        app.state.students.reading_bookmark(student, book, page, body.note.strip())
+        return {"status": "ok"}
+
+    @app.delete("/api/reader/books/{book}/bookmarks/{page}")
+    def reader_remove_bookmark(book: BookID, page: int, student: Learner):
+        reader_page(book, page)
+        app.state.students.reading_bookmark(student, book, page, None)
+        return {"status": "ok"}
 
     @app.post("/api/tutor")
     def tutor(body: Ask, student: Learner, request: Request):

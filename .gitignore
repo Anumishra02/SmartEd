@@ -9,6 +9,8 @@ reports/*.txt
 *.jpg
 *.jpeg
 *.webp
+!docs/media/smarted-overview.webp
+!docs/media/smarted-library.webp
 data/**/*.png
 data/**/*.jpg
 data/**/*.jpeg

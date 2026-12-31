@@ -39,6 +39,14 @@ class StudentStore:
                     stage INTEGER NOT NULL, due TEXT NOT NULL, last_review TEXT NOT NULL,
                     PRIMARY KEY(owner_id, chapter_id)
                 );
+                CREATE TABLE IF NOT EXISTS reader_positions (
+                    owner_id TEXT NOT NULL, book_id TEXT NOT NULL, page INTEGER NOT NULL,
+                    PRIMARY KEY(owner_id, book_id)
+                );
+                CREATE TABLE IF NOT EXISTS reader_bookmarks (
+                    owner_id TEXT NOT NULL, book_id TEXT NOT NULL, page INTEGER NOT NULL, note TEXT NOT NULL,
+                    PRIMARY KEY(owner_id, book_id, page)
+                );
             """)
 
     @contextmanager
@@ -74,6 +82,27 @@ class StudentStore:
                           ON CONFLICT(owner_id, chapter_id) DO UPDATE SET opened_at=CURRENT_TIMESTAMP,
                           completed=coalesce(?, lessons.completed), saved=coalesce(?, lessons.saved)""",
                        (owner, chapter, completed, saved, completed, saved))
+
+    def reading_state(self, owner, book, total):
+        with self.connection() as db:
+            position = db.execute("SELECT page FROM reader_positions WHERE owner_id=? AND book_id=?", (owner, book)).fetchone()
+            marks = db.execute("""SELECT page, note FROM reader_bookmarks WHERE owner_id=? AND book_id=?
+                                AND page BETWEEN 1 AND ? ORDER BY page""", (owner, book, total)).fetchall()
+        return {"page": position["page"] if position and 1 <= position["page"] <= total else None,
+                "bookmarks": [dict(mark) for mark in marks]}
+
+    def reading_position(self, owner, book, page):
+        with self.connection() as db:
+            db.execute("""INSERT INTO reader_positions VALUES (?, ?, ?) ON CONFLICT(owner_id, book_id)
+                          DO UPDATE SET page=excluded.page""", (owner, book, page))
+
+    def reading_bookmark(self, owner, book, page, note):
+        with self.connection() as db:
+            if note is None:
+                db.execute("DELETE FROM reader_bookmarks WHERE owner_id=? AND book_id=? AND page=?", (owner, book, page))
+            else:
+                db.execute("""INSERT INTO reader_bookmarks VALUES (?, ?, ?, ?) ON CONFLICT(owner_id, book_id, page)
+                              DO UPDATE SET note=excluded.note""", (owner, book, page, note))
 
     def review(self, owner, chapter, recalled, *, missed_again=False):
         now = today()
