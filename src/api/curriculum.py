@@ -38,12 +38,16 @@ class Curriculum:
         mapping_path = page_map or root / "reports/pcm_chapter_page_map_v2.json"
         corpus_path = root / "data/processed/pcm_pages_v1.jsonl"
         self.pages = {}
+        self.book_sources = {}
         if mapping_path.is_file():
             mapping = json.loads(mapping_path.read_text(encoding="utf-8"))
             for chapter in mapping["chapters"]:
                 key = f"{chapter['class']}-{chapter['subject'].lower()}-{chapter['chapter_number']}"
                 if key not in self.chapters:
                     continue
+                digest = chapter.get("source_sha256") or ""
+                if chapter.get("source_pdf") and re.fullmatch(r"[a-f0-9]{64}", digest):
+                    self.book_sources[key] = (chapter["source_pdf"], digest)
                 for page in chapter["mapped_physical_pages"]:
                     pid = page["page_id"]
                     if pid in self.pages or not re.fullmatch(r"[a-f0-9]{64}", pid):

@@ -1,0 +1,226 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/assets/fonts/instrument-serif.woff2") format("woff2");
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/assets/fonts/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: Inter;
+  src: url("/assets/fonts/inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --theme-light: 0%;
+  --background: color-mix(in srgb, #071724, #edf3f6 var(--theme-light));
+  --surface: color-mix(in srgb, #102432, #fafcfd var(--theme-light));
+  --surface-raised: color-mix(in srgb, #183441, #dde9ee var(--theme-light));
+  --field: color-mix(in srgb, #0c202d, #f1f6f8 var(--theme-light));
+  --ink: color-mix(in srgb, #f4f7f6, #102833 var(--theme-light));
+  --muted: color-mix(in srgb, #bbc9d0, #3f5c68 var(--theme-light));
+  --dim: color-mix(in srgb, #a0b3bd, #4e6674 var(--theme-light));
+  --line: color-mix(in srgb, #e8f8ff25, #13344324 var(--theme-light));
+  --line-strong: color-mix(in srgb, #e8f8ff49, #1334434a var(--theme-light));
+  --accent: color-mix(in srgb, #edf7fa, #123d50 var(--theme-light));
+  --accent-hover: color-mix(in srgb, #d2edf4, #17556c var(--theme-light));
+  --accent-text: color-mix(in srgb, #c5e9f3, #134860 var(--theme-light));
+  --accent-ink: color-mix(in srgb, #082431, #f4faff var(--theme-light));
+  --accent-soft: color-mix(in srgb, #99d8e521, #376d8820 var(--theme-light));
+  --blue: color-mix(in srgb, #b3e2f5, #23546d var(--theme-light));
+  --blue-soft: color-mix(in srgb, #9ed5ed23, #608fb523 var(--theme-light));
+  --error: color-mix(in srgb, #ffdce4, #86253b var(--theme-light));
+  --error-surface: color-mix(in srgb, #a3405750, #ae304012 var(--theme-light));
+  --glass: color-mix(in srgb, #102b39eb, #f5fbfff0 var(--theme-light));
+  --shadow: color-mix(in srgb, 0 18px 48px #0004, 0 16px 50px #122d4b23 var(--theme-light));
+  --math-ink: color-mix(in srgb, #d3c4fc, #593e92 var(--theme-light));
+  --scene-base: #061725;
+  --scene-ink: #f9fbff;
+  --scene-muted: #c6d8e3;
+  --scene-line: #e7f8ff55;
+  --scene-focus: #b7eafc;
+  --ease: cubic-bezier(.22,.78,.23,1);
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: Inter, "Segoe UI", system-ui, sans-serif;
+  font-family: var(--font-body);
+  background: var(--background);
+  color: var(--ink);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --theme-light: 100%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--line-strong);
+  box-shadow: inset 0 1px #ffffff26;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.brand {
+  font: 400 2.15rem/.95 var(--font-display);
+  letter-spacing: -.025em;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.brand span { color: var(--accent-text); }
+
+.landscape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.theme-toggle {
+  --toggle-width: 68px;
+  --lens-width: 34px;
+  --lens-inset: 3px;
+  --lens-position: 1;
+  --lens-strain: 0;
+  --optics: 1;
+  --lens-travel: calc(var(--toggle-width) - var(--lens-width) - 2 * var(--lens-inset));
+  --toggle-ink: color-mix(in srgb, #edf6ff, #16384d var(--theme-light));
+  --toggle-rail: color-mix(in srgb, #101d2bf2, #b9c9d8f5 var(--theme-light));
+  --toggle-rim: color-mix(in srgb, #d7edff57, #f3faffcf var(--theme-light));
+  --glass-tint: color-mix(in srgb, #53779056, #b8d3e582 var(--theme-light));
+  --glass-highlight: color-mix(in srgb, #ceebff60, #ffffffdf var(--theme-light));
+  --glass-shadow: color-mix(in srgb, #020c1859, #25435636 var(--theme-light));
+  position: relative;
+  flex: 0 0 auto;
+  width: var(--toggle-width);
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--toggle-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+:root[data-theme="light"] .theme-toggle { --lens-position: 0; --optics: 0; }
+.theme-track {
+  position: absolute;
+  inset: 9px 0;
+  border: 1px solid var(--toggle-rim);
+  border-radius: inherit;
+  background: linear-gradient(180deg, #e5f7ff30, transparent 53%, #06132132), var(--toggle-rail);
+  box-shadow: inset 0 1px #edf9ff33, inset 0 -2px 4px #05111f27, 0 2px 5px var(--glass-shadow);
+}
+.theme-toggle:hover .theme-track { border-color: #d9eeff98; }
+.theme-thumb {
+  position: absolute;
+  top: 50%;
+  left: var(--lens-inset);
+  display: grid;
+  place-items: center;
+  width: var(--lens-width);
+  height: 40px;
+  border-radius: 46% / 40%;
+  transform: translate3d(calc(var(--lens-position) * var(--lens-travel)), -50%, 0)
+             scale(calc(1 + .04 * var(--lens-strain)), calc(1 - .13 * var(--lens-strain)));
+  transition: scale .14s var(--ease);
+}
+.theme-toggle:active .theme-thumb {
+  scale: 1.015 .92;
+  transition-duration: .065s;
+}
+.theme-glass {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid var(--toggle-rim);
+  border-radius: inherit;
+  background: radial-gradient(ellipse at calc(27% + 42% * var(--optics)) 2%, #ebf8ff45, transparent 58%),
+              radial-gradient(ellipse at calc(70% - 40% * var(--optics)) 100%, #b7ddfa2b, transparent 60%),
+              var(--glass-tint);
+  box-shadow: inset 0 1px 2px #eff9ff75, inset 0 -2px 4px #deeeff36,
+              inset 1px 0 #a4eaff33, inset -1px 0 #e6c3ff2b,
+              0 4px 8px var(--glass-shadow);
+}
+.theme-glass::before, .theme-glass::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.theme-glass::before {
+  inset: 1px 1px 46%;
+  border-radius: 55% 50% 38% 35% / 76% 75% 29% 20%;
+  background: linear-gradient(158deg, var(--glass-highlight), #e8f5ff10 72%);
+  border-bottom: 1px solid #effaff40;
+  opacity: calc(.7 + .23 * var(--lens-strain));
+  transform: translateX(calc(-2.5px + var(--optics) * 5px))
+             rotate(calc(-13deg + var(--optics) * 26deg));
+}
+.theme-glass::after {
+  inset: 60% 1px 1px;
+  border-radius: 28% 44% 52% 47% / 18% 31% 65% 75%;
+  background: linear-gradient(0deg, var(--glass-highlight), #f1f9ff05 83%);
+  border-top: 1px solid #eaf6ff2e;
+  opacity: .62;
+  transform: translateX(calc(2px - var(--optics) * 4px))
+             rotate(calc(8deg - var(--optics) * 16deg));
+}
+@supports ((backdrop-filter: blur(4px)) or (-webkit-backdrop-filter: blur(4px))) {
+  .theme-glass {
+    -webkit-backdrop-filter: blur(4px) saturate(145%) contrast(1.08);
+    backdrop-filter: blur(4px) saturate(145%) contrast(1.08);
+  }
+}
+.theme-moon, .theme-sun {
+  position: relative;
+  grid-area: 1 / 1;
+  width: 16px;
+  height: 16px;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, #e2f0ffac, #f3fbff50 var(--theme-light)));
+}
+.theme-moon::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 50%;
+  background: currentColor;
+  -webkit-mask-image: radial-gradient(circle 7.4px at 73% 24%, transparent 94%, #000);
+  mask-image: radial-gradient(circle 7.4px at 73% 24%, transparent 94%, #000);
+}
+.theme-sun { background: radial-gradient(circle, currentColor 0 3.2px, transparent 3.6px); }
+.theme-sun::before, .theme-sun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(currentColor, currentColor) center top / 1.4px 2.7px no-repeat,
+              linear-gradient(currentColor, currentColor) center bottom / 1.4px 2.7px no-repeat,
+              linear-gradient(currentColor, currentColor) left center / 2.7px 1.4px no-repeat,
+              linear-gradient(currentColor, currentColor) right center / 2.7px 1.4px no-repeat;
+}
+.theme-sun::after { transform: rotate(45deg); }
+:root:not([data-theme="light"]) .theme-sun,
+:root[data-theme="light"] .theme-moon { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle:active .theme-thumb { scale: none; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+    animation-duration: .01ms !important;
+  }
+}

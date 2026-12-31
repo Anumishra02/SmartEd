@@ -1,337 +1,128 @@
-# SmartEd — Evidence-Grounded AI Learning Platform
+<div align="center">
 
-> **A portfolio project in applied AI engineering, information retrieval, NLP, scientific-document processing, backend engineering and data-science evaluation.**
+# SmartEd
 
-SmartEd is a Class 11–12 Physics, Chemistry and Mathematics (PCM) learning platform. It combines a student-facing learning application with a research workspace for textbook retrieval, retrieval evaluation, evidence-grounded tutoring and scientific formula/document understanding.
+**A study workspace for Class 11 & 12 Physics, Chemistry and Mathematics.**
 
-The project is designed around a practical question: **how do we build an AI learning system whose answers, retrieval behavior and limitations can be inspected and evaluated—not merely demonstrated?**
+Explore the library, practise by chapter, get help grounded in study evidence, and return to the topics you need to revise.
 
----
+[Run the demo](#run-smarted) · [Tour the app](#the-student-experience) · [See the results](#what-the-retrieval-experiments-showed) · [Explore the architecture](#how-it-works)
 
-## Product at a glance
+[![SmartEd CI](https://github.com/Anumishra02/SmartEd/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Anumishra02/SmartEd/actions/workflows/ci.yml)
 
-- **74 authored chapter experiences** across Class 11 and 12 Physics, Chemistry and Mathematics.
-- Chapter notes, original knowledge checks, answer feedback, progress tracking and spaced revision.
-- A FastAPI backend and responsive browser application.
-- A modular RAG pipeline with lexical and dense retrieval components.
-- A shared retrieval evaluation framework with saved-ranking replay and an adapter for the application's actual retrieval path.
-- A separate scientific-document research track for formula recognition and document extraction.
-- An offline public-demo mode that does not require private NCERT source assets or an AI API key.
+<img src="docs/media/smarted-overview.webp" alt="SmartEd's study workspace with its night landscape, class selector and library entry point" width="1200">
 
-> **Honest capability boundary:** the public repository does not contain NCERT PDFs, extracted textbook content, page images, embeddings, private annotations or held-out evaluation data. Textbook page previews and the full local hybrid index require separately provisioned, hash-verified assets. Live AI generation requires a configured provider.
+**74 original chapter notes and knowledge checks** &nbsp;·&nbsp; **6 subject shelves** &nbsp;·&nbsp; **Offline demo**
 
-## Measured milestones
+</div>
 
-**Research status.** PCM-Bench now has 110 private AI-assisted development questions across Class 11 and 12 Physics, Chemistry and Mathematics. The CPU comparison used 61 chapter-disjoint development queries, including 53 answerable queries for ranking metrics. BM25 scored 0.515 nDCG@5 at 3.6 ms median query latency, and BM25 + BGE-small RRF scored 0.551 at 48.2 ms. The chapter-bootstrap interval for that difference includes zero. A CPU weak-supervision pilot sampled from 49 verified triplets and scored 0.437 nDCG@5 versus a matched pretrained MiniLM score of 0.461. See the [Milestone 5 report](docs/milestone5.md) for the comparison, tutor checks and reproduction commands, and the [gold evaluation protocol](docs/milestone4.md) for independent review.
+## The student experience
 
-**Evaluation reliability.** Milestone 6 re-ran BM25 and both pretrained hybrids and reproduced all 61 top-ten rankings for each. A blinded, AI-assisted textbook review raised per-system top-five judgment coverage from 25% to 98% on 12 selected questions. The BGE-small hybrid scored .802 nDCG@5 versus BM25's .723 on the 11 answerable cases in that subset. The training audit found mislabeled negatives and broad passage truncation. Live tutor answer quality remains unmeasured. See the [Milestone 6 report](docs/milestone6.md).
+| Workflow | What you can do |
+| --- | --- |
+| **Find a chapter** | Browse Physics, Chemistry and Mathematics shelves for each class. Search by chapter and save chapters to revisit. |
+| **Study and practise** | Read original notes, take chapter checks or curriculum quizzes, and see feedback after submitting. |
+| **Track and revise** | Mark lessons complete, see activity and practice progress, and review topics missed in chapter checks. |
+| **Ask the tutor** | Find relevant notes offline. An explicitly configured provider enables answers with source references, photo questions and AI-generated practice. |
+| **Read a textbook** | Open a registered local volume as a book, turn pages by click or drag, jump to a chapter, zoom, select text, bookmark pages and resume reading. |
 
-**Evidence-aware retrieval.** Milestone 7 audited all 49 weak-training triplets and replaced 14 unsuitable negatives. The 128-token head retained 17 of 49 checked training spans. Evidence-centered training retained all 49. On the same 61-query development release, frozen BGE-small sentence windows scored .622 nDCG@5 versus .405 with head truncation. MiniLM equation windows scored .529 versus .376. Corrected MiniLM fine-tuning gave mixed results across two CPU seeds, so the evaluation retains the frozen encoder. See the [Milestone 7 report](docs/milestone7.md) for the controlled runs and provider instructions.
+<div align="center">
+<img src="docs/media/smarted-library.webp" alt="The SmartEd library with class and subject filters, chapter search, and three subject shelves" width="1200">
+</div>
 
-**Deployment and retrieval selection.** BM25 is the lightweight application default. On the 11 answerable questions in Milestone 8’s reviewed development subset, the BGE-small hybrid scored .823 nDCG@5 at 60.9 ms median query latency. BM25 scored .741 at 4.9 ms. The public demo serves 74 original chapter notes and practice checks, with SQLite progress. A configured tutor can cite those notes. Live answer quality remains unmeasured. See the [Milestone 8 report](docs/milestone8.md) and the [public demo guide](docs/PUBLIC_DEMO.md).
+The public demo uses original study material and works in guest mode without an API key. Textbook page rendering uses separately registered local PDFs. Email and Google sign-in have their own configuration. See the [demo walkthrough](docs/PUBLIC_DEMO.md), [provider setup](docs/milestone8.md#provider-setup-and-tutor-evaluation), and [authentication setup](docs/AUTH_SETUP.md).
 
-## Screens and learning workflow
+## Run SmartEd
 
-1. Select Class 11 or 12 and a PCM subject.
-2. Open a chapter and study the authored notes.
-3. Complete the chapter knowledge check and inspect feedback.
-4. Track activity and revisit missed topics through the revision queue.
-5. Where approved local textbook assets are provisioned, retrieve page-level evidence for tutor workflows.
+Clone the repository and enter it.
 
-The public offline demo deliberately abstains when the evidence or generation provider required for an answer is unavailable.
-
----
-
-## Engineering highlights
-
-### 1. Applied AI and RAG engineering
-
-- Modular retrieval, context-building and generation-provider boundaries.
-- BM25 is the application default. Set `SMARTED_RETRIEVAL=hybrid` with verified local assets and dense dependencies to use the existing MiniLM hybrid.
-- MiniLM dense embeddings for semantic similarity experiments.
-- Reciprocal Rank Fusion (RRF) to combine lexical and dense rankings.
-- Page-level evidence assembly with class, subject, chapter and page provenance.
-- Citation membership validation against the supplied retrieval context.
-- Explicit unavailable/abstain behavior when evidence or a provider is missing.
-- Image-input validation interfaces for multimodal tutoring workflows.
-
-### 2. Information retrieval and evaluation
-
-The Retrieval Evaluation Lab provides:
-
-- Versioned JSONL query/judgment contracts.
-- Split-leakage validation at chapter/topic-group level.
-- Reviewer provenance and adjudication-state tracking.
-- Precision@K, Recall@K, MRR and nDCG with explicit denominators.
-- Duplicate-page handling and judged-coverage reporting.
-- Saved-ranking replay for historical experiments.
-- An application adapter that calls the same retrieval service used by the tutor.
-- Retrieval-mode, fallback, scope-diagnostic and latency reporting.
-- Input and code fingerprints in local experiment manifests.
-
-**Why this matters:** an aggregate Recall@5 score can hide meaningful ranking changes. The evaluation lab compares the actual top-ranked pages produced by the application and retains per-query diagnostics.
-
-### 3. Backend and product engineering
-
-- Python 3.13 and FastAPI application/API structure.
-- Modular monolith architecture with clear API, RAG, quiz, curriculum and evaluation boundaries.
-- SQLite-backed local learner, quiz and revision persistence.
-- Owner-scoped quiz access and separation of answer keys from pre-submission question payloads.
-- Deterministic MCQ and short-answer evaluation, plus rubric-based partial credit.
-- Docker packaging with a non-root runtime and health check.
-- GitHub Actions CI for public-safe tests and offline container smoke testing.
-
-### 4. Authentication implementation (in progress)
-
-The authentication work is isolated in [PR #2](https://github.com/Anumishra02/SmartEd/pull/2), not yet merged into `main`.
-
-The branch includes an initial implementation of:
-- Argon2id password hashing.
-- Email/password registration and login.
-- Google Identity Services ID-token verification.
-- Opaque, hashed server-side session tokens.
-- Email-verification and password-reset token workflows.
-- Guest-mode preservation and linking of existing guest learner progress.
-- Responsive sign-in, registration, verification and recovery screens.
-
-**Deployment status:** this is an implementation under review, not a production security certification. Live Google OAuth requires a configured client ID. Email verification and password recovery require a configured delivery provider. Before public account-based deployment, complete the production database migration, security review and end-to-end tests.
-
----
-
-## Architecture
-
-SmartEd is a **modular monolith**, not a microservices system.
-
-```text
-Browser application
-       |
-       v
-FastAPI routes and request validation
-       |
-       +--------------------+----------------------+
-       |                    |                      |
-       v                    v                      v
-Curriculum / student   Quiz engine             RAG pipeline
-activity / revision    and sessions                 |
-       |                    |                       v
-       +--------------------+              Retrieval service
-                            |               /             \
-                            v              v               v
-                      Local SQLite      BM25          MiniLM dense
-                       persistence       lexical       retrieval
-                            |               \             /
-                            |                v           v
-                            |           Reciprocal Rank Fusion
-                            |                     |
-                            |                     v
-                            |             Eligible page evidence
-                            |                     |
-                            |                     v
-                            |             Context construction
-                            |                     |
-                            |                     v
-                            |            Generation provider
-                            |
-                            v
-                   Progress and revision queue
-
-Research workspace (local/protected)
-       |
-       +--> NCERT source processing and page mapping
-       +--> Retrieval corpus/chunk/index generation
-       +--> Retrieval experiment replay and diagnostics
-       +--> Human adjudication and RAG evaluation
-       +--> Formula/OCR/diagram benchmark experiments
+```bash
+git clone https://github.com/Anumishra02/SmartEd.git
+cd SmartEd
 ```
 
-### Repository layout
+**Docker**
 
-```text
-SmartEd/
-├── src/
-│   ├── api/                 # FastAPI app, curriculum, browser assets, student store
-│   ├── rag/                 # Retrieval, context building, generation and image validation
-│   ├── quiz/                # Quiz engine, evaluation and session persistence
-│   ├── evaluation/          # Dataset contracts, metrics, adapters and experiment runners
-│   └── extraction/          # Scientific-document extraction and evaluation tools
-├── tests/                   # Unit, integration and public-demo tests
-├── docs/                    # Architecture, evaluation, setup and engineering decisions
-├── reports/                 # Public-safe research reports and aggregate results
-├── Dockerfile
-├── requirements-app.txt     # Lightweight application environment
-├── requirements-ci.txt     # Public-safe CI environment
-└── README.md
+```bash
+docker compose up --build
 ```
 
----
+Open [localhost:8000](http://127.0.0.1:8000). Compose binds to loopback and keeps progress in a named SQLite volume.
 
-## Retrieval experiments
+<details>
+<summary><strong>Run with Python 3.13</strong></summary>
 
-The following results are from **24 usable development queries** with AI-assisted silver labels. One uncertain query was excluded. These are not human-adjudicated held-out test results.
-
-| Retrieval system | Recall@5 | Recall@10 | MRR@10 | nDCG@10 |
-|---|---:|---:|---:|---:|
-| BM25, 400-token chunks | 0.6875 | 0.7917 | 0.5307 | 0.5792 |
-| BM25, 600-token chunks | 0.7083 | 0.7708 | 0.4973 | 0.5521 |
-| BM25, 800-token chunks | 0.6667 | 0.7708 | 0.5016 | 0.5572 |
-| MiniLM dense baseline | 0.6458 | 0.8333 | 0.4546 | 0.5504 |
-| **Hybrid BM25-400 + MiniLM + RRF (k=60)** | **0.7500** | **0.8542** | **0.6076** | **0.6597** |
-
-A later application-path replay on the same 24-query silver development sample reported:
-
-| Actual application mode | Recall@5 | MRR@5 | nDCG@5 |
-|---|---:|---:|---:|
-| Hybrid | 0.7500 | 0.5965 | 0.6229 |
-| Page-level BM25 fallback | 0.8542 | 0.5542 | 0.6131 |
-
-The application replay also showed that top-five ranking order changed for 14 of 24 queries compared with the saved report, even though Recall@5 did not change. Scope diagnostics explained the changed rankings. This is why SmartEd records per-query ranking traces rather than reporting only one aggregate metric.
-
-**Interpretation:** the sample is small and silver-labelled. It is useful for debugging and experiment design, not for selecting a final model or claiming tutoring accuracy. The human-reviewed retrieval pilot and frozen independent test split remain future validation work.
-
----
-
-## Skills demonstrated
-
-This project provides concrete evidence of work across several engineering disciplines.
-
-| Area | Skills and techniques |
-|---|---|
-| **AI engineering** | RAG architecture, retrieval-augmented generation, evidence/context construction, provider abstraction, abstention behavior, multimodal input validation |
-| **NLP and information retrieval** | BM25, sentence embeddings, semantic search, chunking experiments, RRF, ranking diagnostics |
-| **Data science** | Dataset contracts, annotation provenance, train/dev/test separation, metric design, aggregation, experiment comparison, error analysis |
-| **Evaluation engineering** | Precision@K, Recall@K, MRR, nDCG, judged coverage, replayable benchmarks, human-adjudication workflows |
-| **Scientific document AI** | PDF processing, page mapping, formula extraction experiments, OCR benchmarking, bounding-box/crop evaluation, failure analysis |
-| **Backend engineering** | Python, FastAPI, REST APIs, SQLite, data ownership, session handling, validation, modular architecture |
-| **Security engineering** | Password hashing, opaque sessions, token hashing/expiry, account isolation, origin checks, rate limiting (initial implementation; further production review required) |
-| **Frontend engineering** | Responsive HTML/CSS/JavaScript application, accessible forms, loading/error states, authentication UX and reduced-motion support |
-| **DevOps and tooling** | Docker, non-root containers, health checks, GitHub Actions, dependency profiles, repository privacy checks |
-| **Product engineering** | Student journeys, quiz lifecycle, feedback, progress tracking, spaced revision, offline-first demo behavior |
-
----
-
-## Technology stack
-
-**Backend:** Python 3.13, FastAPI, Pydantic, Uvicorn
-
-**AI / NLP:** BM25, Sentence Transformers (MiniLM), embeddings, RAG, Reciprocal Rank Fusion, OpenAI-compatible provider interface
-
-**Data / persistence:** SQLite for the current local application and quiz stores; JSONL evaluation datasets; JSON experiment manifests
-
-**Scientific document processing:** PDF extraction, page provenance, formula/OCR experiments and benchmark tooling
-
-**Frontend:** HTML, CSS, JavaScript, responsive UI, Google Identity Services integration on the authentication branch
-
-**Infrastructure:** Docker, GitHub Actions, Git
-
----
-
-## Run locally
-
-### Windows PowerShell
+**Windows PowerShell**
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements-app.txt
-$env:PYTHONPATH = "src"
-$env:SMARTED_DB = "data/smarted-demo.sqlite3"
-python -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
+.\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+.\.venv\Scripts\python.exe -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
 ```
 
-Open [http://127.0.0.1:8765](http://127.0.0.1:8765).
-
-### Docker
+**macOS / Linux**
 
 ```bash
-docker compose up --build -d
-docker compose ps
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements-demo.txt
+.venv/bin/python -m uvicorn api.main:app --app-dir src --host 127.0.0.1 --port 8765
 ```
 
-Open [http://localhost:8000](http://localhost:8000).
+Open [localhost:8765](http://127.0.0.1:8765). Use `/api/health` to check the active mode and `/docs` to inspect the API.
 
-### Useful endpoints
+</details>
 
-- `/api/health` — runtime capability summary.
-- `/docs` — interactive API documentation.
-- `/auth` — account authentication interface on the authentication branch.
+See the [fresh-clone and Docker guide](docs/PUBLIC_DEMO.md) for deployment settings and [the hosting guide](docs/FREE_DEPLOYMENT.md) for persistence requirements.
 
----
+## How it works
 
-## Evaluation and tests
-
-Install the lightweight CI profile:
-
-```bash
-python -m pip install -r requirements-ci.txt
+```mermaid
+flowchart LR
+    UI["Student workspace"] --> API["FastAPI"]
+    API --> Study["Library, practice and revision"]
+    Study --> SQL[("SQLite progress and sessions")]
+    API --> Reader["Textbook reader"]
+    Reader --> PDF["Registered local PDFs"]
+    API --> Retrieval["Grade- and subject-scoped retrieval"]
+    Notes["Original notes"] --> Retrieval
+    Pages["Optional local textbook index"] --> Retrieval
+    Retrieval --> Context["Bounded source excerpts"]
+    Context --> Offline["Offline study references"]
+    Context --> Model["Configured text or vision provider"]
+    Model --> Checks["Citation membership checks"]
 ```
 
-Run the public-safe test suite:
+| Area | Stack and scope |
+| --- | --- |
+| **Product** | FastAPI, Pydantic, SQLite, native browser modules, CSS custom properties, Lenis and GSAP. |
+| **Retrieval** | BM25 for the default textbook retrieval path. Optional MiniLM dense retrieval with page-level reciprocal rank fusion. BGE-small is evaluated in research experiments. |
+| **Tutor and assessment** | Bounded evidence, an optional OpenAI-compatible provider, citation membership checks, and SQLite-backed practice sessions. |
+| **Document intelligence** | PyMuPDF rendering and word geometry in the reader. Separate extraction, formula scoring and corpus audit workflows. |
+| **Evaluation and delivery** | Saved-ranking and application replay, blinded relevance pooling, pytest, GitHub Actions and a CPU-oriented Docker image. |
 
-```bash
-PYTHONPATH=src python -m pytest -q \
-  tests/test_auth_store.py \
-  tests/test_auth_api.py \
-  tests/test_public_demo.py \
-  tests/test_retrieval_evaluation.py \
-  tests/test_rag_evaluation.py \
-  tests/test_learning_platform.py \
-  tests/test_quiz_phase2.py \
-  tests/test_rag_pipeline.py
-```
+Browse the [student application](src/api), [RAG pipeline](src/rag), [assessment engine](src/quiz), [evaluation tools](src/evaluation), or [document extraction](src/extraction).
 
-The repository's GitHub Actions workflow also builds and smoke-tests the offline Docker image.
+## What the retrieval experiments showed
 
-See:
-- [Public offline demo guide](docs/PUBLIC_DEMO.md)
-- [Free deployment plan and prerequisites](docs/FREE_DEPLOYMENT.md)
-- [Retrieval Evaluation Lab](docs/retrieval_evaluation_lab.md)
-- [RAG answer-quality evaluation](docs/RAG_EVALUATION.md)
-- [Scientific formula diagnosis](docs/research/scientific_formula_diagnosis.md)
-- [Authentication setup](docs/AUTH_SETUP.md)
-- [Platform and engineering assessment](docs/learning_platform.md)
+The latest comparison ran five configurations on CPU against the same eligible pages. The table reports quality on **11 answerable questions** from a blinded, AI-assisted development subset. Latency includes all 12 questions in that subset.
 
----
+| Retrieval configuration | Recall@5 | Recall@10 | MRR@10 | nDCG@5 | P50 / P95 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **BM25 · application default** | 0.682 | 0.875 | 0.871 | 0.741 | **4.9 / 8.2 ms** |
+| Frozen MiniLM · equation windows | 0.697 | 0.901 | 0.894 | 0.771 | 21.9 / 58.4 ms |
+| Frozen BGE-small · sentence windows | 0.726 | 0.873 | 0.955 | 0.815 | 48.7 / 59.8 ms |
+| BM25 + MiniLM | 0.703 | **0.944** | 0.886 | 0.755 | 33.7 / 80.5 ms |
+| BM25 + BGE-small | **0.764** | 0.914 | 0.894 | **0.823** | 60.9 / 99.3 ms |
 
-## Data privacy and reproducibility
+BM25 had the lowest measured latency and remains the default. The BGE hybrid’s gain is worth retesting on a larger reviewed sample. The weakly supervised MiniLM experiments produced mixed results after repairing false negatives and preserving more answer evidence, so the application keeps the frozen encoder. The evaluation has incomplete relevance judgments, and live tutor quality, independent test performance and student learning gains remain unmeasured. [Read the full comparison and reproduction commands.](docs/milestone8.md)
 
-The following assets must remain outside the public repository:
+## Project guides
 
-- NCERT source PDFs and licensed textbook content.
-- Extracted page text, page images, chunks and embeddings.
-- Private query datasets, reviewer annotations and answer adjudications.
-- Student accounts, credentials, session tokens and real student records.
-- API keys, OAuth client secrets, SMTP/email API credentials and deployment secrets.
+| Guide | What to look for |
+| --- | --- |
+| [PCM-Bench](docs/pcm_bench.md) and [Evaluation Lab](docs/retrieval_evaluation_lab.md) | Dataset provenance, review and adjudication, ranking replay, and the application retrieval adapter. |
+| [Training diagnosis](docs/milestone7.md) | Evidence truncation, false negatives, chunking choices and the fine-tuning controls. |
+| [Tutor evaluation](docs/RAG_EVALUATION.md) | Answer relevance, evidence support, citations and abstention. |
+| [Formula extraction study](docs/research/formula_recognizer_comparison.md) | Formula-recognition comparisons and documented failure modes. |
 
-Only code, synthetic fixtures, documentation and sanitized aggregate metrics belong in the public repository. Evaluation datasets used for tuning must remain separate from independently frozen test data.
-
----
-
-## Known limitations and next milestones
-
-- The current application database layer is SQLite-oriented. **Do not deploy account-based use on an ephemeral filesystem.** A production-style hosted deployment needs a managed persistent database and a tested migration from SQLite.
-- Free web hosts may sleep and may discard local filesystem changes. A free-tier deployment is suitable for a portfolio/demo, not a school production service.
-- Google OAuth remains in testing until its authorized origins and test-user/publishing configuration are completed.
-- Email verification and password recovery need a production email delivery provider.
-- Authentication has not yet had a full independent security review.
-- The retrieval pilot needs human-reviewed labels and an independently frozen test set.
-- RAG answer quality needs human claim-to-evidence adjudication.
-- Formula, chemical-structure and ray-diagram evaluation needs final benchmark results.
-- Mastery and learning-gain claims require longitudinal, consented student data and calibration.
-
-### Roadmap
-
-1. Complete authentication security review and end-to-end OAuth/email tests.
-2. Migrate learner, quiz and auth persistence to a managed PostgreSQL database with tested migrations.
-3. Deploy a free public portfolio demo with persistent storage and honest capability boundaries.
-4. Complete the human-reviewed retrieval pilot and independent test evaluation.
-5. Publish human-adjudicated RAG and scientific-document evaluation reports.
-6. Complete performance, accessibility, security and browser-level release checks.
-
----
-
-## Project status
-
-SmartEd is a working offline learning MVP with a substantial applied-AI evaluation/research foundation. Account authentication and premium auth UX are under review in [PR #2](https://github.com/Anumishra02/SmartEd/pull/2). A public demo deployment and production account service are not yet complete.
-
-**Built to demonstrate engineering judgment: measurable behavior, traceable evidence, reproducible experiments and explicit limitations.**
+The public repository ships the app, original learning content, evaluation code and published summaries. NCERT books, extracted textbook content, credentials, model weights and private benchmark inputs belong in the separately provisioned local workspace. The offline demo and synthetic tests reproduce without those assets.

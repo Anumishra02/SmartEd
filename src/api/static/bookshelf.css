@@ -1,0 +1,253 @@
+.library-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  background: var(--surface);
+}
+.library-tools .tabs { background: var(--field); }
+.library-tools #library-query { flex: 1 1 195px; width: 100%; max-width: 275px; margin-inline-start: auto; }
+
+.shelf-class { margin-top: 32px; }
+.shelf-class + .shelf-class { margin-top: 54px; }
+.shelf-class > h2 { margin-bottom: 15px; }
+.class-shelves { display: grid; gap: 19px; }
+.subject-shelf {
+  --shelf-color: #325574;
+  --spine-color: #2b4660;
+  --cover-color: #294860;
+  --cover-ink: #d2edff;
+  position: relative;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 18% 100%, color-mix(in srgb, var(--shelf-color) 24%, transparent), transparent 68%), var(--surface);
+  box-shadow: inset 0 1px #f4faff15;
+}
+.subject-shelf[data-subject="chemistry"] {
+  --shelf-color: #2a6467;
+  --spine-color: #2d565a;
+  --cover-color: #2c5155;
+  --cover-ink: #c2eee6;
+}
+.subject-shelf[data-subject="mathematics"] {
+  --shelf-color: #6b597c;
+  --spine-color: #4a4061;
+  --cover-color: #534463;
+  --cover-ink: #e9d9fa;
+}
+.shelf-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 16px clamp(12px, 2.1vw, 24px) 1px;
+}
+.shelf-name { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 12px; }
+.shelf-name h3 { font: 400 1.85rem/1.12 var(--font-display); }
+.shelf-name p { font-size: .79rem; color: var(--muted); }
+.shelf-controls { display: flex; gap: 7px; visibility: hidden; }
+.subject-shelf[data-scrollable] .shelf-controls { visibility: visible; }
+.shelf-controls button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--field);
+  font-size: .95rem;
+  transition: background-color .2s, border-color .2s;
+}
+.shelf-controls button:enabled:hover { background: var(--surface-raised); border-color: var(--accent-text); }
+.shelf-controls button:disabled { opacity: .35; cursor: default; }
+
+.shelf-viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.shelf-viewport[data-lenis-prevent-horizontal] { overscroll-behavior: contain auto; }
+.shelf-books {
+  display: flex;
+  align-items: end;
+  gap: 6px;
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 18px clamp(13px, 2.1vw, 24px) 0;
+  list-style: none;
+  perspective: 760px;
+}
+.shelf-book {
+  --spine-size: 45px;
+  --book-height: 165px;
+  --book-dye: var(--spine-color);
+  position: relative;
+  flex: 0 0 var(--spine-size);
+  height: var(--book-height);
+  transition: flex-basis .36s var(--ease), height .36s var(--ease);
+}
+.shelf-book:nth-child(3n + 2) { --spine-size: 50px; --book-height: 176px; --book-dye: color-mix(in srgb, var(--spine-color), #9cb7b6 17%); }
+.shelf-book:nth-child(4n + 3) { --spine-size: 41px; --book-height: 155px; --book-dye: color-mix(in srgb, var(--spine-color), #030911 21%); }
+.shelf-book:nth-child(5n + 4) { --spine-size: 48px; --book-height: 169px; --book-dye: color-mix(in srgb, var(--spine-color), #917d96 24%); }
+.shelf-book[data-open] { flex-basis: 154px; height: 193px; }
+
+.book-select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px 6px 3px 3px;
+  background: transparent;
+  color: #f2f6fb;
+  text-align: left;
+  transform-style: preserve-3d;
+  transition: transform .24s var(--ease);
+}
+.book-select:focus-visible { outline-offset: 2px; }
+.shelf-book:not([data-open]) > .book-select:hover { transform: translateY(-5px); }
+.book-spine, .book-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid #e5eef028;
+  border-radius: inherit;
+  box-shadow: inset 2px 0 #d9edff13, inset -2px 0 #0716245c, 0 2px 3px #02091144;
+  transition: opacity .23s ease, transform .36s var(--ease);
+}
+.book-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 4px 12px;
+  background: linear-gradient(90deg, #01071345, #f1f9ff0e 20%, transparent 75%, #01071345),
+              repeating-linear-gradient(0deg, #d2e9ff07 0 1px, transparent 1px 3px), var(--book-dye);
+  transform-origin: right center;
+}
+.book-spine::after {
+  content: "";
+  position: absolute;
+  inset: auto 6px 5px;
+  height: 3px;
+  border-block: 1px solid #ecf7ff55;
+  pointer-events: none;
+}
+.book-number { color: var(--cover-ink); font-size: .73rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.book-spine-title {
+  overflow: hidden;
+  writing-mode: vertical-rl;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: .79rem;
+  line-height: 1.23;
+  font-weight: 500;
+}
+.book-cover {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: 8px;
+  padding: 13px 12px 49px 15px;
+  background: linear-gradient(90deg, #07152477, #cfe9ff22 4%, transparent 10%, transparent 93%, #050b1952),
+              radial-gradient(ellipse at 95% 4%, #e4eff325, transparent 70%), var(--cover-color);
+  opacity: 0;
+  transform: rotateY(-32deg) translateX(1px);
+  transform-origin: left center;
+}
+.book-cover::before {
+  content: "";
+  position: absolute;
+  inset: 5px 6px 5px 8px;
+  border: 1px solid #e6f5ff2e;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.book-cover::after {
+  content: "";
+  position: absolute;
+  inset: auto -18px 27px auto;
+  width: 99px;
+  height: 102px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(ellipse at center, transparent 0 10px, #d8edff42 10px 11px);
+  opacity: .37;
+  transform: rotate(37deg) scaleY(.68);
+  pointer-events: none;
+}
+[data-subject="chemistry"] .book-cover::after {
+  border-radius: 16px;
+  background: repeating-linear-gradient(0deg, transparent 0 12px, #d7fff846 12px 13px),
+              repeating-linear-gradient(60deg, transparent 0 12px, #d7fff846 12px 13px),
+              repeating-linear-gradient(120deg, transparent 0 12px, #d7fff846 12px 13px);
+  transform: rotate(14deg);
+}
+[data-subject="mathematics"] .book-cover::after {
+  border-radius: 10px;
+  background: repeating-linear-gradient(0deg, transparent 0 9px, #f5ebff54 9px 10px),
+              repeating-linear-gradient(90deg, transparent 0 9px, #f5ebff54 9px 10px);
+  transform: rotate(-21deg) skew(15deg);
+}
+.book-cover > span { position: relative; z-index: 1; }
+.book-cover-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font: 400 1.48rem/.98 var(--font-display);
+}
+.book-format { color: #e4eefb; font-size: .71rem; line-height: 1.15; }
+.shelf-book[data-open] .book-spine { opacity: 0; transform: rotateY(48deg); }
+.shelf-book[data-open] .book-cover { opacity: 1; transform: none; }
+.book-read {
+  position: absolute;
+  z-index: 2;
+  inset: auto 9px 6px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 9px;
+  border: 1px solid #dbeefe3b;
+  border-radius: 5px;
+  background: #0717258a;
+  color: #f4f9fd;
+  font-size: .77rem;
+  font-weight: 650;
+  white-space: nowrap;
+  animation: book-action-in .23s ease .08s both;
+}
+.book-read:hover { background: #071725d9; }
+@keyframes book-action-in { from { opacity: 0; } to { opacity: 1; } }
+.shelf-ledge {
+  height: 13px;
+  border-block-start: 1px solid color-mix(in srgb, var(--shelf-color), #eefaff 30%);
+  border-radius: 0 0 19px 19px;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--shelf-color), var(--surface-raised) 55%), var(--surface-raised));
+  box-shadow: inset 0 1px #e5f2fc36, inset 0 -3px 5px #08162128;
+}
+
+@media (max-width: 640px) {
+  .library-tools { display: grid; justify-items: start; gap: 8px; padding: 10px; }
+  .library-tools #library-query { max-width: none; }
+  .shelf-class + .shelf-class { margin-top: 36px; }
+  .shelf-heading { padding-top: 12px; }
+  .shelf-books { gap: 5px; }
+  .shelf-book[data-open] { flex-basis: 151px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-read { animation: none !important; }
+  .shelf-book:not([data-open]) > .book-select:hover { transform: none; }
+}

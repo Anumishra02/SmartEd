@@ -53,6 +53,7 @@ jobs:
           tests/test_auth_store.py
           tests/test_auth_api.py
           tests/test_public_demo.py
+          tests/test_reader.py
           tests/test_retrieval_evaluation.py
           tests/test_pcm_bench.py
           tests/test_corpus_intelligence.py
